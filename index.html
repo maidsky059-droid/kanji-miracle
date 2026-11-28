@@ -261,6 +261,24 @@ h1 small{display:block;font-size:.5em;color:var(--gold);text-shadow:1px 1px 0 #0
 .sty.on{border-color:var(--pink);box-shadow:0 0 10px rgba(255,143,200,.6)}
 .sty.lock{opacity:.6}
 .sty.lock img{filter:brightness(0) opacity(.45)}
+.coach .ctop{display:flex;gap:10px;align-items:flex-end}
+.coach .ctop .bubble{flex:1;text-align:left}
+.coach .ctop img{width:auto!important;height:110px!important;max-width:none;image-rendering:pixelated;flex:none;cursor:pointer}
+.coach .today{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.coach .today div{background:#140a24;border:1px solid var(--line);border-radius:10px;padding:6px 2px;font-size:11px;color:var(--muted)}
+.coach .today b{display:block;font-size:20px;color:var(--text)}
+.coach .goalbar{height:12px;border-radius:6px;background:#140a24;border:1px solid var(--line);overflow:hidden}
+.coach .goalbar i{display:block;height:100%;background:linear-gradient(90deg,#6fd0ff,#8fe3a0)}
+.coach svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+.coach .cstat{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted)}
+.coach .cstat b{color:var(--gold)}
+.mcal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-size:10px}
+.mcal span{min-height:44px;border-radius:6px;background:#140a24;border:1px solid var(--line);padding:2px;line-height:1.25;color:var(--muted);text-align:center}
+.mcal span b{display:block;color:var(--text);font-size:12px}
+.mcal .wd{min-height:0;background:none;border:none;font-weight:bold;color:var(--gold)}
+.dlog{display:flex;flex-direction:column;gap:3px;font-size:13px;text-align:left;flex:none}
+.dlog div{flex:none}
+.dlog div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dashed var(--line);padding:2px 0}
 .dojo{border-color:#d9a441;background:linear-gradient(180deg,#2a1a3f,#1d1230)}
 .dojo .dtop{display:flex;gap:10px;align-items:center}
 .dojo .dtop img{width:64px;height:auto;image-rendering:pixelated}
@@ -745,7 +763,7 @@ CHAPTERS.forEach((ch, ci) => {
 // ===== セーブ =====
 const DEF = {lv:1, exp:0, cleared:{}, beaten:{}, weak:{}, mode:'mix', kaki:'hand', style:'miracle', sound:true, bgm:true, total:0, intro:false,
   login:{last:'', streak:0, days:0}, daily:null, items:{potion:0, seed:0}, stamps:{},
-  km:{}, shards:0, stickers:{}, rushBest:0, rushPlays:0, dojo:{days:{}, streak:0, last:'', open:false}};
+  km:{}, shards:0, stickers:{}, rushBest:0, rushPlays:0, dojo:{days:{}, streak:0, last:'', open:false}, log:{}, goal:20, coachHi:''};
 let S = JSON.parse(JSON.stringify(DEF));
 try { const d = JSON.parse(localStorage.getItem('kanjimagical2') || 'null'); if (d) S = Object.assign(JSON.parse(JSON.stringify(DEF)), d); } catch (e) {}
 // Macにもセーブを預ける（アドレスが変わっても記録がもどる）
@@ -892,7 +910,7 @@ const SE = (() => {
 // ===== こえ（VOICEVOX で つくった みじかい セリフ）=====
 const VOICE = (() => {
   const buf = {}, LIST = ['h_ei','h_yaa','h_sore','h_ikke','h_kya','h_itai','h_yatta','h_yattane','h_dekita','h_henshin','h_makenai',
-    'h_sp_star','h_sp_heal','h_sp_shield','h_sp_hint','h_sp_song','h_sp_time','h_ult','h_get','l_shoubu','l_kya','l_oboete','l_yaru'];
+    'h_sp_star','h_sp_heal','h_sp_shield','h_sp_hint','h_sp_song','h_sp_time','h_ult','h_get','l_shoubu','l_kya','l_oboete','l_yaru','b_hello','b_goal','b_rest','b_good'];
   let loading = false, lastSrc = null, lastAt = 0;
   function load(){
     if (loading) return; loading = true;
@@ -1753,7 +1771,7 @@ function rushNext(){
       $('#rScore').textContent = R.score;
       setTimeout(rushNext, 260);
     } else {
-      b.classList.add('ng'); R.combo = 0; R.ng++;
+      b.classList.add('ng'); R.combo = 0; R.ng++; logNg();
       S.weak[it.id] = Math.min(3, (S.weak[it.id] || 0) + 1);
       $('#rCombo').innerHTML = `ざんねん… こたえは「<b>${esc(correct)}</b>」`;
       SE.ouch(); setTimeout(rushNext, 1000);
@@ -1761,6 +1779,110 @@ function rushNext(){
     save();
   });
 }
+// ===== トレーニングの きろく（コーチの ソラお兄さん）=====
+const COACH = 'ソラお兄さん';
+const logDay = (d = today()) => S.log[d] || (S.log[d] = {ok: 0, ng: 0, sec: 0});
+function logNg(){ logDay().ng++; }
+// その日の きろく（まえの セーブで 正かい数だけ わかる 日は stamps から）
+const dayRec = d => S.log[d] || (S.stamps[d] ? {ok: S.stamps[d], ng: 0, sec: 0} : null);
+const dayN = d => { const r = dayRec(d); return r ? r.ok + r.ng : 0; };
+const fmtMin = sec => sec >= 3600 ? `${Math.floor(sec / 3600)}じかん${Math.round(sec % 3600 / 60)}ふん` : `${Math.round(sec / 60)}ふん`;
+const daysBack = n => { const dt = new Date(); dt.setDate(dt.getDate() - n); return ymd(dt); };
+function coachStats(){
+  const t = today(), r = dayRec(t) || {ok: 0, ng: 0, sec: 0};
+  let streak = 0; for (let i = dayN(t) ? 0 : 1; dayN(daysBack(i)); i++) streak++;
+  const days = new Set([...Object.keys(S.log).filter(d => dayN(d)), ...Object.keys(S.stamps)]).size;
+  let wk = {ok: 0, ng: 0, sec: 0}; const dow = (new Date().getDay() + 6) % 7;   // 月曜はじまり
+  for (let i = 0; i <= dow; i++) { const x = dayRec(daysBack(i)); if (x) { wk.ok += x.ok; wk.ng += x.ng; wk.sec += x.sec || 0; } }
+  let totSec = 0; for (const x of Object.values(S.log)) totSec += x.sec || 0;
+  return {r, streak, days, wk, totSec, goal: S.goal || 20};
+}
+function coachLine(st){
+  const {r, goal, streak} = st, left = goal - r.ok;
+  const yest = dayN(daysBack(1));
+  let a;
+  if (r.ok >= goal) a = [`きょうの もくひょう ${goal}問 たっせい！ すごいぞ！`, 'b_goal'];
+  else if (!dayN(today()) && !yest && Object.keys(S.stamps).length) a = ['おかえり！ きのうは お休みだったね。きょうは 5問だけでも やってみよう！', 'b_rest'];
+  else if (!dayN(today())) a = [`やあ！ きょうの トレーニングを はじめよう。もくひょうは ${goal}問だ！`, 'b_hello'];
+  else a = [`いいね！ あと ${left}問で きょうの もくひょうだ！`, 'b_good'];
+  if (streak >= 2) a[0] += `（${streak}日 れんぞく！）`;
+  return a;
+}
+// 2しゅうかんの グラフ（ぼう = 正かい、うすい ぼう = まちがい、点線 = もくひょう）
+function coachChart(){
+  const N = 14, W = 320, H = 110, bw = W / N, top = 14, base = H - 18, goal = S.goal || 20;
+  const recs = [...Array(N)].map((_, i) => { const d = daysBack(N - 1 - i); return [d, dayRec(d) || {ok: 0, ng: 0, sec: 0}]; });
+  const mx = Math.max(goal * 1.25, ...recs.map(([, r]) => r.ok + r.ng));
+  const y = v => base - (base - top) * v / mx;
+  let g = `<line x1="0" x2="${W}" y1="${y(goal)}" y2="${y(goal)}" stroke="#ffd86b" stroke-dasharray="4 4" stroke-width="1"/><text x="2" y="9" fill="#ffd86b" font-size="9">- - もくひょう ${goal}問</text>`;
+  recs.forEach(([d, r], i) => {
+    const x = i * bw + 3, w = bw - 6, td = i === N - 1, wd = new Date(d + 'T00:00').getDay();
+    if (r.ng) g += `<rect x="${x}" y="${y(r.ok + r.ng)}" width="${w}" height="${y(r.ok) - y(r.ok + r.ng)}" rx="2" fill="#5a3a6a"/>`;
+    if (r.ok) g += `<rect x="${x}" y="${y(r.ok)}" width="${w}" height="${base - y(r.ok)}" rx="2" fill="${r.ok >= goal ? '#8fe3a0' : '#6fd0ff'}"/>`;
+    if (r.ok) g += `<text x="${x + w / 2}" y="${y(r.ok + r.ng) - 2}" fill="#fff4fb" font-size="8" text-anchor="middle">${r.ok}</text>`;
+    g += `<text x="${x + w / 2}" y="${H - 5}" fill="${td ? '#ff8fc8' : wd === 0 ? '#ff8f8f' : wd === 6 ? '#8fc8ff' : '#c7b6e6'}" font-size="9" text-anchor="middle" font-weight="${td ? 'bold' : 'normal'}">${+d.slice(8)}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="2しゅうかんの 正かい数">${g}</svg>`;
+}
+function coachPanel(){
+  const st = coachStats(), [line] = coachLine(st), {r, goal} = st;
+  return `<section class="panel coach"><h2>トレーニング きろく</h2>
+    <div class="ctop"><div class="bubble"><b style="color:var(--exp)">${COACH}</b><br>${line}</div><img id="coachImg" src="assets/coach_${r.ok >= goal ? 2 : 1}.png" alt="${COACH}"></div>
+    <div class="today"><div>きょうの 正かい<b>${r.ok}<small>問</small></b></div><div>まちがい<b>${r.ng}<small>問</small></b></div><div>べんきょう じかん<b>${fmtMin(r.sec || 0)}</b></div></div>
+    <div class="goalbar" aria-label="もくひょうまで"><i style="width:${Math.min(100, r.ok / goal * 100)}%"></i></div>
+    ${coachChart()}
+    <div class="cstat"><span>こんしゅう <b>${st.wk.ok}問・${fmtMin(st.wk.sec)}</b></span><span>れんぞく <b>${st.streak}日</b></span><span>べんきょうした日 <b>${st.days}日</b></span><span>ぜんぶで <b>${fmtMin(st.totSec)}</b></span></div>
+    <div class="row"><button class="btn small" id="coachMore">カレンダーと くわしい きろく</button></div>
+  </section>`;
+}
+function bindCoach(){
+  const st = coachStats(), [, v] = coachLine(st);
+  const im = $('#coachImg'); if (im) im.onclick = () => { SE.tap(); VOICE.say(coachLine(coachStats())[1]); };
+  const m = $('#coachMore'); if (m) m.onclick = () => { SE.tap(); showCoachLog(); };
+  if (S.coachHi !== today()) { S.coachHi = today(); save(); setTimeout(() => VOICE.say(v), 1200); }
+}
+// もくひょう たっせいの とき
+function coachGoal(){
+  setTimeout(() => { toast(`<img src="assets/coach_2.png" alt="" style="height:40px;vertical-align:middle;image-rendering:pixelated"> ${COACH}「きょうの もくひょう たっせい！ すごいぞ！」`); VOICE.say('b_goal'); }, 900);
+}
+function showCoachLog(ym){
+  const now = new Date(); ym = ym || [now.getFullYear(), now.getMonth()];
+  const [Y, M] = ym, first = new Date(Y, M, 1), nd = new Date(Y, M + 1, 0).getDate(), pad = (first.getDay() + 6) % 7;
+  let cells = ['月','火','水','木','金','土','日'].map(w => `<span class="wd">${w}</span>`).join('') + '<span style="visibility:hidden"></span>'.repeat(pad);
+  let mOk = 0, mSec = 0, mDays = 0;
+  for (let d = 1; d <= nd; d++) {
+    const k = `${Y}-${String(M + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`, r = dayRec(k), n = r ? r.ok + r.ng : 0;
+    if (n) { mOk += r.ok; mSec += r.sec || 0; mDays++; }
+    const lv = !r || !r.ok ? 0 : r.ok >= (S.goal || 20) ? 3 : r.ok >= (S.goal || 20) / 2 ? 2 : 1;
+    const bg = ['#140a24', '#23406a', '#2f6f9a', '#3f9a6a'][lv];
+    cells += `<span style="background:${bg};${k === today() ? 'outline:2px solid var(--pink)' : ''}">${d}${n ? `<b>${r.ok}問</b>${r.sec ? Math.round(r.sec / 60) + 'ふん' : ''}${S.dojo.days[k] != null ? '<br>⛩' : ''}` : ''}</span>`;
+  }
+  const list = [...Array(7)].map((_, i) => daysBack(i)).map(d => { const r = dayRec(d); const dt = new Date(d + 'T00:00');
+    return `<div><span>${dt.getMonth() + 1}/${dt.getDate()}（${'日月火水木金土'[dt.getDay()]}）</span><span>${r && (r.ok + r.ng) ? `正かい ${r.ok}・まちがい ${r.ng}・${fmtMin(r.sec || 0)}${S.dojo.days[d] != null ? `・どうじょう ${S.dojo.days[d]}てん` : ''}` : '<span style="color:var(--muted)">お休み</span>'}</span></div>`; }).join('');
+  const goals = [10, 20, 30, 50];
+  overlay(`<h3>トレーニング きろく</h3>
+    <div class="row" style="justify-content:space-between"><button class="btn small" id="cPrev">◀</button><b>${Y}年 ${M + 1}月</b><button class="btn small" id="cNext">▶</button></div>
+    <div class="mcal">${cells}</div>
+    <p style="font-size:13px">この月：べんきょうした日 <b>${mDays}日</b>・正かい <b>${mOk}問</b>・<b>${fmtMin(mSec)}</b><br><small style="color:var(--muted)">みどり = もくひょう たっせい、⛩ = どうじょうの けいこ</small></p>
+    <h3 style="font-size:15px;margin:4px 0">さいきんの 7日</h3><div class="dlog">${list}</div>
+    <p style="font-size:13px;margin-bottom:4px">1日の もくひょう（正かい数）</p>
+    <div class="seg" id="goalSeg">${goals.map(g => `<button data-g="${g}" aria-pressed="${(S.goal || 20) === g}">${g}問</button>`).join('')}</div>
+    <div class="row"><button class="btn gold" data-close id="cClose">とじる</button></div>`, () => {
+    $('#cPrev').onclick = () => { closeOv(); showCoachLog(M ? [Y, M - 1] : [Y - 1, 11]); };
+    $('#cNext').onclick = () => { closeOv(); showCoachLog(M < 11 ? [Y, M + 1] : [Y + 1, 0]); };
+    document.querySelectorAll('#goalSeg button').forEach(b => b.onclick = () => { S.goal = +b.dataset.g; save(); closeOv(); showCoachLog(ym); });
+    $('#cClose').onclick = () => { closeOv(); renderMap(); };
+  });
+}
+// べんきょう じかんを はかる（画面が 見えていて、さいきん 90びょう いないに さわった ときだけ）
+let lastTouch = Date.now();
+['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => lastTouch = Date.now(), true));
+setInterval(() => {
+  if (document.hidden || Date.now() - lastTouch > 90000) return;
+  const L = logDay(); L.sec = (L.sec || 0) + 15;
+  if (L.sec % 60 === 0) save();
+}, 15000);
+
 // ===== かん字どうじょう（ゲームクリアのあと、まいにち 10もんの けいこ）=====
 const DOJO_N = 10;
 const DOJO_RANKS = ['10きゅう','9きゅう','8きゅう','7きゅう','6きゅう','5きゅう','4きゅう','3きゅう','2きゅう','1きゅう','しょだん','にだん','さんだん','よんだん','ごだん','かん字めいじん'];
@@ -1867,7 +1989,7 @@ function dojoResult(ok, it, kind, hand){
     if (S.weak[it.id]) { S.weak[it.id]--; if (S.weak[it.id] <= 0) delete S.weak[it.id]; }
     SE.hit(); VOICE.say(['h_dekita', 'h_yatta']); talk.textContent = ['いいわね！', 'その ちょうし！', 'さすが ライバル！', 'かんぺき！', 'やるじゃない！'][DJ.i % 5];
   } else {
-    S.weak[it.id] = Math.min(3, (S.weak[it.id] || 0) + 1);
+    S.weak[it.id] = Math.min(3, (S.weak[it.id] || 0) + 1); logNg();
     SE.ouch(); talk.textContent = 'おしい！ こたえを よく 見て おぼえてね。';
   }
   save(); dojoProg();
@@ -1982,6 +2104,7 @@ function renderMap(){
       <div class="petline">${petImg(1)}<div class="bubble">${petSays()}</div></div>
     </div>
   </section>
+  ${coachPanel()}
   ${dojoPanel()}
   <section class="panel">
     <h2>あそびの へや <span class="shardbar" style="float:right">${SHARD_ICON} ${S.shards || 0}こ</span></h2>
@@ -2061,7 +2184,7 @@ function renderMap(){
       <button class="btn small" id="reset">さいしょから</button>
     </div>
   </section>
-  <p class="sub" style="font-size:12px">手書きの まるつけには 書きじゅんデータ <a href="https://kanjivg.tagaini.net/" style="color:var(--muted)">KanjiVG</a>（Ulrich Apel, CC BY-SA 3.0）を つかっています。こえ：VOICEVOX:満別花丸／VOICEVOX:四国めたん。がっきの 音：FluidR3_GM（Frank Wen, CC BY 3.0）</p>`;
+  <p class="sub" style="font-size:12px">手書きの まるつけには 書きじゅんデータ <a href="https://kanjivg.tagaini.net/" style="color:var(--muted)">KanjiVG</a>（Ulrich Apel, CC BY-SA 3.0）を つかっています。こえ：VOICEVOX:満別花丸／VOICEVOX:四国めたん／VOICEVOX:玄野武宏。がっきの 音：FluidR3_GM（Frank Wen, CC BY 3.0）</p>`;
   document.querySelectorAll('#modeSeg button').forEach(b => b.onclick = () => { S.mode = b.dataset.v; save(); renderMap(); });
   document.querySelectorAll('#kakiSeg button').forEach(b => b.onclick = () => { S.kaki = b.dataset.v; save(); renderMap(); });
   document.querySelectorAll('.stage').forEach(b => b.onclick = () => { SE.tap(); startStage(b.dataset.s); });
@@ -2079,7 +2202,7 @@ function renderMap(){
   $('#goRush').onclick = () => { SE.tap(); startRush(); };
   $('#goZukan').onclick = () => { SE.tap(); showZukan(); };
   $('#goCap').onclick = () => { SE.tap(); showCapsule(); };
-  bindDojo();
+  bindDojo(); bindCoach();
   $('#reset').onclick = () => overlay(`<h3>さいしょから？</h3><p>レベルと きろくが ぜんぶ きえます。</p>
     <div class="row"><button class="btn" data-close>やめる</button><button class="btn gold" id="doReset">けす</button></div>`, () => {
       $('#doReset').onclick = () => { S = Object.assign(JSON.parse(JSON.stringify(DEF)), {sound:S.sound, bgm:S.bgm, intro:true}); save(true); closeOv(); renderMap(); };
@@ -2180,7 +2303,7 @@ function toast(html){
   const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = html;
   box.appendChild(t); setTimeout(() => t.classList.add('out'), 2600); setTimeout(() => t.remove(), 3200);
 }
-function stampToday(){ const d = today(); S.stamps[d] = (S.stamps[d] || 0) + 1; }
+function stampToday(){ const d = today(); S.stamps[d] = (S.stamps[d] || 0) + 1; const L = logDay(d), was = L.ok; L.ok++; if (was < (S.goal || 20) && L.ok >= (S.goal || 20)) coachGoal(); }
 function studyStreak(){
   let n = 0; const d = new Date();
   if (!S.stamps[ymd(d)]) d.setDate(d.getDate() - 1);   // 今日まだなら、きのうまでの連続を数える
@@ -2737,7 +2860,7 @@ function onWrong(self){
     setTimeout(() => { if (!B) return; B.retry = B.q; askNext(); }, 1100);
     return;
   }
-  B.streak = 0; B.wrong++;
+  B.streak = 0; B.wrong++; logNg();
   S.weak[it.id] = Math.min(3, (S.weak[it.id] || 0) + 2);
   save();
   const boss = B.mon.boss || B.mon.noir;
