@@ -700,7 +700,76 @@ c7:`{手紙|てがみ}を 書く。
 大きな {岩|いわ}。
 {岩|いわ}に のぼる。
 {池|いけ}の かえる。
-{池|いけ}に 石を なげる。`
+{池|いけ}に 石を なげる。`,
+c8:`白い {羽|はね}を ひろう。
+鳥が 一{羽|わ} とぶ。
+{遠|とお}い 山を 見る。
+{遠足|えんそく}に 行く。
+{画用紙|がようし}に 絵を かく。
+{図画|ずが}工作の 時間。
+{画|かく}数を 数える。
+こまが {回|まわ}る。
+なわとびを 三{回|かい} とぶ。
+{汽車|きしゃ}が 走る。
+{汽船|きせん}が みなとを 出る。
+家に {帰|かえ}る。
+{帰|かえ}り道で 花を 見る。
+{弓|ゆみ}を ひく。
+{弓矢|ゆみや}で まとを ねらう。
+{牛|うし}が モーと なく。
+{牛|ぎゅう}にゅうを のむ。
+川で {魚|さかな}を つる。
+金{魚|ぎょ}を かう。
+{東京|とうきょう}に 行く。
+{古|ふる}い 本を 読む。
+{古|ふる}い 家。
+{公園|こうえん}で あそぶ。
+{交番|こうばん}の おまわりさん。
+絵の ぐを {交|ま}ぜる。
+{交通|こうつう}あんぜん。
+{黒|くろ}い ねこ。
+{黒|こく}ばんに 書く。
+{細|ほそ}い 道を 歩く。
+{細|こま}かい 字を 書く。
+{矢|や}が とぶ。
+{矢|や}じるしの ほうへ 行く。
+お{寺|てら}の かね。
+{弱|よわ}い 雨が ふる。
+{強弱|きょうじゃく}を つけて 歌う。
+きりんの {首|くび}は 長い。
+{首|くび}を かしげる。
+{星|ほし}が 光る。
+{星|せい}ざを 見る。
+{小鳥|ことり}が なく。
+{白鳥|はくちょう}が 池に いる。
+こわれた 本を {直|なお}す。
+{直線|ちょくせん}を ひく。
+{正直|しょうじき}に 言う。
+学校に {通|かよ}う。
+はしを {通|とお}る。
+{電車|でんしゃ}に のる。
+{電話|でんわ}を かける。
+{電気|でんき}を つける。
+{刀|かたな}を もつ さむらい。
+小{刀|がたな}で えんぴつを けずる。
+{頭|あたま}を なでる。
+先{頭|とう}を 歩く。
+白い {馬|うま}に のる。
+{馬車|ばしゃ}に のる。
+{竹馬|たけうま}で あそぶ。
+{麦|むぎ}ばたけ。
+{小麦|こむぎ}こで パンを 作る。
+ケーキを {半分|はんぶん}に わける。
+三時{半|はん}に 帰る。
+{一番|いちばん}に なる。
+{番|ばん}ごうを 言う。
+{毎日|まいにち} 本を 読む。
+{毎朝|まいあさ} 早く おきる。
+{友|とも}だちと あそぶ。
+{友|ゆう}じんに 会う。
+山の {里|さと}。
+{理科|りか}の 時間。
+{理|り}ゆうを 話す。`
 };
 
 // まちがえやすい形の漢字（書きの選択肢に使う）
@@ -731,6 +800,9 @@ const CHAPTERS = [
  {id:'c7', name:'かさこじぞう', key:[1, 4], sky:['#c8d8ff','#ffffff'], stages:[
   {area:'ゆきの むら', art:'c71', bg:'bgD3', mons:[['ゆきうさぎスライム','slime'],['つららおばけ','ghost'],['いたずらキツネ','mush'],['からかさおばけ','mush'],['ゆきおにオニユキ','golem']]},
   {area:'いわやまの たに', art:'c72', bg:'bgD4', mons:[['いわスライム','slime'],['どうくつコウモリ','bat'],['いたずらカワウソ','mush'],['ヤマアラシ','mush'],['いわのきょじんゴロンダ','golem']]}]},
+ {id:'c8', name:'3学期の かん字', key:[3, 6], sky:['#a8e0ff','#fff0c8'], stages:[
+  {area:'ひろい そうげん', art:'c81', bg:'bgE1', mons:[['わたげヒツジスライム','slime'],['つむじかぜおばけ','ghost'],['いたずらプレーリードッグ','mush'],['ゆみやネズミ','mush'],['あばれ馬クロイカヅチ','dragon']]},
+  {area:'でんしゃの はしる 町', art:'c82', bg:'bgE2', mons:[['きっぷスライム','slime'],['でんせんコウモリ','bat'],['いたずらブリキロボ','golem'],['まいごの ふうせんおばけ','ghost'],['あばれでんしゃデンシャラス','golem']]}]},
  {id:'c5', name:'なかまに なる ことば', key:[-5, 12], sky:['#3a1f66','#8a5ab8'], stages:[
   {area:'四季の花園', art:'c51', bg:'bgC1', mons:[['いたずらハチ','bat'],['おひさまスライム','slime'],['おちばおばけ','ghost'],['ライバル・ルナ','rival','rival_4_l',{rival:5}],['ゆきひめフブキ','golem']]},
   {area:'やみのお城', art:'c52', bg:'bgC2', mons:[['かげスライム','slime','c52_1'],['つかいまコウモリ','bat','c52_2'],['まっくろきし','golem','c52_4'],['やみのまじょノワール','dragon','c52_5',{noir:1}],['ほんきのまじょノワール','dragon','noir_2',{noir:2}],['ダークエンジェル・ルナ','dragon','rival_boss',{rival:6}]]}]},
@@ -953,6 +1025,8 @@ const ORCH = {
   'b_c6-2': {lead: 'flute', lead2: 'acoustic_grand_piano', pad: ['string_ensemble_1'], bass: 'contrabass', arp: 'orchestral_harp', drums: 'light'},
   'b_c7-1': {lead: 'flute', lead2: 'orchestral_harp', pad: ['string_ensemble_1'], bass: 'contrabass', arp: 'orchestral_harp', drums: 'light'},
   'b_c7-2': {lead: 'french_horn', lead2: 'violin', pad: ['string_ensemble_1'], bass: 'synth', ost: 'cello', drums: 'modern'},
+  'b_c8-1': {lead: 'violin', lead2: 'flute', pad: ['string_ensemble_1'], bass: 'contrabass', arp: 'orchestral_harp', drums: 'modern'},
+  'b_c8-2': {lead: 'trumpet', lead2: 'acoustic_grand_piano', pad: ['string_ensemble_1'], bass: 'synth', drums: 'modern'},
   b_weak:   {lead: 'acoustic_grand_piano', pad: ['string_ensemble_1'], bass: 'contrabass', arp: 'orchestral_harp', drums: 'light'},
   dojo:     {lead: 'flute', lead2: 'orchestral_harp', pad: ['string_ensemble_1'], bass: 'contrabass', arp: 'orchestral_harp', drums: 'light'},
   boss:     {lead: 'trumpet', dbl: ['violin', 1], lead2: 'french_horn', pad: ['string_ensemble_1'], bass: 'synth', ost: 'cello', drums: 'modern'},
@@ -1085,6 +1159,20 @@ const SONGS = {
     lead: `E5:1 E5:1 G5:1 B5:1 A5:2 G5:2 | F#5:2 E5:2 B4:4 | C5:1 E5:1 G5:1 C6:1 B5:2 A5:2 | B5:2 D#5:2 E5:4 |
            G5:1 A5:1 B5:2 E6:2 B5:2 | C6:2 A5:2 E5:4 | F#5:1 G5:1 A5:1 B5:1 C6:2 D#6:2 | E6:6 R:2`,
     roots: 'E2 B2 C3 B2 E2 A2 B2 E2', pad: 'Em B C B Em Am B Em', padVol: .02, echo: true, gain: .5},
+  'b_c8-1': {tempo: 144, loop: true, wave: 'flute', style: 'gallop', drums: 'k.hsk.hs',   // ひろい そうげん：馬が かけるように
+    lead: `D5:1 E5:1 G5:2 A5:2 G5:2 | E5:1 D5:1 E5:2 D5:4 | G5:1 A5:1 B5:2 D6:2 B5:2 | A5:2 G5:2 A5:4 |
+           B5:2 D6:1 B5:1 A5:2 G5:2 | E5:2 G5:2 A5:4 | B5:1 A5:1 G5:2 E5:2 D5:2 | G5:6 R:2`,
+    lead2: `B4:4 D5:4 | C5:4 G4:4 | D5:4 G5:4 | F#5:4 D5:4 | E5:4 D5:4 | C5:4 E5:4 | D5:4 C5:4 | B4:8`,
+    roots: 'G2 C3 G2 D3 E2 C3 D3 G2', pad: 'G C G D Em C D G', padVol: .014},
+  'b_c8-2': {tempo: 152, loop: true, wave: 'square', style: 'drive', drums: 'khskkhsk',   // でんしゃの 町：ガタンゴトン げんきに
+    lead: `F5:1 F5:1 A5:1 C6:1 A5:2 F5:2 | G5:1 G5:1 Bb5:1 D6:1 C6:4 | A5:1 C6:1 F6:2 E6:1 D6:1 C6:2 | Bb5:2 A5:2 G5:4 |
+           F5:1 A5:1 C6:2 D6:1 C6:1 A5:2 | Bb5:1 D6:1 F6:2 E6:2 D6:2 | C6:2 A5:2 G5:2 E5:2 | F5:6 R:2`,
+    roots: 'F2 G2 F2 C3 F2 Bb2 C3 F2', pad: 'F Gm F C F Bb C F', padVol: .014},
+  boss_c8: {tempo: 168, loop: true, wave: 'square', style: 'drive', drums: 'kTskkhsk',
+    lead: `E5:1 G5:1 B5:2 A5:1 G5:1 F#5:2 | E5:1 F#5:1 G5:2 D5:4 | C5:1 E5:1 A5:2 G5:1 F#5:1 E5:2 | D#5:2 F#5:2 B4:4 |
+           E5:1 G5:1 B5:2 E6:2 D6:2 | C6:1 B5:1 A5:2 G5:4 | A5:1 G5:1 F#5:2 E5:2 D#5:2 | E5:6 R:2`,
+    lead2: `B4:4 E5:4 | D5:4 B4:4 | E5:4 C5:4 | B4:8 | G5:4 E5:4 | E5:4 B4:4 | C5:4 B4:4 | B4:8`,
+    roots: 'E2 G2 A2 B2 E2 C3 B2 E2', pad: 'Em G Am B Em C B Em', padVol: .016},
   b_weak: {tempo: 112, loop: true, wave: 'bell', style: 'calm', drums: 'k...k.h.',   // なみだのどうくつ：しっとり
     lead: `A5:2 C6:2 B5:2 G5:2 | A5:2 E5:2 A4:4 | F5:2 A5:2 G5:2 E5:2 | D5:2 E5:2 C5:4 |
            D5:2 F5:2 E5:2 A5:2 | G5:2 F5:2 E5:4 | F5:2 E5:2 D5:2 B4:2 | A4:6 R:2`,
