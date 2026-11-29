@@ -167,6 +167,7 @@ h1 small{display:block;font-size:.5em;color:var(--gold);text-shadow:1px 1px 0 #0
 .hero img.girl{transform-origin:50% 100%;animation:idleHero 1.2s steps(2) infinite}
 @keyframes idleHero{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-2px) scale(1,1.02)}}
 .mon img{transform-origin:50% 100%}
+.rareglow img{filter:drop-shadow(0 0 10px #fff3a0) drop-shadow(0 0 18px #ffb6ff)}
 .idle-slime,.idle-king{animation:idleSlime 1.2s ease-in-out infinite}
 @keyframes idleSlime{0%,100%{transform:scale(1.06,.94)}50%{transform:scale(.96,1.05)}}
 .idle-bat{animation:idleFly .9s ease-in-out infinite}
@@ -835,7 +836,7 @@ CHAPTERS.forEach((ch, ci) => {
 // ===== セーブ =====
 const DEF = {lv:1, exp:0, cleared:{}, beaten:{}, weak:{}, mode:'mix', kaki:'hand', style:'miracle', sound:true, bgm:true, total:0, intro:false,
   login:{last:'', streak:0, days:0}, daily:null, items:{potion:0, seed:0}, stamps:{},
-  km:{}, shards:0, stickers:{}, rushBest:0, rushPlays:0, dojo:{days:{}, streak:0, last:'', open:false}, log:{}, goal:20, coachHi:''};
+  km:{}, shards:0, stickers:{}, rushBest:0, rushPlays:0, monSeen:{}, dojo:{days:{}, streak:0, last:'', open:false}, log:{}, goal:20, coachHi:''};
 let S = JSON.parse(JSON.stringify(DEF));
 try { const d = JSON.parse(localStorage.getItem('kanjimagical2') || 'null'); if (d) S = Object.assign(JSON.parse(JSON.stringify(DEF)), d); } catch (e) {}
 // Macにもセーブを預ける（アドレスが変わっても記録がもどる）
@@ -1505,6 +1506,66 @@ const heroSrc = (lv = S.lv, p = '') => { const st = curStyle(); return st.img &&
 const lookName = () => curStyle().img ? curStyle().job : tierName(S.lv);
 const heroImg = (lv, cls = '') => `<img class="girl ${cls}" src="${heroSrc(lv)}" alt="${lv === S.lv ? lookName() : tierName(lv)}">`;
 const itemImg = (i, cls = '') => `<img class="${cls}" src="assets/item_${i + 1}.png" alt="${ACCS[i].name}">`;
+
+// ===== わるものの ローテーション =====
+// ステージごとに 追加の わるもの（絵は <art>_x1..4）。あそぶたびに 出る わるものが 入れかわる
+const EXTRA = {
+  c01:[['すべりだいスライム','slime'],['すなばモグラ','mush'],['シャボンだまおばけ','ghost'],['いたずらスズメ','bat']],
+  c61:[['けしゴムスライム','slime'],['リコーダーヘビ','mush'],['じょうろおばけ','ghost'],['うわばきコウモリ','bat']],
+  c62:[['クローバースライム','slime'],['いもむしモコモコ','mush'],['たんぽぽおばけ','ghost'],['バッタのピョンタ','bat']],
+  c11:[['プリンスライム','slime'],['マカロンガエル','mush'],['ドーナツおばけ','ghost'],['わたあめコウモリ','bat']],
+  c12:[['にくきゅうスライム','slime'],['ねぼすけデブねこ','mush'],['ねこじゃらしおばけ','ghost'],['ミケねこコウモリ','bat']],
+  c21:[['しおりスライム','slime'],['クレヨンへいたい','mush'],['ぬりえおばけ','ghost'],['ほんのむしコウモリ','bat']],
+  c22:[['つみきスライム','slime'],['びっくりばこピエロ','mush'],['おもちゃのひこうき','bat'],['ゼンマイロボ','golem']],
+  c31:[['おたまじゃくしスライム','slime'],['いたずらカッパ','mush'],['ホタルおばけ','ghost'],['いじわるカワセミ','bat']],
+  c32:[['にじいろスライム','slime'],['くものヒツジ','mush'],['かぜのこおばけ','ghost'],['いなずまコウモリ','bat']],
+  c41:[['おにぎりスライム','slime'],['ダイコンあし','mush'],['ひものおばけ','ghost'],['バナナコウモリ','bat']],
+  c42:[['わたがしスライム','slime'],['ネオンねこ','mush'],['おめんおばけ','ghost'],['ふうりんコウモリ','bat']],
+  c71:[['ゆきだるまスライム','slime'],['こおりのペンギン','mush'],['ふぶきおばけ','ghost'],['いたずらシマエナガ','bat']],
+  c72:[['きのこスライム','slime'],['いわトカゲ','mush'],['ほらあなおばけ','ghost'],['いじわるハヤブサ','bat']],
+  c81:[['くさむらスライム','slime'],['ラクダのこ','mush'],['ほしぞらおばけ','ghost'],['いたずらタカ','bat']],
+  c82:[['えきべんスライム','slime'],['かいさつロボ','golem'],['しんごうきおばけ','ghost'],['パンタグラフコウモリ','bat']],
+  c51:[['さくらスライム','slime'],['ひまわりおばけ','mush'],['ゆきのはなおばけ','ghost'],['もみじコウモリ','bat']],
+  c52:[['トゲトゲスライム','slime'],['まっくろネコ','mush'],['やみのランプおばけ','ghost'],['やみのカラス','bat']],
+};
+// どこにでも まよいこむ レアな わるもの（たおすと ほしのかけら）
+const RARE = [['きんいろスライム キラリン','slime','rare_1'],['にじいろユニコーン','mush','rare_2'],['ほしのこペガサス','bat','rare_3'],['たからばこミミック','golem','rare_4']];
+const RARE_RATE = .15, SHINY_RATE = .07;
+const srcOf = (st, m, i) => m[2] || st.art + '_' + (i + 1);
+function stagePool(st){
+  const fixed = i => i === st.mons.length - 1 || st.mons[i][3];
+  const pool = st.mons.map((m, i) => fixed(i) ? null : [m[0], m[1], srcOf(st, m, i)]).filter(Boolean);
+  (EXTRA[st.art] || []).forEach((m, i) => pool.push([m[0], m[1], st.art + '_x' + (i + 1)]));
+  return pool;
+}
+// きょうの ならび：ボスと ルナは そのまま、ほかは まだ あまり 会っていない わるものから えらぶ
+function makeLineup(st){
+  if (!st.ch) return st.mons.map((m, i) => [m[0], m[1], srcOf(st, m, i), m[3]]);
+  const seen = S.monSeen || (S.monSeen = {}), pool = stagePool(st).sort(() => Math.random() - .5);
+  pool.sort((a, b) => (seen[a[2]] || 0) - (seen[b[2]] || 0));
+  const line = []; let k = 0;
+  st.mons.forEach((m, i) => {
+    if (i === st.mons.length - 1 || m[3]) return line.push([m[0], m[1], srcOf(st, m, i), m[3]]);
+    line.push([...pool[k++ % pool.length]]);
+  });
+  const free = line.map((m, i) => i < line.length - 1 && !m[3] ? i : -1).filter(i => i >= 0);
+  // ならびの じゅんばんも まぜる
+  const sh = free.map(i => line[i]).sort(() => Math.random() - .5); free.forEach((i, j) => line[i] = sh[j]);
+  if (free.length && Math.random() < RARE_RATE) {
+    const fresh = RARE.filter(r => !seen[r[2]]), r = pick(fresh.length && Math.random() < .7 ? fresh : RARE);
+    line[pick(free)] = [r[0], r[1], r[2], {rare: 1}];
+  }
+  free.forEach(i => { if (!line[i][3] && Math.random() < SHINY_RATE) line[i] = [line[i][0], line[i][1], line[i][2], {shiny: 60 + Math.floor(Math.random() * 240)}]; });
+  return line;
+}
+function appearMsg(){
+  const m = B.mon;
+  if (m.rare) return `わあっ！ めずらしい ${m.name}が まよいこんだ！`;
+  if (m.shiny) return `キラキラ！ ${m.name}が あらわれた！`;
+  return `${m.first && !m.boss && !m.rival && !m.noir ? 'はじめて 見る ' : ''}${m.name}が あらわれた！`;
+}
+const curSrc = () => `assets/${B.line[B.mi][2]}.png`;
+const shinyCss = () => B.mon.shiny ? ` style="filter:hue-rotate(${B.mon.shiny}deg) saturate(1.3) drop-shadow(0 0 8px #fff8a0)"` : '';
 const monSrc = (st, i) => `assets/${st.mons[i][2] || st.art + '_' + (i + 1)}.png`;
 // ライバル「ルナ」の せりふ（1〜5 = とちゅうで 出てくる、6 = ラスボス、friend = なかよしに なったあとの れんしゅうじあい）
 // intro / lose は かいわ（L = ルナ、H = まほう少女）。hit = こうげきを うけたとき、taunt = こちらが まちがえたとき、pinch = HPが へったとき、flee = にげるとき
@@ -1743,6 +1804,8 @@ const STICKERS = (() => {
     const o = m[3] || {}, src = (m[2] || st.art + '_' + (i + 1)).replace(/_l$/, '');
     add(src, m[0], o.rival === 6 || o.noir ? 3 : o.rival || i === st.mons.length - 1 ? 2 : 1);
   })));
+  Object.entries(EXTRA).forEach(([art, ms]) => ms.forEach((m, i) => add(art + '_x' + (i + 1), m[0], 1)));
+  RARE.forEach(r => add(r[2], r[0], 2));
   WEAK_STAGE.mons.forEach((m, i) => add('weak_' + (i + 1), m[0], i === 2 ? 2 : 1));
   add('rival_5', 'なかなおりした ルナ', 3); add('rival_friend_3', 'えがおの ルナ', 3);
   return list;
@@ -2534,15 +2597,17 @@ function startStage(sid){
   const items = sid === 'weak' ? ALL.filter(a => S.weak[a.id]) : st.items;
   if (!items.length) return;
   const idx = st.diff;
-  B = {st, sid, art: st.art, idx, items, mi: 0, heroHp: maxHpOf(S.lv), mp: maxMpOf(S.lv), streak: 0, correct: 0, wrong: 0, busy: false, power: 1, makeup: true};
+  B = {st, sid, art: st.art, idx, items, mi: 0, line: makeLineup(st), heroHp: maxHpOf(S.lv), mp: maxMpOf(S.lv), streak: 0, correct: 0, wrong: 0, busy: false, power: 1, makeup: true};
   spawn();
   renderBattle();
 }
 function spawn(){
-  const m = B.st.mons[B.mi], boss = B.mi === B.st.mons.length - 1;
+  const m = B.line[B.mi], boss = B.mi === B.line.length - 1;
   const base = (24 + B.idx * 7) * 1.5;   // わるもののHP
   const o = m[3] || {};
-  B.mon = {name: m[0], type: m[1], boss, rival: o.rival, noir: o.noir, max: Math.round(boss ? base * (o.rival ? 3.2 : 2.6) : o.noir ? base * (o.noir === 2 ? 2.8 : 2.4) : o.rival ? base * 1.8 : base), atk: 8 + B.idx * 3 + (o.rival ? 3 : 0) + (o.noir === 2 ? 4 : 0)};
+  const seen = S.monSeen || (S.monSeen = {});
+  B.mon = {name: (o.shiny ? 'いろちがいの ' : '') + m[0], type: m[1], src: m[2], boss, rival: o.rival, noir: o.noir, rare: o.rare, shiny: o.shiny, first: !seen[m[2]],
+    max: Math.round(boss ? base * (o.rival ? 3.2 : 2.6) : o.noir ? base * (o.noir === 2 ? 2.8 : 2.4) : o.rival ? base * 1.8 : o.rare ? base * 1.3 : base), atk: 8 + B.idx * 3 + (o.rival ? 3 : 0) + (o.noir === 2 ? 4 : 0)};
   B.mon.hp = B.mon.max;
 }
 // もんだいを まんべんなく 出す：
@@ -2574,14 +2639,14 @@ function renderBattle(){
   <div class="top">
     <button class="btn small" id="back">◀ マップ</button>
     <div class="area">${st.ch ? `${st.ci}-${st.si + 1} ` : ''}${st.area}</div>
-    <div class="dots">${st.mons.map((_, i) => `<i class="${i < B.mi ? 'done' : i === B.mi ? 'now' : ''}"></i>`).join('')}</div>
+    <div class="dots">${B.line.map((_, i) => `<i class="${i < B.mi ? 'done' : i === B.mi ? 'now' : ''}"></i>`).join('')}</div>
   </div>
   <div class="arena ${B.mon.boss || B.mon.noir ? 'bossfight' : ''}" id="arena" style="background:url(assets/${st.bg}.jpg),linear-gradient(${st.sky[0]},${st.sky[1]})">
     ${petImg(1, 'pet')}
     ${allyOn() ? '<img class="ally" id="ally" src="assets/rival_friend_1.png" alt="ルナ">' : ''}
     <div class="mon ${B.mon.boss || B.mon.noir ? 'boss' : ''}" id="mon">
       <div class="mname">${B.mon.boss || B.mon.noir ? 'ボス・' : ''}${B.mon.name}</div>
-      <div id="monArt"><img class="idle-${B.mon.type}" src="${monSrc(st, B.mi)}" alt="${B.mon.name}"></div>
+      <div id="monArt" class="${B.mon.rare ? 'rareglow' : ''}"><img class="idle-${B.mon.type}" src="${curSrc()}" alt="${B.mon.name}"${shinyCss()}></div>
       <div class="bar hp"><i id="monHp" style="width:${B.mon.hp / B.mon.max * 100}%;background:var(--red)"></i></div>
     </div>
     <div class="hero ${S.lv >= 28 ? 'aura2' : S.lv >= 20 ? 'aura1' : ''}" id="hero">
@@ -2591,12 +2656,17 @@ function renderBattle(){
       <div class="hplabel" id="heroHpLbl"></div>
     </div>
   </div>
-  <div class="msg" id="msg">${B.mon.name}が あらわれた！</div>
+  <div class="msg" id="msg">${appearMsg()}</div>
   ${itemBar()}
   <section class="sheet" id="sheet"></section>`;
   $('#back').onclick = () => { B = null; renderMap(); };
   bindItems();
   updateHeroHp();
+  if ((B.mon.rare || B.mon.shiny) && B.mon.hp === B.mon.max && B.sparkShown !== B.mi) {
+    B.sparkShown = B.mi;
+    setTimeout(() => { if (!B || !$('#arena')) return; tone([[1568,.05],[2093,.05],[2637,.05],[3136,.25]], 'triangle', .05);
+      const p = arenaPoints(); burst(p.x1, p.y1, 'rainbow', 'star', 12, 120); }, 400);
+  }
   ['_atk', '_dmg'].forEach(p => { const im = new Image(); im.src = heroSrc(S.lv, p); });
   // ステージのはじめに へんしん！
   if (B.makeup) {
@@ -2605,7 +2675,7 @@ function renderBattle(){
     setTimeout(() => { $('.makeup')?.remove(); $('.skillcall')?.remove(); }, 1250);
     anim($('#heroArt'), 'boss-in', 1000);
     tone([[1047,.06],[1319,.06],[1568,.06],[2093,.06],[2637,.2]], 'triangle', .05);
-    $('#msg').textContent = `${lookName()}に へんしん！ ${B.mon.name}が あらわれた！`;
+    $('#msg').textContent = `${lookName()}に へんしん！ ${appearMsg()}`;
   }
   if (B.mon.rival && B.mon.hp === B.mon.max && B.rivalShown !== B.mi) {
     B.rivalShown = B.mi; B.pinch = false; if (B.mon.boss) B.bossShown = B.mi;
@@ -2659,7 +2729,7 @@ function rivalSay(text, who = 'L'){
 // アニメの カットインのように かいわを 見せる
 function rivalCutin(lines, then){
   let k = 0;
-  const src = monSrc(B.st, B.mi);
+  const src = curSrc();
   const show = () => {
     const [who, text] = lines[k], last = k === lines.length - 1, L = who !== 'H', N = who === 'N';
     // ルナの 絵は 右むきなので はんてんして、左にいる まほう少女の ほうを むかせる
@@ -3060,9 +3130,13 @@ function defeat(ups, accs){
   $('#monArt').classList.add(big ? 'die-boss' : 'die');
   const p = arenaPoints(); burst(p.x1, p.y1, '#ff9ad5', 'heart', big ? 16 : 10, big ? 140 : 90);
   if (big) { anim($('#arena'), 'shake-big', 550); setTimeout(() => B && $('#arena') && burst(p.x1, p.y1 - 40, 'rainbow', 'star', 14, 160), 600); }
-  const bonus = Math.round(big ? 60 + B.idx * 10 : 15 + B.idx * 3);
+  const bonus = Math.round((big ? 60 + B.idx * 10 : 15 + B.idx * 3) * (B.mon.rare ? 2.5 : B.mon.shiny ? 1.5 : 1));
   ups = ups.concat(addExp(bonus));
   S.beaten[B.sid] = (S.beaten[B.sid] || 0) + 1;
+  const ms = S.monSeen || (S.monSeen = {}); ms[B.mon.src] = (ms[B.mon.src] || 0) + 1;
+  if (B.mon.rare) earnShards(3, 'めずらしい わるもの');
+  else if (B.mon.shiny) earnShards(1, 'いろちがい');
+  if (B.mon.rare && !S.stickers[B.mon.src]) S.stickers[B.mon.src] = 1;
   track('kill'); if (B.mon.boss) track('boss');
   $('#msg').textContent = B.mon.rival ? `ルナに かった！ けいけんち +${bonus}` : `${B.mon.name}を やっつけた！ キラキラの ひかりに なった！ けいけんち +${bonus}`;
   save();
@@ -3073,7 +3147,7 @@ function defeat(ups, accs){
       if (B.mon.noir) return (B.mon.noir === 1 ? showNoirTransform : showNoirPower)(() => { B.mi++; spawn(); renderBattle(); });
       if (B.mon.boss) return stageClear();
       B.mi++; spawn(); renderBattle();
-      $('#msg').textContent = `${B.mon.name}が あらわれた！`;
+      $('#msg').textContent = appearMsg();
     });
   }, big ? 1600 : 1000);
 }
@@ -3087,6 +3161,10 @@ async function rivalExit(ups, accs){
   const bonus = Math.round(last ? 60 + B.idx * 10 : 25 + B.idx * 5);
   ups = ups.concat(addExp(bonus));
   S.beaten[B.sid] = (S.beaten[B.sid] || 0) + 1;
+  const ms = S.monSeen || (S.monSeen = {}); ms[B.mon.src] = (ms[B.mon.src] || 0) + 1;
+  if (B.mon.rare) earnShards(3, 'めずらしい わるもの');
+  else if (B.mon.shiny) earnShards(1, 'いろちがい');
+  if (B.mon.rare && !S.stickers[B.mon.src]) S.stickers[B.mon.src] = 1;
   track('kill'); if (B.mon.boss) track('boss');
   $('#msg').textContent = `ルナに かった！ けいけんち +${bonus}　（タップで すすむ）`;
   save();
@@ -3123,7 +3201,7 @@ async function rivalExit(ups, accs){
   rewards(ups, accs, () => {
     if (last) return showEnding(stageClear);
     B.mi++; spawn(); renderBattle();
-    $('#msg').textContent = `${B.mon.name}が あらわれた！`;
+    $('#msg').textContent = appearMsg();
   });
 }
 // かみしばいのように 1まいずつ 見せる
