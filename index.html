@@ -3481,7 +3481,7 @@ function stageClear(){
 // 入りかた：マップの タイトル「まほう少女 かんじミラクル」を 4びょう いないに 7回 タップ → あいことばを 入れる
 // こどもの セーブ（kanjimagical2）は そのまま。デバッグ中は べつの セーブ（kanjimagical2_debug）を つかい、Macにも おくらない。
 // アプリを とじる（タブを とじる）と ふつうに もどる。
-const DEBUG_PASS = '0222';
+const DEBUG_PASS = '1111';
 function dbgUnlockAll(lv){
   S.lv = lv || 50; S.exp = 0; S.intro = true; S.friend = true;
   STAGE_LIST.forEach(st => { S.cleared[st.id] = Math.max(1, S.cleared[st.id] || 0); S.beaten[st.id] = Math.max(1, S.beaten[st.id] || 0); });
