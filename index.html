@@ -851,10 +851,13 @@ const DEF = {lv:1, exp:0, cleared:{}, beaten:{}, weak:{}, mode:'mix', kaki:'hand
   login:{last:'', streak:0, days:0}, daily:null, items:{potion:0, seed:0}, stamps:{},
   km:{}, shards:0, stickers:{}, rushBest:0, rushPlays:0, monSeen:{}, met:{}, party:'', bond:{}, gp:{atk:0, hp:0, mp:0, luck:0}, dojo:{days:{}, streak:0, last:'', open:false}, log:{}, goal:20, coachHi:''};
 let S = JSON.parse(JSON.stringify(DEF));
-try { const d = JSON.parse(localStorage.getItem('kanjimagical2') || 'null'); if (d) S = Object.assign(JSON.parse(JSON.stringify(DEF)), d); } catch (e) {}
+// おとな用 デバッグモード（タイトルを 7回 タップ → あいことば）。こどもの セーブとは べつに しまい、Macにも おくらない
+const DBG = (() => { try { return sessionStorage.getItem('kmDebug') === '1'; } catch (e) { return false; } })();
+const SKEY = DBG ? 'kanjimagical2_debug' : 'kanjimagical2';
+try { const d = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (d) S = Object.assign(JSON.parse(JSON.stringify(DEF)), d); } catch (e) {}
 // Macにもセーブを預ける（アドレスが変わっても記録がもどる）
 const PAGES = location.hostname.endsWith('github.io');
-const SYNC = location.protocol.startsWith('http') && !PAGES;
+const SYNC = location.protocol.startsWith('http') && !PAGES && !DBG;
 const prog = d => [d.total || 0, d.lv || 0, d.exp || 0];
 const ahead = (a, b) => { const x = prog(a), y = prog(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
 let syncT = 0;
@@ -862,9 +865,9 @@ function pushSave(force){ if (!SYNC) return; clearTimeout(syncT); syncT = setTim
   fetch('api/save' + (force ? '?force=1' : ''), {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(S)}).catch(() => {});
 }, force ? 0 : 800); }
 // 「かき」は 手で書くモードを きほんにする（まえの セーブも 1回だけ きりかえ）
-if (!S.kakiHand) { S.kaki = 'hand'; S.kakiHand = true; try { localStorage.setItem('kanjimagical2', JSON.stringify(S)); } catch (e) {} }
-function save(force){ try { localStorage.setItem('kanjimagical2', JSON.stringify(S)); } catch (e) {} pushSave(force); }
-if (SYNC || PAGES) fetch(PAGES ? 'save.json' : 'api/save', {cache:'no-store'}).then(r => r.json()).then(d => {
+if (!S.kakiHand) { S.kaki = 'hand'; S.kakiHand = true; try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) {} }
+function save(force){ try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) {} pushSave(force); }
+if (!DBG && (SYNC || PAGES)) fetch(PAGES ? 'save.json' : 'api/save', {cache:'no-store'}).then(r => r.json()).then(d => {
   if (d && typeof d === 'object' && ahead(d, S)) {
     try { localStorage.setItem('kanjimagical2', JSON.stringify(Object.assign({}, d, {sound:S.sound, bgm:S.bgm}))); } catch (e) {}
     location.reload();
@@ -3473,6 +3476,67 @@ function stageClear(){
       $('#again').onclick = () => { closeOv(); startStage(sid); };
     });
 }
+
+// ===== おとな用 デバッグモード =====
+// 入りかた：マップの タイトル「まほう少女 かんじミラクル」を 4びょう いないに 7回 タップ → あいことばを 入れる
+// こどもの セーブ（kanjimagical2）は そのまま。デバッグ中は べつの セーブ（kanjimagical2_debug）を つかい、Macにも おくらない。
+// アプリを とじる（タブを とじる）と ふつうに もどる。
+const DEBUG_PASS = '0222';
+function dbgUnlockAll(lv){
+  S.lv = lv || 50; S.exp = 0; S.intro = true; S.friend = true;
+  STAGE_LIST.forEach(st => { S.cleared[st.id] = Math.max(1, S.cleared[st.id] || 0); S.beaten[st.id] = Math.max(1, S.beaten[st.id] || 0); });
+  S.total = Math.max(S.total || 0, 300);
+  S.items.potion = 99; S.items.seed = 99; S.shards = 999;
+  STICKERS.forEach(x => { S.stickers[x.src] = Math.max(1, S.stickers[x.src] || 0); });
+  S.met = S.met || {}; S.bond = S.bond || {};
+  FRIENDS.forEach(f => { if (!f.luna) S.met[f.id] = true; S.bond[f.id] = Math.max(S.bond[f.id] || 0, 250); });
+  KANJI_POOL.forEach(c => { S.km[c] = Math.max(S.km[c] || 0, 10); });
+  if (!Object.keys(S.weak).length) ALL.slice(0, 6).forEach(it => { S.weak[it.id] = 1; });   // にがて ふくしゅうも ためせるように
+  S.dojo.open = true; S.rushBest = Math.max(S.rushBest || 0, 30);
+  save();
+}
+function dbgPanel(){
+  overlay(`<h3>🛠 デバッグモード</h3>
+    <p style="font-size:.85em">こどもの セーブとは べつの きろくです。ここで かえても こどもの きろくは かわりません。</p>
+    <div style="display:grid;gap:8px;margin:10px 0">
+      <label>レベル <input id="dbgLv" type="number" min="1" max="99" value="${S.lv}" style="width:5em;font-size:1em"> <button class="btn small" id="dbgLvGo">セット</button></label>
+      <button class="btn" id="dbgAll">ぜんぶ ひらく（Lv50・全ステージ・アイテム・シール・なかま）</button>
+      <button class="btn" id="dbgItems">アイテム・かけら を 99に</button>
+      <button class="btn" id="dbgGp">ほしのちから を もどす</button>
+      <button class="btn" id="dbgFresh">さいしょから（デバッグ用 セーブを けす）</button>
+      <button class="btn gold" id="dbgExit">デバッグを おわる（ふつうに もどる）</button>
+    </div>
+    <button class="btn small" data-close>とじる</button>`, () => {
+    const done = msg => { closeOv(); toast(msg); B ? null : renderMap(); };
+    $('#dbgLvGo').onclick = () => { const v = Math.max(1, Math.min(99, parseInt($('#dbgLv').value) || 1)); S.lv = v; S.exp = 0; save(); done('Lv ' + v + ' に した'); };
+    $('#dbgAll').onclick = () => { dbgUnlockAll(Math.max(50, S.lv)); done('ぜんぶ ひらいた'); };
+    $('#dbgItems').onclick = () => { S.items.potion = 99; S.items.seed = 99; S.shards = 999; save(); done('アイテム 99'); };
+    $('#dbgGp').onclick = () => { S.gp = {atk:0, hp:0, mp:0, luck:0}; save(); done('ほしのちから を もどした'); };
+    $('#dbgFresh').onclick = () => { if (!confirm('デバッグ用の セーブを けして さいしょから？（こどもの セーブは けしません）')) return; localStorage.removeItem(SKEY); location.reload(); };
+    $('#dbgExit').onclick = () => { try { sessionStorage.removeItem('kmDebug'); } catch (e) {} location.reload(); };
+  });
+}
+(() => {
+  let taps = [];
+  document.addEventListener('click', e => {
+    if (!e.target.closest || !e.target.closest('header h1')) return;
+    const now = Date.now(); taps = taps.filter(t => now - t < 4000); taps.push(now);
+    if (taps.length < 7) return;
+    taps = [];
+    if (DBG) return dbgPanel();
+    const p = prompt('あいことば');
+    if (p !== DEBUG_PASS) return;
+    try { sessionStorage.setItem('kmDebug', '1'); } catch (e) { return; }
+    if (!localStorage.getItem('kanjimagical2_debug')) sessionStorage.setItem('kmDebugNew', '1');   // はじめては ぜんぶ ひらいた じょうたいで
+    location.reload();
+  });
+  if (!DBG) return;
+  if (sessionStorage.getItem('kmDebugNew')) { sessionStorage.removeItem('kmDebugNew'); dbgUnlockAll(50); }
+  const b = document.createElement('button');
+  b.textContent = '🛠 DEBUG'; b.id = 'dbgBtn';
+  b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:9;background:#c0392b;color:#fff;border:2px solid #fff;border-radius:8px;padding:4px 8px;font-size:12px;font-weight:bold;opacity:.85';
+  b.onclick = dbgPanel; document.body.appendChild(b);
+})();
 
 renderMap();
 </script>
