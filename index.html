@@ -345,6 +345,49 @@ h1 small{display:block;font-size:.5em;color:var(--gold);text-shadow:1px 1px 0 #0
 .capsule.r3{background:linear-gradient(180deg,#ffd86b 0 50%,#fff 50%);box-shadow:0 0 40px 10px rgba(255,216,107,.9)}
 @keyframes capShake{0%,100%{transform:none}15%{transform:rotate(-14deg)}30%{transform:rotate(12deg)}45%{transform:rotate(-10deg)}60%{transform:rotate(8deg)}75%{transform:rotate(-4deg)}}
 .stk-get{width:140px!important;height:140px!important;object-fit:contain;animation:accGet .9s cubic-bezier(.2,1.6,.4,1);filter:drop-shadow(0 0 12px #fff6a0)}
+.mstat{position:absolute;top:8px;left:70px;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:13px;pointer-events:none}
+.mstat span{padding:1px 8px;border-radius:999px;background:rgba(30,10,50,.85);white-space:nowrap}
+.mstat .chg{color:#ffd84d;border:1px solid #ffd84d;animation:chgblink .5s infinite alternate}
+.mstat .brk{color:#8fe3ff;border:1px solid #8fe3ff}
+.mstat .bar2{color:#bfeaff;border:1px solid #bfeaff}
+@keyframes chgblink{to{opacity:.55}}
+#monArt{position:relative}
+#monArt.charging{filter:drop-shadow(0 0 10px #ffd84d) drop-shadow(0 0 3px #ff8a3c)}
+#monArt.raged{filter:drop-shadow(0 0 12px #ff2a4a) saturate(1.5)}
+#monArt.charging.raged{filter:drop-shadow(0 0 12px #ff2a4a) drop-shadow(0 0 8px #ffd84d) saturate(1.5)}
+#monArt.stunned img{filter:brightness(1.15) grayscale(.35)}
+#monArt.stunned::after{content:'★ ★ ★';position:absolute;left:0;right:0;top:-4px;text-align:center;color:#ffe066;font-size:16px;text-shadow:0 0 6px #fff,1px 1px 0 #000;animation:stunspin 1s linear infinite;pointer-events:none}
+@keyframes stunspin{0%{transform:translateX(-10px)}50%{transform:translateX(10px)}100%{transform:translateX(-10px)}}
+#monArt.barrier::before{content:'';position:absolute;inset:-8px -14px -4px;border-radius:50%;border:3px solid rgba(170,235,255,.9);background:radial-gradient(circle,rgba(170,235,255,0) 45%,rgba(170,235,255,.35));box-shadow:0 0 18px #8fe3ff,inset 0 0 14px #bfeaff;animation:barrierpulse 1.2s ease-in-out infinite alternate;pointer-events:none;z-index:2}
+@keyframes barrierpulse{to{opacity:.6;transform:scale(1.04)}}
+.bosscall.chgcall{color:#ffd84d;font-size:clamp(20px,5vw,30px);top:12%;text-shadow:3px 3px 0 #000,0 0 14px #fa0;letter-spacing:.05em}
+.bosscall.brkcall{color:#8fe3ff;text-shadow:3px 3px 0 #003,0 0 18px #6cf}
+.ink{position:fixed;z-index:40;pointer-events:none;filter:drop-shadow(0 0 10px #ff7fd0)}
+.gtbtn{position:relative;overflow:hidden}
+.gtbtn .gfill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ff7fbf,#ffd84d,#6dffb0);opacity:.4;z-index:0;transition:width .3s}
+.gtbtn b,.gtbtn small{position:relative;z-index:1}
+.gtbtn.hot:not([disabled]){border-color:#ffd84d;box-shadow:0 0 14px #ffd84d;animation:chgblink .45s infinite alternate}
+.gattai{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden;animation:gfade 1.9s forwards}
+.gattai .gband{position:absolute;inset:-50%;background:conic-gradient(#ff5a8a,#ffd84d,#6dffb0,#6fc8ff,#c48cff,#ff5a8a);opacity:.5;animation:spin 2.5s linear infinite}
+.gattai img{position:absolute;bottom:6px;height:230px;width:auto;filter:drop-shadow(0 0 10px #fff)}
+.gattai .gh{left:6%;animation:ginl .5s ease-out both}
+.gattai .gf{right:6%;transform:scaleX(-1);animation:ginr .5s .2s ease-out both}
+.gattai .gname{position:absolute;left:0;right:0;top:10%;text-align:center;font-size:clamp(22px,5.5vw,36px);color:#fff;text-shadow:3px 3px 0 #a0306f,0 0 18px #ff7fbf;animation:gname .6s .4s both;z-index:1}
+@keyframes ginl{from{transform:translateX(-130%)}to{transform:none}}
+@keyframes ginr{from{transform:translateX(130%) scaleX(-1)}to{transform:scaleX(-1)}}
+@keyframes gname{from{transform:scale(2.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes gfade{0%,88%{opacity:1}100%{opacity:0}}
+.happen{position:absolute;z-index:7;width:60px;height:60px;padding:0;border:0;background:none;cursor:pointer;touch-action:none}
+.happen svg,.happen img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 8px #fff)}
+.happen svg{animation:spin 1.5s linear infinite}
+.happen i{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-style:normal;font-size:11px;color:#fff;background:rgba(255,90,160,.9);border-radius:999px;padding:0 6px;white-space:nowrap}
+.happen.star{animation:hstar 4.6s linear forwards}
+.happen.float1{left:42%;animation:hfloat 4.6s ease-in-out forwards}
+.happen.float2{left:20%;animation:hfloat 4.6s ease-in-out forwards}
+.happen.drop{left:36%;animation:hdrop 4.6s forwards}
+@keyframes hstar{from{left:102%;top:6%}to{left:-18%;top:34%}}
+@keyframes hfloat{0%{top:-25%}15%{top:10%}35%{top:22%}55%{top:8%}75%{top:20%}100%{top:-30%}}
+@keyframes hdrop{0%{top:-25%}18%{top:16%}24%{top:10%}30%{top:16%}88%{top:16%;opacity:1}100%{top:16%;opacity:0}}
 .rush-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
 .rush-score{font-size:28px;color:var(--gold);font-variant-numeric:tabular-nums;text-shadow:2px 2px 0 #000}
 .rush-combo{font-size:16px;color:var(--pink);min-height:1.4em;text-align:center}
@@ -1036,7 +1079,7 @@ const SE = (() => {
 // ===== こえ（VOICEVOX で つくった みじかい セリフ）=====
 const VOICE = (() => {
   const buf = {}, LIST = ['h_ei','h_yaa','h_sore','h_ikke','h_kya','h_itai','h_yatta','h_yattane','h_dekita','h_henshin','h_makenai',
-    'h_sp_star','h_sp_heal','h_sp_shield','h_sp_hint','h_sp_song','h_sp_time','h_ult','h_get','l_shoubu','l_kya','l_oboete','l_yaru','b_hello','b_goal','b_rest','b_good','f1_hi','f1_sk','f2_hi','f2_sk','f3_hi','f3_sk','f4_hi','f4_sk','f5_hi','f5_sk','h_grow'];
+    'h_sp_star','h_sp_heal','h_sp_shield','h_sp_hint','h_sp_song','h_sp_time','h_ult','h_get','l_shoubu','l_kya','l_oboete','l_yaru','b_hello','b_goal','b_rest','b_good','f1_hi','f1_sk','f2_hi','f2_sk','f3_hi','f3_sk','f4_hi','f4_sk','f5_hi','f5_sk','h_grow','h_gattai','h_break','h_jouzu'];
   let loading = false, lastSrc = null, lastAt = 0;
   function load(){
     if (loading) return; loading = true;
@@ -2684,6 +2727,7 @@ function itemBar(){
   return `<div class="itembar" id="itembar">${Object.entries(ITEMS_INFO).map(([k, v]) =>
     `<button class="btn small itembtn" data-k="${k}" ${S.items[k] ? '' : 'disabled'} title="${v.desc}"><i class="ico">${v.icon}</i>${v.name} ×${S.items[k]}</button>`).join('')}
     ${spButton()}
+    ${gattaiBtn()}
     ${B.power > 1 ? '<span class="buff">まほう1.5ばい中</span>' : ''}${B.charge ? '<span class="buff">スターシュート じゅんびOK</span>' : ''}${B.shield ? `<span class="buff">シールド のこり${B.shield}回</span>` : ''}${B.song ? `<span class="buff">エールソング のこり${B.song}回</span>` : ''}${B.timeGuard ? '<span class="buff">タイムリバース じゅんびOK</span>' : ''}</div>`;
 }
 function spButton(){
@@ -2728,6 +2772,7 @@ function showHint(){
   else $('#sheet .sentence')?.insertAdjacentHTML('afterend', `<div class="judge">ヒント：さいしょの 字は「<b>${esc([...correct][0])}</b>」</div>`);
 }
 function bindItems(){
+  const gb = $('#gtBtn'); if (gb) gb.onclick = gattai;
   document.querySelectorAll('.itembtn').forEach(b => b.onclick = () => {
     const k = b.dataset.k; if (!S.items[k] || B.busy) return;
     if (k === 'potion') { if (B.heroHp >= maxHpOf(S.lv)) return toast('HPは まんたんだよ'); B.heroHp = maxHpOf(S.lv); updateHeroHp(); $('#msg').textContent = 'ハートキャンディを たべた！ HPが ぜんぶ かいふくした！'; tone([[880,.08],[1175,.08],[1568,.2]], 'triangle', .07); }
@@ -2770,6 +2815,7 @@ function spawn(){
   B.mon = {name: (o.shiny ? 'いろちがいの ' : '') + (tr.pre || '') + m[0], type: m[1], src: m[2], boss, rival: o.rival, noir: o.noir, rare: o.rare, shiny: o.shiny, trait: o.trait, guest: o.guest, sleepy: tr.sleepy, expMul: tr.exp || 1, first: !seen[m[2]],
     max: Math.round((boss ? base * (o.rival ? 3.2 : 2.6) : o.noir ? base * (o.noir === 2 ? 2.8 : 2.4) : o.rival ? base * 1.8 : o.rare ? base * 1.3 : base) * (tr.hp || 1)), atk: (8 + B.idx * 3 + (o.rival ? 3 : 0) + (o.noir === 2 ? 4 : 0)) * (tr.atk || 1)};
   B.mon.hp = B.mon.max;
+  B.charging = 0; B.broken = 0; B.qn = 0;
 }
 // もんだいを まんべんなく 出す：
 // ・これまでに 出た 回数を おぼえておき、いちばん 少ない もんだいから 出す（なんどあそんでも ぜんぶ 出る）
@@ -2788,7 +2834,7 @@ function nextItem(){
   const it = pick(pool.filter(x => tot(x) === min));
   recent.push(it);
   const [y, k] = cnt(it);
-  const kind = S.mode !== 'mix' ? S.mode : !y && !k ? (Math.random() < .7 ? 'kaki' : 'yomi') : k <= y * 2 ? 'kaki' : 'yomi';
+  const kind = B.mon && B.mon.barrier > 0 && S.mode !== 'yomi' ? 'kaki' : S.mode !== 'mix' ? S.mode : !y && !k ? (Math.random() < .7 ? 'kaki' : 'yomi') : k <= y * 2 ? 'kaki' : 'yomi';
   seen[it.id] = [y + (kind === 'yomi' ? 1 : 0), k + (kind === 'kaki' ? 1 : 0)];
   save();
   return {it, kind};
@@ -2804,6 +2850,7 @@ function renderBattle(){
   </div>
   <div class="arena ${B.mon.boss || B.mon.noir ? 'bossfight' : ''}" id="arena" style="background:url(assets/${st.bg}.jpg),linear-gradient(${st.sky[0]},${st.sky[1]})">
     ${petImg(1, 'pet')}
+    <div class="mstat" id="mstat"></div>
     ${allyOn() ? `<img class="ally" id="ally" src="${friendImg(partner())}" alt="${partner().name}">` : ''}
     <div class="mon ${B.mon.boss || B.mon.noir ? 'boss' : ''}" id="mon">
       <div class="mname">${B.mon.boss || B.mon.noir ? 'ボス・' : ''}${B.mon.name}</div>
@@ -2823,6 +2870,7 @@ function renderBattle(){
   $('#back').onclick = () => { B = null; renderMap(); };
   bindItems();
   updateHeroHp();
+  refreshMon();
   if ((B.mon.rare || B.mon.shiny) && B.mon.hp === B.mon.max && B.sparkShown !== B.mi) {
     B.sparkShown = B.mi;
     setTimeout(() => { if (!B || !$('#arena')) return; tone([[1568,.05],[2093,.05],[2637,.05],[3136,.25]], 'triangle', .05);
@@ -2911,7 +2959,9 @@ function heroPose(p){ const im = $('#heroArt img.girl'); if (!im) return; im.src
 function petFace(n, ms = 900){ const p = $('#arena .pet'); if (!p) return; p.src = `assets/pet_${n}.png`; clearTimeout(petFace.t); petFace.t = setTimeout(() => { const q = $('#arena .pet'); if (q) q.src = 'assets/pet_1.png'; }, ms); }
 function askNext(){
   B.busy = false; B.hinted = false;
+  const again = !!B.retry;
   B.q = B.retry || nextItem(); B.retry = null;
+  if (!again) { B.qn = (B.qn || 0) + 1; maybeCharge(); maybeHappen(); }
   setTimeout(refreshBar, 0);
   const {it, kind} = B.q;
   const handMode = kind === 'kaki' && S.kaki === 'hand';
@@ -2966,18 +3016,18 @@ function judgePad(it){
     if (r.best && r.best !== chars[i]) return `${head}「${esc(r.best)}」に見えるよ`;
     return `${head}形をよく見てもういちど`;
   }).filter(Boolean);
-  return {ok, notes, empty: !strokes.length};
+  return {ok, notes, empty: !strokes.length, results};
 }
 // 書いた画を正しい漢字・似た漢字と比べて自動で丸つけ
 function autoGrade(it){
   const cv = $('#pad'), strokes = cv._strokes || [];
   if (!strokes.length) { $('#judgeMsg')?.remove(); $('#handBtns').insertAdjacentHTML('beforebegin', '<div class="judge" id="judgeMsg">マスに かん字を 書いてから おしてね</div>'); return; }
   if (B.busy) return; B.busy = true;
-  const {ok, notes} = judgePad(it);
+  const {ok, notes, results} = judgePad(it);
   cv.style.pointerEvents = 'none';
   $('#judgeMsg')?.remove();
   $('#handBtns').outerHTML = `<div class="judge ${ok ? 'ok' : 'ng'}" id="judgeMsg"><b>${ok ? '◯ せいかい！' : '✕ ざんねん'}</b>${notes.length ? '<br>' + notes.join('<br>') : ''}</div>`;
-  if (ok) { $('#judgeMsg').insertAdjacentHTML('afterend', `<div class="answer">こたえ：<b>${esc(it.target)}</b>${esc(it.post)}</div>`); setTimeout(onCorrect, 700); return; }
+  if (ok) { $('#judgeMsg').insertAdjacentHTML('afterend', `<div class="answer">こたえ：<b>${esc(it.target)}</b>${esc(it.post)}</div>`); B.ink = makeInk(); B.inkGood = results.every(r => r && r.targetCost < .12); setTimeout(onCorrect, 700); return; }
   onWrong(false);
   setTimeout(() => {
     const r = $('#sheet .row'); if (!r) return;
@@ -2988,7 +3038,7 @@ function autoGrade(it){
       B.wrong--; B.heroHp = Math.min(maxHpOf(S.lv), B.heroHp + Math.round(B.mon.atk)); updateHeroHp();
       document.querySelectorAll('#sheet .row, #sheet .answer').forEach(x => x.remove());
       $('#judgeMsg').outerHTML = '<div class="judge ok" id="judgeMsg"><b>◯ せいかいにしたよ</b></div>';
-      B.busy = true; onCorrect();
+      B.busy = true; B.ink = makeInk(); onCorrect();
     };
   }, 350);
 }
@@ -2997,7 +3047,7 @@ function selfGrade(it){
     <div class="row"><button class="btn gold" id="selfOk">○ あってた！</button><button class="btn" id="selfNg">× まちがえた</button></div>`;
   const hb = $('#handBtns');
   hb ? hb.outerHTML = html : $('#sheet').insertAdjacentHTML('beforeend', html);
-  $('#selfOk').onclick = () => { if (B.busy) return; B.busy = true; onCorrect(); };
+  $('#selfOk').onclick = () => { if (B.busy) return; B.busy = true; B.ink = makeInk(); onCorrect(); };
   $('#selfNg').onclick = () => { if (B.busy) return; B.busy = true; onWrong(true); };
 }
 function setupPad(n){
@@ -3105,8 +3155,179 @@ function rewards(ups, accs, then){
   if (accs.length) return showAcc(accs[0], () => rewards([], accs.slice(1), then));
   then();
 }
+
+// ===== バトルを もっと たのしく =====
+// ① 書いた 字が まほうに なって とんでいく
+function makeInk(){
+  const cv = $('#pad'), st = cv && cv._strokes;
+  if (!st || !st.length) return null;
+  const pts = st.flat(), pad = 16;
+  const x0 = Math.min(...pts.map(p => p[0])) - pad, y0 = Math.min(...pts.map(p => p[1])) - pad;
+  const w = Math.max(40, Math.max(...pts.map(p => p[0])) + pad - x0), h = Math.max(40, Math.max(...pts.map(p => p[1])) + pad - y0);
+  const c = document.createElement('canvas'); c.width = w * 2; c.height = h * 2;
+  const g = c.getContext('2d'); g.scale(2, 2); g.translate(-x0, -y0); g.lineCap = g.lineJoin = 'round';
+  const lw = Math.max(4, (cv._box || 200) / 26);
+  [[lw * 2.6, 'rgba(255,120,200,.55)', 16], [lw * 1.4, '#ffd6f0', 8], [lw * .7, '#ffffff', 0]].forEach(([lw2, col, bl]) => {
+    g.lineWidth = lw2; g.strokeStyle = col; g.shadowColor = '#ff5ab4'; g.shadowBlur = bl;
+    st.forEach(s => { g.beginPath(); g.moveTo(s[0][0], s[0][1]); s.forEach(q => g.lineTo(q[0], q[1])); if (s.length === 1) g.lineTo(s[0][0] + .1, s[0][1]); g.stroke(); });
+  });
+  const r = cv.getBoundingClientRect(), sx = r.width / (parseFloat(cv.style.width) || r.width);
+  return {url: c.toDataURL(), left: r.left + x0 * sx, top: r.top + y0 * sx, w: w * sx, h: h * sx};
+}
+function castInk(ink, done){
+  const mi = $('#monArt img'); if (!mi || !$('#arena')) return done();
+  const m = mi.getBoundingClientRect(), el = document.createElement('img');
+  el.src = ink.url; el.className = 'ink'; el.alt = '';
+  el.style.cssText = `left:${ink.left}px;top:${ink.top}px;width:${ink.w}px;height:${ink.h}px`;
+  document.body.appendChild(el);
+  const dx = m.left + m.width / 2 - (ink.left + ink.w / 2), dy = m.top + m.height * .5 - (ink.top + ink.h / 2);
+  const sc = Math.max(.5, Math.min(1.3, 140 / Math.max(ink.w, ink.h)));
+  tone([[1568,.04],[2093,.04],[2637,.12]], 'triangle', .05);
+  const a = el.animate([
+    {transform: 'translate(0,0) scale(1)'},
+    {transform: 'translate(0,-40px) scale(1.2) rotate(-6deg)', offset: .35},
+    {transform: `translate(${dx}px,${dy}px) scale(${sc}) rotate(8deg)`}], {duration: 620, easing: 'ease-in'});
+  a.onfinish = () => { el.remove(); if ($('#arena') && $('#monArt img')) { const p = arenaPoints(); burst(p.x1, p.y1, 'rainbow', 'star', 14, 120); } done(); };
+}
+// わるものの じょうたい（ため・ブレイク・ほんき・バリア）を 見せる
+function refreshMon(){
+  const ms = $('#mstat'), ma = $('#monArt'); if (!B || !ms || !ma) return;
+  ms.innerHTML = (B.charging ? `<span class="chg">⚡ ためている！ あと${B.charging}もん</span>` : '')
+    + (B.broken ? '<span class="brk">★ ブレイク中</span>' : '')
+    + (B.mon.barrier > 0 ? `<span class="bar2">バリア ${'◆'.repeat(B.mon.barrier)}</span>` : '');
+  ma.classList.toggle('charging', !!B.charging);
+  ma.classList.toggle('stunned', !!B.broken);
+  ma.classList.toggle('raged', !!B.mon.raged);
+  ma.classList.toggle('barrier', B.mon.barrier > 0);
+}
+// ④ わるものが ちからを ためる（つぎの 2もんを れんぞくで 正かいすると とめられる）
+function maybeCharge(){
+  if (B.mon.rival || B.charging || B.broken || B.qn < 2 || B.mon.hp <= 0) return;
+  if (Math.random() >= (B.mon.raged ? .45 : B.mon.boss || B.mon.noir ? .3 : .16)) return;
+  B.charging = 2;
+  setTimeout(() => {
+    if (!B || !$('#arena') || !B.charging) return;
+    refreshMon(); anim($('#monArt'), 'm-atk', 600);
+    tone([[220,.08],[262,.08],[330,.08],[392,.2]], 'sawtooth', .04);
+    $('#arena').insertAdjacentHTML('beforeend', '<div class="bosscall chgcall">⚡ ちからを ためている！</div>'); setTimeout(() => $('.chgcall')?.remove(), 1500);
+    $('#msg').textContent = `${B.mon.name}が ちからを ためている！ 2もん れんぞくで 正かいすると とめられるよ！`;
+  }, 250);
+}
+// ⑥ ボスが ほんきモードに へんしん（HPが はんぶんに なったら）
+function checkRage(){
+  if (B.mon.boss && !B.mon.rival && !B.mon.noir && !B.mon.raged && B.mon.hp > 0 && B.mon.hp <= B.mon.max * .5) { B.mon.raged = true; B.rageNow = true; }
+}
+function bossRage(then){
+  if (B) B.rageNow = false;
+  if (!B || !$('#arena')) return then();
+  const nm = B.mon.name;
+  B.mon.atk0 = B.mon.atk; B.mon.name0 = nm;
+  B.mon.atk = Math.round(B.mon.atk * 1.3); B.mon.barrier = 2; B.mon.name = 'ほんきの ' + nm; B.charging = 0; B.busy = true;
+  anim($('#monArt'), 'boss-in', 1300); anim($('#arena'), 'shake-big', 550);
+  $('#arena').insertAdjacentHTML('beforeend', '<div class="redflash"></div><div class="bosscall">ほんきモード！</div>');
+  setTimeout(() => $('.redflash')?.remove(), 500); setTimeout(() => $('.bosscall')?.remove(), 1700);
+  tone([[90, .25], [70, .35], [55, .5]], 'sawtooth', .06);
+  const mn = $('#mon .mname'); if (mn) mn.textContent = 'ボス・' + B.mon.name;
+  refreshMon();
+  $('#msg').textContent = `${nm}が ほんきに なった！ バリアを はったぞ！ ${S.mode === 'yomi' ? '「よみ」で 2回 正かいすると こわれるよ！' : '「かき」の もんだいで こわそう！'}`;
+  setTimeout(then, 2000);
+}
+function calmBoss(){ if (!B || !B.mon.raged) return; B.mon.raged = false; B.mon.barrier = 0; B.mon.atk = B.mon.atk0 || B.mon.atk; B.mon.name = B.mon.name0 || B.mon.name; }
+// ⑤ がったいまほう（正かいで ゲージが たまる）
+const GMAX = 8;
+const GATTAI = {himari: 'サンシャイン・ミラクル', shizuku: 'アクア・ミラクル', koharu: 'さくら・ミラクル', noel: 'ブリザード・ミラクル', akari: 'フレイム・ミラクル', luna: 'ムーンライト・ミラクル'};
+function gattaiBtn(){
+  const g = B.gauge || 0, full = g >= GMAX;
+  return `<button class="btn small gtbtn ${full ? 'hot' : ''}" id="gtBtn" ${full && !B.busy && B.q && B.mon.hp > 0 ? '' : 'disabled'} title="正かいで たまる。まんたんで がったいまほう！"><span class="gfill" style="width:${g / GMAX * 100}%"></span><b>がったいまほう</b><small>${full ? 'いまだ！' : g + '/' + GMAX}</small></button>`;
+}
+function gattai(){
+  if (!B || B.busy || !B.q || (B.gauge || 0) < GMAX || B.mon.hp <= 0) return;
+  B.busy = true; B.gauge = 0; refreshBar();
+  const f = allyOn() ? partner() : null, name = f ? GATTAI[f.id] : 'スーパー・ミラクル・シャワー';
+  const bl = f ? bondLv(f.id) : 0;
+  const dmg = Math.round(atkOf(S.lv) * (f ? 4 + bl * .2 : 3.5) * (B.power || 1) * (hasSkill('aura') ? 1.2 : 1) * (f && hasSkill('link') ? 1.2 : 1)
+    * (f && f.kind === 'rush' ? 1.25 : f && f.kind === 'atk' ? 1.15 : 1) * (0.95 + Math.random() * .1));
+  const hadBarrier = B.mon.barrier > 0; B.mon.barrier = 0;
+  const wasCharging = B.charging > 0; if (wasCharging) { B.charging = 0; B.broken = 2; }
+  VOICE.say('h_gattai'); if (f) setTimeout(() => B && VOICE.say(f.luna ? 'l_yaru' : `f${f.n}_sk`), 2300);
+  tone([[523,.08],[659,.08],[784,.08],[1047,.08],[1319,.08],[1568,.3]], 'triangle', .06);
+  $('#arena').insertAdjacentHTML('beforeend', `<div class="gattai"><div class="gband"></div><img class="gh" src="${heroSrc(S.lv, '_atk')}" alt="">${f ? `<img class="gf" src="${friendImg(f, 1)}" alt="">` : ''}<div class="gname">${name}！</div></div>`);
+  $('#msg').textContent = f ? `${f.name}と こころを あわせて… がったいまほう！` : 'ちからを ぜんぶ あつめて… ひっさつまほう！';
+  B.mon.hp = Math.max(0, B.mon.hp - dmg);
+  if (B.mon.rival === 6 && !B.revived && B.mon.hp <= B.mon.max * .3) { B.revived = true; B.reviving = true; B.mon.hp = Math.max(1, B.mon.hp); }
+  checkRage();
+  let extra = '';
+  if (f && f.kind === 'heal') { const h = Math.round(maxHpOf(S.lv) * .5); B.heroHp = Math.min(maxHpOf(S.lv), B.heroHp + h); extra = ` HPも ${h} かいふく！`; }
+  if (f && f.kind === 'guard') { B.shield = (B.shield || 0) + 2; extra = ' さくらの バリアで 2回 まもられる！'; }
+  if (f && f.kind === 'freeze') { B.mp = maxMpOf(S.lv); extra = ' MPが まんたんに なった！'; }
+  setTimeout(() => {
+    $('.gattai')?.remove();
+    if (!B || !$('#arena')) return;
+    const land = () => {
+      if (!B || !$('#arena')) return;
+      SE.crit(); $('#arena').insertAdjacentHTML('beforeend', '<div class="bigflash"></div>'); setTimeout(() => $('.bigflash')?.remove(), 520);
+      anim($('#arena'), 'shake-big', 550); anim($('#monArt'), 'm-hurt', 450);
+      const p = arenaPoints(); burst(p.x1, p.y1, f ? f.color : 'rainbow', f ? f.shape : 'heart', 16, 150);
+      setTimeout(() => B && $('#arena') && burst(p.x1, p.y1 - 30, 'rainbow', 'star', 16, 170), 220);
+      floatText(dmg, 'crit', '58%', '25%');
+      $('#monHp').style.width = B.mon.hp / B.mon.max * 100 + '%';
+      updateHeroHp(); refreshMon();
+      $('#msg').textContent = `${name}！ ${B.mon.name}に ${dmg}の ダメージ！` + (hadBarrier ? ' バリアも こわした！' : '') + (wasCharging ? ' ためこうげきも とめた！' : '') + extra;
+    };
+    heroPose('atk'); setTimeout(() => heroPose(''), 900);
+    if (f && $('#ally')) { $('#ally').src = friendImg(f, 1); setTimeout(() => { const a2 = $('#ally'); if (a2) a2.src = friendImg(f); }, 900); }
+    castBeam(land);
+  }, 1900);
+  setTimeout(() => {
+    if (!B) return;
+    if (B.mon.hp <= 0) return defeat([], []);
+    if (B.reviving) return lunaRevive(askNext);
+    const go = () => { B.busy = false; refreshBar(); };
+    if (B.rageNow) return bossRage(go);
+    go();
+  }, 3100);
+}
+// ⑦ バトル中の ハプニング（タッチすると いいことが ある。とれなくても だいじょうぶ）
+const HAPPEN = [
+  {cls: 'star', html: () => shapeSvg('star', '#ffd84d'), name: 'ながれぼし', get: () => { B.mp = maxMpOf(S.lv); return 'MPが まんたんに なった！'; }},
+  {cls: 'float1', html: () => '<img src="assets/item_2.png" alt="">', name: 'ハートの ようせい', get: () => { const h = Math.round(maxHpOf(S.lv) * .3); B.heroHp = Math.min(maxHpOf(S.lv), B.heroHp + h); return `HPが ${h} かいふくした！`; }},
+  {cls: 'float2', html: () => '<img src="assets/item_7.png" alt="">', name: 'ようせいの はね', get: () => { B.gauge = Math.min(GMAX, (B.gauge || 0) + 3); return 'がったいまほうの ゲージが たまった！'; }},
+  {cls: 'drop', html: () => '<img src="assets/item_8.png" alt="">', name: 'まほうの コンパクト', get: () => {
+    const r = Math.random();
+    if (r < .35) { S.items.potion = (S.items.potion || 0) + 1; save(); return 'ハートキャンディを 1こ ゲット！'; }
+    if (r < .6) { S.items.seed = (S.items.seed || 0) + 1; save(); return 'スターシュガーを 1こ ゲット！'; }
+    S.shards = (S.shards || 0) + 2; save(); return 'ほしの かけらを 2こ ゲット！'; }},
+];
+function maybeHappen(){
+  if (B.happen || B.qn < 2 || Math.random() >= .14) return;
+  B.happen = true;
+  setTimeout(() => spawnHappen(), 900 + Math.random() * 2500);
+}
+function spawnHappen(h = pick(HAPPEN)){
+  if (!B || !$('#arena')) { if (B) B.happen = false; return; }
+  B.happen = true;
+  const el = document.createElement('button');
+  el.className = 'happen ' + h.cls; el.setAttribute('aria-label', h.name);
+  el.innerHTML = h.html() + '<i>タッチ！</i>';
+  $('#arena').appendChild(el);
+  tone([[1319,.05],[1760,.05],[2349,.12]], 'triangle', .04);
+  const bye = setTimeout(() => { el.remove(); if (B) B.happen = false; }, 4600);
+  el.addEventListener('pointerdown', e => {
+    e.stopPropagation(); e.preventDefault();
+    if (!B || !$('#arena')) return;
+    clearTimeout(bye);
+    const ar = $('#arena').getBoundingClientRect(), r = el.getBoundingClientRect();
+    burst(r.left - ar.left + r.width / 2, r.top - ar.top + r.height / 2, 'rainbow', 'star', 10, 80);
+    el.remove(); B.happen = false;
+    const msg = h.get(); updateHeroHp(); refreshBar();
+    tone([[1047,.06],[1319,.06],[1568,.06],[2093,.2]], 'triangle', .06);
+    toast(`✨ ${h.name}を つかまえた！ ${msg}`);
+  });
+}
 function onCorrect(){
   const {it} = B.q;
+  const ink = B.ink, inkGood = !!(ink && B.inkGood); B.ink = null; B.inkGood = false;
+  const lag = ink ? 450 : 0;
   B.streak++; B.correct++; S.total++;
   const newAccs = ACCS.map((a, i) => a.at === S.total ? i : -1).filter(i => i >= 0);
   stampToday(); kmAdd(it);
@@ -3116,10 +3337,21 @@ function onCorrect(){
   if (B.sid === 'weak') track('weak');
   if (S.weak[it.id]) { S.weak[it.id]--; if (S.weak[it.id] <= 0) delete S.weak[it.id]; }
   const ult = hasSkill('hissatsu') && B.streak >= 5 && B.streak % 5 === 0;
-  const crit = !ult && ((hasSkill('tame') && B.streak >= 3 && B.streak % 3 === 0) || Math.random() < gpOf('luck') * .03);
+  const crit = !ult && (inkGood || (hasSkill('tame') && B.streak >= 3 && B.streak % 3 === 0) || Math.random() < gpOf('luck') * .03);
   B.mp = Math.min(maxMpOf(S.lv), B.mp + 2 * (hasSkill('star2') ? 2 : 1) + (gpOf('mp') >= 5 ? 1 : 0));
   const boost = (B.charge || 1) * (B.song ? 2 : 1); B.charge = 0; if (B.song) B.song--;
-  let base = atkOf(S.lv) * boost * (B.power || 1) * (hasSkill('aura') ? 1.2 : 1) * ((B.mon.boss || B.mon.noir) && hasSkill('tenku') ? 1.5 : 1);
+  // ④ ためている わるものを 2もん れんぞくで とめる → ブレイク
+  let brokeNow = false;
+  if (B.charging) { B.charging--; if (!B.charging) { brokeNow = true; B.broken = 3; } }
+  const brkMul = B.broken > 0 ? 1.5 : 1; if (B.broken > 0) B.broken--;
+  // ⑥ ほんきの ボスの バリア（かきで こわれる）
+  let barrier = '', barMul = 1;
+  if (B.mon.barrier > 0) {
+    if (B.q.kind === 'kaki') { B.mon.barrier = 0; barrier = 'break'; barMul = 1.2; }
+    else { B.mon.barrier--; barMul = .4; barrier = B.mon.barrier ? 'block' : 'break'; }
+  }
+  B.gauge = Math.min(GMAX, (B.gauge || 0) + 1 + (B.streak >= 3 ? 1 : 0));
+  let base = brkMul * barMul * atkOf(S.lv) * boost * (B.power || 1) * (hasSkill('aura') ? 1.2 : 1) * ((B.mon.boss || B.mon.noir) && hasSkill('tenku') ? 1.5 : 1);
   const hits = (ult ? [3.2] : crit ? (hasSkill('renzoku') ? [1.5, 1.5] : [1.8]) : [1]).map(m => Math.round(base * m * (0.9 + Math.random() * .2)));
   // なかまの まほう（こうげきタイプ）
   const pf = allyOn() && $('#ally') ? partner() : null, bl = pf ? bondLv(pf.id) : 0, link = hasSkill('link') ? 1.5 : 1;
@@ -3134,19 +3366,21 @@ function onCorrect(){
   if (assist) { friendCall(pf); }
   const dmg = hits.reduce((a, b) => a + b, 0);
   const [color, shape] = curStyle().magic || MAGIC[heroTier(S.lv) - 1];
-  if (ult || crit) { $('#arena').insertAdjacentHTML('beforeend', `<div class="skillcall">${ult ? 'ミラクル・レインボー！' : hits.length > 1 ? 'ダブルスター！' : 'キラキラチャージ！'}</div>`); setTimeout(() => $('.skillcall')?.remove(), 1200); }
+  if (ult || crit) { $('#arena').insertAdjacentHTML('beforeend', `<div class="skillcall">${ult ? 'ミラクル・レインボー！' : inkGood ? 'きれいな 字で かいしん！' : hits.length > 1 ? 'ダブルスター！' : 'キラキラチャージ！'}</div>`); setTimeout(() => $('.skillcall')?.remove(), 1200); }
   if (hasSkill('iyashi')) { B.heroHp = Math.min(maxHpOf(S.lv), B.heroHp + Math.round(maxHpOf(S.lv) * .06)); updateHeroHp(); }
   petFace(3);
   anim($('#heroArt'), 'h-atk', 500);
   setTimeout(() => heroPose('atk'), 60);
   setTimeout(() => heroPose(''), 650 + (hits.length - 1) * 260);
-  SE.cast(); VOICE.say(ult ? 'h_ult' : crit ? 'h_ikke' : ['h_ei', 'h_yaa', 'h_sore']);
+  SE.cast(); VOICE.say(ult ? 'h_ult' : inkGood ? 'h_jouzu' : crit ? 'h_ikke' : ['h_ei', 'h_yaa', 'h_sore']);
   hits.forEach((h, k) => setTimeout(() => {
     if (!B || !$('#arena')) return;
     const land = () => {
       (crit || ult) ? SE.crit() : SE.hit();
       if (ult) { $('#arena').insertAdjacentHTML('beforeend', '<div class="bigflash"></div>'); setTimeout(() => $('.bigflash')?.remove(), 520); anim($('#arena'), 'shake-big', 550); }
       anim($('#monArt'), 'm-hurt', 450);
+      if (k === 0 && barrier) { const p = arenaPoints(); burst(p.x1, p.y1, '#bfeaff', 'star', barrier === 'break' ? 16 : 6, barrier === 'break' ? 140 : 60); tone(barrier === 'break' ? [[2637,.04],[1976,.04],[1568,.04],[1175,.2]] : [[440,.06],[330,.1]], 'square', .05); refreshMon(); }
+      if (k === 0 && brokeNow) { $('#arena').insertAdjacentHTML('beforeend', '<div class="bosscall brkcall">BREAK!</div>'); setTimeout(() => $('.brkcall')?.remove(), 1500); setTimeout(() => VOICE.say('h_break'), 250); refreshMon(); }
       floatText(h, (crit || ult) ? 'crit' : '', (58 + k * 8) + '%', (30 - k * 8) + '%');
       if ((B.mon.rival || B.mon.noir) && B.mon.hp > 0 && k === hits.length - 1 && !B.reviving) {
         const rd = talkData();
@@ -3155,15 +3389,19 @@ function onCorrect(){
       }
     };
     if (assist && k >= hits.length - (pf.kind === 'rush' ? 2 : 1)) return castBolt(pf.kind === 'rush', pf.color, pf.shape, land, 'ally');
+    if (k === 0 && ink) return castInk(ink, land);
     ult ? castBeam(land) : castBolt(crit || boost > 1, color, shape, land);
-  }, 120 + k * 260 + (assist && k >= hits.length - 2 && ult ? 500 : 0)));
+  }, 120 + k * 260 + (k ? lag : 0) + (assist && k >= hits.length - 2 && ult ? 500 : 0)));
   B.mon.hp = Math.max(0, B.mon.hp - dmg);
   if (B.mon.rival === 6 && !B.revived && B.mon.hp <= B.mon.max * .3) { B.revived = true; B.reviving = true; B.mon.hp = Math.max(1, B.mon.hp); }
+  checkRage();
   setTimeout(() => {
     if (!B || !$('#monHp')) return;
     $('#monHp').style.width = B.mon.hp / B.mon.max * 100 + '%';
-    $('#msg').textContent = (assist ? `${pf.name}の ${pf.sk}！ ` : '') + (ult ? `ミラクル・レインボー！ ${B.mon.name}に ${dmg}の ダメージ！` : crit ? `かいしんの まほう！ ${B.mon.name}に ${dmg}の ダメージ！` : `せいかい！ ${B.mon.name}に ${dmg}の ダメージ！`);
-  }, 420);
+    refreshMon();
+    $('#msg').textContent = (ink ? (inkGood ? 'きれいな 字が まほうに なった！ ' : '書いた 字が まほうに なった！ ') : '') + (brokeNow ? 'ためこうげきを とめた！ ブレイク！ ' : '') + (assist ? `${pf.name}の ${pf.sk}！ ` : '') + (ult ? `ミラクル・レインボー！ ${B.mon.name}に ${dmg}の ダメージ！` : crit ? `かいしんの まほう！ ${B.mon.name}に ${dmg}の ダメージ！` : `せいかい！ ${B.mon.name}に ${dmg}の ダメージ！`)
+      + (barrier === 'block' ? ` バリアで ダメージが へった…「${S.mode === 'yomi' ? 'よみ' : 'かき'}」で こわそう！` : barrier === 'break' ? ' バリアを こわした！' : '');
+  }, 420 + lag);
   const gain = Math.round(10 + B.idx * 2) + (crit ? 5 : 0);
   const ups = addExp(gain);
   save();
@@ -3171,8 +3409,9 @@ function onCorrect(){
     if (!B) return;
     if (B.mon.hp <= 0) return defeat(ups, newAccs);
     if (B.reviving) return lunaRevive(() => rewards(ups, newAccs, askNext));
+    if (B.rageNow) return bossRage(() => rewards(ups, newAccs, askNext));
     rewards(ups, newAccs, askNext);
-  }, 1050 + (hits.length - 1) * 260);
+  }, 1050 + (hits.length - 1) * 260 + lag);
 }
 function onWrong(self){
   const {it, kind} = B.q;
@@ -3196,10 +3435,13 @@ function onWrong(self){
     if (boss) { anim($('#arena'), 'shake-big', 550); $('#arena').insertAdjacentHTML('beforeend', '<div class="redflash"></div>'); setTimeout(() => $('.redflash')?.remove(), 500); }
     const blocked = B.shield > 0; if (blocked) B.shield--;
     const pf = allyOn() && $('#ally') ? partner() : null, bl = pf ? bondLv(pf.id) : 0, link = hasSkill('link') ? 1.5 : 1;
-    const asleep = !blocked && B.mon.sleepy && Math.random() < .45;
+    const charged = B.charging > 0; B.charging = 0;
+    if (charged) { anim($('#arena'), 'shake-big', 550); $('#arena').insertAdjacentHTML('beforeend', '<div class="redflash"></div>'); setTimeout(() => $('.redflash')?.remove(), 500); }
+    const asleep = !blocked && !charged && B.mon.sleepy && Math.random() < .45;
     const fsave = !blocked && !asleep && pf && ((pf.kind === 'guard' && Math.random() < (.25 + bl * .03) * link) || (pf.kind === 'freeze' && Math.random() < (.18 + bl * .02) * link));
-    let dmg = blocked || asleep || fsave ? 0 : Math.round(B.mon.atk * (0.85 + Math.random() * .3) * (hasSkill('tate') ? .7 : 1));
+    let dmg = blocked || asleep || fsave ? 0 : Math.round(B.mon.atk * (0.85 + Math.random() * .3) * (hasSkill('tate') ? .7 : 1) * (charged ? 1.7 : 1));
     B.heroHp = Math.max(0, B.heroHp - dmg);
+    refreshMon();
     if (B.heroHp <= 0 && hasSkill('goddess') && !B.goddess) { B.goddess = true; B.heroHp = Math.round(maxHpOf(S.lv) * .5); setTimeout(() => toast('🌟 めがみの いのり！ HPが ふっかつした！'), 500); }
     let fheal = 0;
     if (dmg && pf && pf.kind === 'heal' && B.heroHp > 0 && Math.random() < (.4 + bl * .03) * link) { fheal = Math.round(maxHpOf(S.lv) * (.2 + bl * .02)); }
@@ -3211,7 +3453,7 @@ function onWrong(self){
     if (!boss) anim($('#arena'), 'shake', 400);
     floatText(dmg, 'ouch', '16%', '45%');
     updateHeroHp();
-    $('#msg').textContent = blocked ? `${B.mon.name}の こうげき！ ローズシールドで ふせいだ！` : asleep ? `${B.mon.name}は ねむっていて こうげきしてこない… ZZZ` : fsave ? `${pf.name}の ${pf.sk}！ こうげきを ${pf.kind === 'freeze' ? 'こおらせて とめた' : 'ふせいだ'}！` : fheal ? `${B.mon.name}の こうげき！ ${dmg}の ダメージ… ${pf.name}の ${pf.sk}で HP+${fheal}！` : `${B.mon.name}の こうげき！ ${dmg}の ダメージ…`;
+    $('#msg').textContent = blocked ? `${B.mon.name}の こうげき！ ローズシールドで ふせいだ！` : asleep ? `${B.mon.name}は ねむっていて こうげきしてこない… ZZZ` : fsave ? `${pf.name}の ${pf.sk}！ こうげきを ${pf.kind === 'freeze' ? 'こおらせて とめた' : 'ふせいだ'}！` : fheal ? `${B.mon.name}の ${charged ? 'ためた 大こうげき' : 'こうげき'}！ ${dmg}の ダメージ… ${pf.name}の ${pf.sk}で HP+${fheal}！` : `${B.mon.name}の ${charged ? 'ためた 大こうげき' : 'こうげき'}！ ${dmg}の ダメージ…`;
     if (blocked) { const p = arenaPoints(); burst(p.x0 - 20, p.y0 + 40, '#ff6f8f', 'flower', 8, 60); }
     if (B.mon.rival || B.mon.noir) rivalSay(pick(talkData().taunt), talker());
     const ans = `<div class="answer">正しくは「${esc(it.pre)}<b>${esc(it.target)}</b>${esc(it.post)}」<br>よみ：${esc(it.yomi)}</div>`;
@@ -3225,7 +3467,7 @@ function onWrong(self){
       if (B.heroHp <= 0) {
         BGM.play('lose'); setTimeout(() => VOICE.say('h_makenai'), 700);
         overlay(`<div>${heroImg(S.lv)}</div><h3>まけちゃった…</h3><p>でも けいけんちは そのまま！<br>もういちど へんしんしよう！</p><button class="btn gold" id="revive">もういちど へんしん！</button>`, () => {
-          $('#revive').onclick = () => { closeOv(); B.heroHp = maxHpOf(S.lv); B.mon.hp = B.mon.max; B.makeup = true; renderBattle(); };
+          $('#revive').onclick = () => { closeOv(); B.heroHp = maxHpOf(S.lv); B.mon.hp = B.mon.max; calmBoss(); B.charging = 0; B.broken = 0; B.makeup = true; renderBattle(); };
         });
       } else askNext();
     };
