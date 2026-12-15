@@ -1025,6 +1025,7 @@ function friendXp(f, n){
   if (lv1 <= lv0) return;
   const learned = (FSK[f.id] || []).filter(k => k.lv > lv0 && k.lv <= lv1);
   setTimeout(() => { toast(`⬆ ${f.name}が Lv${lv1}に なった！`); tone([[1047,.06],[1319,.06],[1568,.12]], 'triangle', .05); }, 1200);
+  fSay(f, learned.length ? 'new' : 'lv', 1500);
   learned.forEach((k, i) => {
     setTimeout(() => toast(`✨ ${f.name}が あたらしい わざ「${k.name}」を おぼえた！`), 2600 + i * 1400);
   });
@@ -1125,7 +1126,7 @@ const SE = (() => {
 // ===== こえ（VOICEVOX で つくった みじかい セリフ）=====
 const VOICE = (() => {
   const buf = {}, LIST = ['h_ei','h_yaa','h_sore','h_ikke','h_kya','h_itai','h_yatta','h_yattane','h_dekita','h_henshin','h_makenai',
-    'h_sp_star','h_sp_heal','h_sp_shield','h_sp_hint','h_sp_song','h_sp_time','h_ult','h_get','l_shoubu','l_kya','l_oboete','l_yaru','b_hello','b_goal','b_rest','b_good','f1_hi','f1_sk','f2_hi','f2_sk','f3_hi','f3_sk','f4_hi','f4_sk','f5_hi','f5_sk','h_grow','h_gattai','h_break','h_jouzu'];
+    'h_sp_star','h_sp_heal','h_sp_shield','h_sp_hint','h_sp_song','h_sp_time','h_ult','h_get','l_shoubu','l_kya','l_oboete','l_yaru','b_hello','b_goal','b_rest','b_good','f1_hi','f1_sk','f2_hi','f2_sk','f3_hi','f3_sk','f4_hi','f4_sk','f5_hi','f5_sk','h_grow','h_gattai','h_break','h_jouzu','f1_lv','f1_new','f1_g','f1_win','f1_hurt','f1_s5','f1_s10','f1_s15','f2_lv','f2_new','f2_g','f2_win','f2_hurt','f2_s5','f2_s10','f2_s15','f3_lv','f3_new','f3_g','f3_win','f3_hurt','f3_s5','f3_s10','f3_s15','f4_lv','f4_new','f4_g','f4_win','f4_hurt','f4_s5','f4_s10','f4_s15','f5_lv','f5_new','f5_g','f5_win','f5_hurt','f5_s5','f5_s10','f5_s15','l_hi','l_sk','l_lv','l_new','l_g','l_win','l_hurt','l_s5','l_s10','l_s15'];
   let loading = false, lastSrc = null, lastAt = 0;
   function load(){
     if (loading) return; loading = true;
@@ -2412,11 +2413,16 @@ function petSays(){
   return pick(lines);
 }
 // なかまが まほうを つかう：ポーズ・こえ・わざの なまえ
-function friendCall(f){
+// なかまの こえ（ルナは l_、ほかは f1_〜f5_）
+const fv = (f, k) => f.luna ? 'l_' + k : `f${f.n}_${k}`;
+function fSay(f, k, ms = 0){ if (!f) return; setTimeout(() => { if (k === 'lv' || k === 'new' || (B && $('#arena'))) VOICE.say(fv(f, k)); }, ms); }
+function friendCall(f, vk = 'sk', label = f.sk){
   const al = $('#ally'); if (al) { al.src = friendImg(f, 1); setTimeout(() => { const a2 = $('#ally'); if (a2) a2.src = friendImg(f); }, 700); }
-  VOICE.say(f.luna ? 'l_yaru' : `f${f.n}_sk`);
-  $('#arena') && $('#arena').insertAdjacentHTML('beforeend', `<div class="skillcall fcall" style="color:${f.color}">${f.name}「${f.sk}」</div>`); setTimeout(() => $('.fcall')?.remove(), 1100);
+  setTimeout(() => VOICE.say(fv(f, vk)), B ? 800 : 0);   // まほう少女の こえの あとに
+  $('#arena') && ($('.fcall')?.remove(), $('#arena').insertAdjacentHTML('beforeend', `<div class="skillcall fcall" style="color:${f.color}">${f.name}「${label}」</div>`)); setTimeout(() => $('.fcall')?.remove(), 1100);
 }
+// レベルで おぼえた わざを つかう（こえと なまえ）
+function fSkill(f, id){ const k = f && (FSK[f.id] || []).find(x => x.id === id); if (k) friendCall(f, 's' + k.lv, k.name); }
 // クリアした ステージの なかまが まだ きていなければ、なかまいりの イベント
 // おぼえた わざで まだ 見せていない ものを おしらせに いれる（まえの セーブで もう おぼえている ぶんも）
 function syncFriendNews(){
@@ -2443,7 +2449,7 @@ function showFriendNews(){
   const n = S.fNews.shift(); save();
   const f = FRIENDS.find(x => x.id === n.id), k = f && (FSK[f.id] || []).find(x => x.id === n.k);
   if (!f || !k) return checkJoin();
-  BGM.play('fanfare'); setTimeout(() => VOICE.say(f.luna ? 'l_yaru' : `f${f.n}_sk`), 600);
+  BGM.play('fanfare'); setTimeout(() => VOICE.say(fv(f, 'new')), 600);
   overlay(`<div class="henshin" style="height:190px"><div class="rays" style="animation-delay:0s,0s"></div>${twinkles(10)}<img src="${friendImg(f, 1)}" alt="${f.name}" style="height:180px;image-rendering:pixelated"></div>
     <h3>${f.name}が Lv${n.lv}に なった！</h3>
     <p>あたらしい わざを おぼえたよ！</p>
@@ -2491,7 +2497,7 @@ function bindFriendGrow(){
   setTimeout(tryJoin, 400);
   document.querySelectorAll('.fr').forEach(b => b.onclick = () => {
     const f = FRIENDS.find(x => x.id === b.dataset.f); if (!f || S.party === f.id) return;
-    S.party = f.id; save(); SE.tap(); VOICE.say(f.luna ? 'l_yaru' : `f${f.n}_hi`); toast(`${f.name}と いっしょに たたかうよ！`); renderMap(); $('#friendPanel')?.scrollIntoView({block: 'center'});
+    S.party = f.id; save(); SE.tap(); VOICE.say(fv(f, 'hi')); toast(`${f.name}と いっしょに たたかうよ！`); renderMap(); $('#friendPanel')?.scrollIntoView({block: 'center'});
   });
   $('#frSolo') && ($('#frSolo').onclick = () => { S.party = 'none'; save(); SE.tap(); renderMap(); $('#friendPanel')?.scrollIntoView({block: 'center'}); });
   document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
@@ -3280,6 +3286,7 @@ function maybeCharge(){
   setTimeout(() => {
     if (!B || !$('#arena') || !B.charging) return;
     refreshMon(); anim($('#monArt'), 'm-atk', 600);
+    if (B.charging === 1) setTimeout(() => B && $('#arena') && fSkill(fNow(), 'icebreath'), 900);
     tone([[220,.08],[262,.08],[330,.08],[392,.2]], 'sawtooth', .04);
     $('#arena').insertAdjacentHTML('beforeend', '<div class="bosscall chgcall">⚡ ちからを ためている！</div>'); setTimeout(() => $('.chgcall')?.remove(), 1500);
     $('#msg').textContent = B.charging === 1 ? `${B.mon.name}が ちからを ためている！ でも ノエルの こおりの いきで、1もん 正かいすれば とめられるよ！` : `${B.mon.name}が ちからを ためている！ 2もん れんぞくで 正かいすると とめられるよ！`;
@@ -3321,7 +3328,7 @@ function gattai(){
     * (f && f.kind === 'rush' ? 1.25 : f && f.kind === 'atk' ? 1.15 : 1) * (sup ? 1.5 : 1) * (0.95 + Math.random() * .1));
   const hadBarrier = B.mon.barrier > 0; B.mon.barrier = 0;
   const wasCharging = B.charging > 0; if (wasCharging) { B.charging = 0; B.broken = 2; }
-  VOICE.say('h_gattai'); if (f) setTimeout(() => B && VOICE.say(f.luna ? 'l_yaru' : `f${f.n}_sk`), 2300);
+  VOICE.say('h_gattai'); fSay(f, 'g', 2700);
   tone([[523,.08],[659,.08],[784,.08],[1047,.08],[1319,.08],[1568,.3]], 'triangle', .06);
   $('#arena').insertAdjacentHTML('beforeend', `<div class="gattai"><div class="gband"></div><img class="gh" src="${heroSrc(S.lv, '_atk')}" alt="">${f ? `<img class="gf" src="${friendImg(f, 1)}" alt="">` : ''}<div class="gname">${name}！</div></div>`);
   $('#msg').textContent = f ? `${f.name}と こころを あわせて… がったいまほう！` : 'ちからを ぜんぶ あつめて… ひっさつまほう！';
@@ -3438,9 +3445,15 @@ function onCorrect(){
   if (assist) nAssist = pf.kind === 'rush' || ((fHas(pf, 'sundouble') || fHas(pf, 'moonrush')) && Math.random() < .35) ? 2 : 1;
   const apow = (.5 + bl * .06) * link;
   for (let i = 0; i < nAssist; i++) hits.push(Math.round(atkOf(S.lv) * apow * (0.9 + Math.random() * .2)));
-  if (assist) { friendCall(pf); }
+  const finishOn = assist && fHas(pf, 'finish') && pinchMon && !(B.streak >= 3 && B.streak % 3 === 0);
+  if (assist) {
+    if (finishOn) fSkill(pf, 'finish');
+    else if (nAssist > 1 && pf.kind !== 'rush') fSkill(pf, pf.luna ? 'moonrush' : 'sundouble');
+    else friendCall(pf);
+  } else if (pf && B.sun === 2 && fHas(pf, 'sunrise')) fSkill(pf, 'sunrise');
+  else if (pf && B.streak === 3 && fHas(pf, 'hot')) fSkill(pf, 'hot');
   // しずくの「いやしの しずく」
-  if (fHas(pf, 'drop') && Math.random() < .25) { const h = Math.round(maxHpOf(S.lv) * .08); B.heroHp = Math.min(maxHpOf(S.lv), B.heroHp + h); setTimeout(() => { if (B && $('#arena')) { floatText('+' + h, 'heal', '16%', '35%'); updateHeroHp(); } }, 500); }
+  if (fHas(pf, 'drop') && Math.random() < .25) { if (!assist) setTimeout(() => B && $('#arena') && fSkill(pf, 'drop'), 400); const h = Math.round(maxHpOf(S.lv) * .08); B.heroHp = Math.min(maxHpOf(S.lv), B.heroHp + h); setTimeout(() => { if (B && $('#arena')) { floatText('+' + h, 'heal', '16%', '35%'); updateHeroHp(); } }, 500); }
   const dmg = hits.reduce((a, b) => a + b, 0);
   const [color, shape] = curStyle().magic || MAGIC[heroTier(S.lv) - 1];
   if (ult || crit) { $('#arena').insertAdjacentHTML('beforeend', `<div class="skillcall">${ult ? 'ミラクル・レインボー！' : inkGood ? 'きれいな 字で かいしん！' : hits.length > 1 ? 'ダブルスター！' : 'キラキラチャージ！'}</div>`); setTimeout(() => $('.skillcall')?.remove(), 1200); }
@@ -3530,11 +3543,11 @@ function onWrong(self){
     B.heroHp = Math.max(0, B.heroHp - dmg);
     refreshMon();
     if (B.heroHp <= 0 && hasSkill('goddess') && !B.goddess) { B.goddess = true; B.heroHp = Math.round(maxHpOf(S.lv) * .5); setTimeout(() => toast('🌟 めがみの いのり！ HPが ふっかつした！'), 500); }
-    if (B.heroHp <= 0 && fHas(pf, 'arevive') && !B.arevive) { B.arevive = true; B.heroHp = Math.round(maxHpOf(S.lv) * .4); setTimeout(() => { if (B && $('#arena')) { friendCall(pf); toast('💧 しずくの アクア・リバイブ！ HPが ふっかつした！'); } }, 500); }
+    if (B.heroHp <= 0 && fHas(pf, 'arevive') && !B.arevive) { B.arevive = true; B.heroHp = Math.round(maxHpOf(S.lv) * .4); setTimeout(() => { if (B && $('#arena')) { fSkill(pf, 'arevive'); toast('💧 しずくの アクア・リバイブ！ HPが ふっかつした！'); } }, 500); }
     let fheal = 0;
     if (dmg && pf && pf.kind === 'heal' && B.heroHp > 0 && Math.random() < (.4 + bl * .03) * link) { fheal = Math.round(maxHpOf(S.lv) * (.2 + bl * .02)); }
     if (fsave || fheal) {
-      friendCall(pf);
+      moon ? fSkill(pf, 'moonguard') : friendCall(pf);
       setTimeout(() => { if (!B || !$('#arena')) return; const p = arenaPoints(); burst(p.x0 + 10, p.y0 + 30, pf.color, pf.shape, 10, 70);
         if (fheal) { B.heroHp = Math.min(maxHpOf(S.lv), B.heroHp + fheal); updateHeroHp(); floatText('+' + fheal, 'heal', '16%', '35%'); } }, 300);
     }
@@ -3543,6 +3556,10 @@ function onWrong(self){
     updateHeroHp();
     $('#msg').textContent = blocked ? `${B.mon.name}の こうげき！ ${B.petalNow ? 'こはるの はなびらの まもり' : 'ローズシールド'}で ふせいだ！${counter ? ` さくらふぶきで はんげき！ ${counter}の ダメージ！` : ''}` : asleep ? `${B.mon.name}は ねむっていて こうげきしてこない… ZZZ` : fsave ? `${pf.name}の ${fsName}！ こうげきを ${pf.kind === 'freeze' && !moon ? 'こおらせて とめた' : 'ふせいだ'}！${counter ? ` さくらふぶきで はんげき！ ${counter}の ダメージ！` : ''}` : fheal ? `${B.mon.name}の ${charged ? 'ためた 大こうげき' : 'こうげき'}！ ${dmg}の ダメージ… ${pf.name}の ${pf.sk}で HP+${fheal}！` : `${B.mon.name}の ${charged ? 'ためた 大こうげき' : 'こうげき'}！ ${dmg}の ダメージ…`;
     if (blocked) { const p = arenaPoints(); burst(p.x0 - 20, p.y0 + 40, '#ff6f8f', 'flower', 8, 60); }
+    if (B.petalNow) fSkill(pf, 'petal');
+    else if (counter) setTimeout(() => B && $('#arena') && fSkill(pf, 'storm'), 450);
+    else if (charged && dmg && fHas(pf, 'spring')) setTimeout(() => B && $('#arena') && fSkill(pf, 'spring'), 500);
+    else if (dmg && pf && !fsave && !fheal && B.heroHp > 0 && Math.random() < .4) fSay(pf, 'hurt', 900);
     if (B.mon.rival || B.mon.noir) rivalSay(pick(talkData().taunt), talker());
     const ans = `<div class="answer">正しくは「${esc(it.pre)}<b>${esc(it.target)}</b>${esc(it.post)}」<br>よみ：${esc(it.yomi)}</div>`;
     const sheet = $('#sheet');
@@ -3641,7 +3658,8 @@ function defeat(ups, accs){
   const bonus = Math.round((big ? 60 + B.idx * 10 : 15 + B.idx * 3) * (B.mon.rare ? 2.5 : B.mon.shiny ? 1.5 : 1) * (B.mon.expMul || 1));
   ups = ups.concat(addExp(bonus));
   const df = fNow(); friendXp(df, big ? 6 : 2);
-  if (fHas(df, 'sunheal') && B.heroHp < maxHpOf(S.lv)) { const h = Math.round(maxHpOf(S.lv) * .15); B.heroHp = Math.min(maxHpOf(S.lv), B.heroHp + h); setTimeout(() => { if (B && $('#arena')) { floatText('+' + h, 'heal', '16%', '35%'); updateHeroHp(); toast(`☀ ひまりの たいようの めぐみ！ HP+${h}`); } }, 700); }
+  if (fHas(df, 'sunheal') && B.heroHp < maxHpOf(S.lv)) { const h = Math.round(maxHpOf(S.lv) * .15); B.heroHp = Math.min(maxHpOf(S.lv), B.heroHp + h); setTimeout(() => { if (B && $('#arena')) { floatText('+' + h, 'heal', '16%', '35%'); updateHeroHp(); toast(`☀ ひまりの たいようの めぐみ！ HP+${h}`); fSkill(df, 'sunheal'); } }, 900); }
+  else if (df && Math.random() < .5) fSay(df, 'win', 1100);
   S.beaten[B.sid] = (S.beaten[B.sid] || 0) + 1;
   const ms = S.monSeen || (S.monSeen = {}); ms[B.mon.src] = (ms[B.mon.src] || 0) + 1;
   if (B.mon.rare) earnShards(3, 'めずらしい わるもの');
