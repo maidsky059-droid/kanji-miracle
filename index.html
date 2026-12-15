@@ -174,6 +174,9 @@ h1 small{display:block;font-size:.5em;color:var(--gold);text-shadow:1px 1px 0 #0
 .fr.on{border-color:var(--pink);box-shadow:0 0 12px rgba(255,120,200,.5)}
 .fr.lock img{filter:brightness(0) opacity(.45)}
 .fr .dsc{font-size:11px;color:var(--muted)}.fr .sp{font-size:12px;color:var(--gold)}
+.fr .fsk{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;font-size:11px}
+.fr .fsk .got{background:rgba(255,216,77,.1);border-radius:6px;padding:1px 5px}.fr .fsk .got b{color:var(--gold);font-weight:normal;display:block}.fr .fsk .got small{color:var(--muted);font-size:10px}
+.fr .fsk .no{color:var(--muted);opacity:.7;padding:1px 5px}
 .fr .bond{font-size:12px;width:100%;position:relative;background:rgba(255,255,255,.08);border-radius:8px;padding:1px 4px;overflow:hidden}
 .fr .bond i{position:absolute;left:0;top:0;bottom:0;background:rgba(255,120,200,.35);z-index:-0;pointer-events:none}
 .grow{display:flex;flex-direction:column;gap:8px}
@@ -982,7 +985,50 @@ const FRIENDS = [
 ];
 const friendImg = (f, atk) => f.luna ? `assets/rival_friend_${atk ? 2 : 1}.png` : `assets/friend_${f.n}${atk ? '_atk' : ''}.png`;
 const friendMet = f => f.luna ? !!S.friend : !!(S.met && S.met[f.id]);
-const bondLv = id => Math.min(10, 1 + Math.floor(((S.bond && S.bond[id]) || 0) / 25));
+// なかまの レベル（1〜20）。いっしょに 正かいしたり わるものを たおすと けいけんち（S.bond）が たまる
+const FMAX = 20;
+const fNeed = n => 10 * (n - 1) + 3 * (n - 1) * (n - 2);   // Lv n に なるのに ひつような けいけんち（ごうけい）
+const fXp = id => (S.bond && S.bond[id]) || 0;
+const fLv = id => { let n = 1; while (n < FMAX && fXp(id) >= fNeed(n + 1)) n++; return n; };
+const bondLv = id => 1 + (fLv(id) - 1) * 9 / 19;   // まほうの つよさの けいさん用（1〜10）
+// レベルで おぼえる わざ
+const FSK = {
+  himari: [{lv: 5, id: 'sunrise', name: 'おひさまパワー', desc: 'ステージの はじめ 3回 まほう1.2ばい'},
+    {lv: 10, id: 'sundouble', name: 'サンシャイン・ダブル', desc: 'いっしょに こうげきが ときどき 2回に'},
+    {lv: 15, id: 'sunheal', name: 'たいようの めぐみ', desc: 'わるものを たおすと HPが かいふく'}],
+  shizuku: [{lv: 5, id: 'veil', name: 'みずの ベール', desc: 'うける ダメージが いつも 15% へる'},
+    {lv: 10, id: 'drop', name: 'いやしの しずく', desc: '正かいすると ときどき HPが かいふく'},
+    {lv: 15, id: 'arevive', name: 'アクア・リバイブ', desc: 'HPが 0に なっても 1回 ふっかつ'}],
+  koharu: [{lv: 5, id: 'petal', name: 'はなびらの まもり', desc: 'ステージの はじめに バリアを 1回'},
+    {lv: 10, id: 'storm', name: 'さくらふぶき', desc: 'こうげきを ふせいだら はんげき'},
+    {lv: 15, id: 'spring', name: 'はるかぜの うた', desc: 'ためた 大こうげきの ダメージが はんぶん'}],
+  noel: [{lv: 5, id: 'icebreath', name: 'こおりの いき', desc: 'ためこうげきを 1もんで とめられる'},
+    {lv: 10, id: 'diamond', name: 'ダイヤモンドダスト', desc: 'ブレイク中の ダメージが 2ばい'},
+    {lv: 15, id: 'crystal', name: 'ゆきの けっしょう', desc: '正かいすると MPが もっと たまる'}],
+  akari: [{lv: 5, id: 'hot', name: 'ねっけつ', desc: '3れんぞく いじょうで まほう1.2ばい'},
+    {lv: 10, id: 'blaze', name: 'ほのおの こころ', desc: 'がったいまほうの ゲージが たまりやすい'},
+    {lv: 15, id: 'finish', name: 'バーニング・フィニッシュ', desc: 'わるものが ピンチの とき かならず 2れんげき'}],
+  luna: [{lv: 5, id: 'moonmp', name: 'つきあかり', desc: '正かいすると MPが もっと たまる'},
+    {lv: 10, id: 'moonguard', name: 'ムーンシールド', desc: 'わるものの こうげきを ときどき ふせぐ'},
+    {lv: 15, id: 'moonrush', name: 'みかづきの れんげき', desc: 'いっしょに こうげきが ときどき 2回に'}],
+};
+Object.values(FSK).forEach(a => a.push({lv: 20, id: 'super', name: 'ちょう がったい', desc: 'がったいまほうが 1.5ばいに パワーアップ'}));
+const fHas = (f, id) => !!f && (FSK[f.id] || []).some(k => k.id === id && fLv(f.id) >= k.lv);
+// バトルで いっしょに いる なかま（いないときは null）
+const fNow = () => B && allyOn() ? partner() : null;
+// なかまに けいけんちを あげる（レベルが 上がったら おしらせ）
+function friendXp(f, n){
+  if (!f) return;
+  const b = S.bond || (S.bond = {}), lv0 = fLv(f.id);
+  b[f.id] = (b[f.id] || 0) + n;
+  const lv1 = fLv(f.id);
+  if (lv1 <= lv0) return;
+  const learned = (FSK[f.id] || []).filter(k => k.lv > lv0 && k.lv <= lv1);
+  setTimeout(() => { toast(`⬆ ${f.name}が Lv${lv1}に なった！`); tone([[1047,.06],[1319,.06],[1568,.12]], 'triangle', .05); }, 1200);
+  learned.forEach((k, i) => {
+    setTimeout(() => toast(`✨ ${f.name}が あたらしい わざ「${k.name}」を おぼえた！`), 2600 + i * 1400);
+  });
+}
 const partner = () => { const f = FRIENDS.find(x => x.id === (S.party || (S.friend ? 'luna' : ''))); return f && friendMet(f) ? f : null; };
 const curStyle = () => STYLES.find(t => t.id === S.style && S.lv >= t.lv) || STYLES[0];
 const accCount = () => ACCS.filter(a => S.total >= a.at).length;
@@ -2372,7 +2418,14 @@ function friendCall(f){
   $('#arena') && $('#arena').insertAdjacentHTML('beforeend', `<div class="skillcall fcall" style="color:${f.color}">${f.name}「${f.sk}」</div>`); setTimeout(() => $('.fcall')?.remove(), 1100);
 }
 // クリアした ステージの なかまが まだ きていなければ、なかまいりの イベント
+// おぼえた わざで まだ 見せていない ものを おしらせに いれる（まえの セーブで もう おぼえている ぶんも）
+function syncFriendNews(){
+  const kn = S.fKnown || (S.fKnown = {}), q = S.fNews || (S.fNews = []);
+  FRIENDS.filter(friendMet).forEach(f => (FSK[f.id] || []).forEach(k => { if (fLv(f.id) >= k.lv && !kn[f.id + '.' + k.id]) { kn[f.id + '.' + k.id] = 1; q.push({id: f.id, lv: k.lv, k: k.id}); } }));
+}
 function checkJoin(){
+  syncFriendNews();
+  if (S.fNews.length) return showFriendNews();
   const f = FRIENDS.find(x => !x.luna && x.join && S.cleared[x.join] && !(S.met && S.met[x.id]));
   if (!f) return false;
   (S.met || (S.met = {}))[f.id] = 1; if (!partner()) S.party = f.id; save();
@@ -2386,19 +2439,35 @@ function checkJoin(){
   });
   return true;
 }
+function showFriendNews(){
+  const n = S.fNews.shift(); save();
+  const f = FRIENDS.find(x => x.id === n.id), k = f && (FSK[f.id] || []).find(x => x.id === n.k);
+  if (!f || !k) return checkJoin();
+  BGM.play('fanfare'); setTimeout(() => VOICE.say(f.luna ? 'l_yaru' : `f${f.n}_sk`), 600);
+  overlay(`<div class="henshin" style="height:190px"><div class="rays" style="animation-delay:0s,0s"></div>${twinkles(10)}<img src="${friendImg(f, 1)}" alt="${f.name}" style="height:180px;image-rendering:pixelated"></div>
+    <h3>${f.name}が Lv${n.lv}に なった！</h3>
+    <p>あたらしい わざを おぼえたよ！</p>
+    <p style="color:${f.color};font-size:22px"><b>「${k.name}」</b></p><p style="font-size:15px">${k.desc}</p>
+    <div class="row"><button class="btn gold" id="fnOk">やったね！</button></div>`, () => {
+    $('#fnOk').onclick = () => { SE.tap(); closeOv(); renderMap(); };
+  });
+  return true;
+}
 function friendPanel(){
   const p = partner();
   return `<section class="panel" id="friendPanel">
     <h2>なかまの まほう少女 <small style="font-size:12px;color:var(--muted)">${FRIENDS.filter(friendMet).length}/${FRIENDS.length}人</small></h2>
-    <p class="sub" style="font-size:12px">1人 えらんで バトルに つれていこう。いっしょに 正かいすると きずなLvが 上がって、まほうが つよく なるよ。</p>
+    <p class="sub" style="font-size:12px">1人 えらんで バトルに つれていこう。いっしょに 正かいしたり わるものを たおすと なかまの レベルが 上がって、あたらしい わざを おぼえるよ（Lv5・10・15・20）。</p>
     <div class="friends">${FRIENDS.map(f => {
-      const met = friendMet(f), on = p && p.id === f.id, bl = bondLv(f.id), be = ((S.bond && S.bond[f.id]) || 0) % 25;
+      const met = friendMet(f), on = p && p.id === f.id, fl = fLv(f.id), fpct = fl >= FMAX ? 100 : (fXp(f.id) - fNeed(fl)) / (fNeed(fl + 1) - fNeed(fl)) * 100;
       const st = f.join && STAGE_LIST.find(x => x.id === f.join);
       return `<button class="fr ${on ? 'on' : ''} ${met ? '' : 'lock'}" data-f="${f.id}" ${met ? '' : 'disabled'}>
         <img src="${friendImg(f)}" alt="${met ? f.name : '？？？'}">
         <b>${met ? f.name : '？？？'}</b><span class="dsc">${met ? f.job : st ? `${st.ci}-${st.si + 1}「${st.area}」を クリアすると なかまに` : 'さいごの たたかいの あとで…'}</span>
         ${met ? `<span class="sp">${f.sk}</span><span class="dsc">${f.desc}</span>
-        <span class="bond">きずな Lv${bl}${bl < 10 ? `<i style="width:${be / 25 * 100}%"></i>` : ' MAX'}</span>${on ? '<span style="color:var(--pink)">★ いっしょに たたかう</span>' : ''}` : ''}</button>`;
+        <span class="bond">Lv${fl}${fl < FMAX ? `<i style="width:${fpct}%"></i>` : ' MAX'}</span>
+        <span class="fsk">${(FSK[f.id] || []).map(k => fl >= k.lv ? `<span class="got"><b>${k.name}</b><small>${k.desc}</small></span>` : `<span class="no">Lv${k.lv}で ？？？</span>`).join('')}</span>
+        ${on ? '<span style="color:var(--pink)">★ いっしょに たたかう</span>' : ''}` : ''}</button>`;
     }).join('')}</div>
     ${p ? '<div class="row" style="justify-content:flex-start"><button class="btn small" id="frSolo">ひとりで たたかう</button></div>' : ''}
   </section>`;
@@ -2804,6 +2873,9 @@ function startStage(sid){
   const idx = st.diff;
   B = {st, sid, art: st.art, idx, items, mi: 0, line: makeLineup(st), heroHp: maxHpOf(S.lv), mp: maxMpOf(S.lv), streak: 0, correct: 0, wrong: 0, busy: false, power: 1, makeup: true};
   spawn();
+  const sf = fNow();
+  if (fHas(sf, 'sunrise')) B.sun = 3;
+  if (fHas(sf, 'petal')) { B.shield = (B.shield || 0) + 1; B.petal = 1; }
   renderBattle();
 }
 function spawn(){
@@ -3204,13 +3276,13 @@ function refreshMon(){
 function maybeCharge(){
   if (B.mon.rival || B.charging || B.broken || B.qn < 2 || B.mon.hp <= 0) return;
   if (Math.random() >= (B.mon.raged ? .45 : B.mon.boss || B.mon.noir ? .3 : .16)) return;
-  B.charging = 2;
+  B.charging = fHas(fNow(), 'icebreath') ? 1 : 2;
   setTimeout(() => {
     if (!B || !$('#arena') || !B.charging) return;
     refreshMon(); anim($('#monArt'), 'm-atk', 600);
     tone([[220,.08],[262,.08],[330,.08],[392,.2]], 'sawtooth', .04);
     $('#arena').insertAdjacentHTML('beforeend', '<div class="bosscall chgcall">⚡ ちからを ためている！</div>'); setTimeout(() => $('.chgcall')?.remove(), 1500);
-    $('#msg').textContent = `${B.mon.name}が ちからを ためている！ 2もん れんぞくで 正かいすると とめられるよ！`;
+    $('#msg').textContent = B.charging === 1 ? `${B.mon.name}が ちからを ためている！ でも ノエルの こおりの いきで、1もん 正かいすれば とめられるよ！` : `${B.mon.name}が ちからを ためている！ 2もん れんぞくで 正かいすると とめられるよ！`;
   }, 250);
 }
 // ⑥ ボスが ほんきモードに へんしん（HPが はんぶんに なったら）
@@ -3243,10 +3315,10 @@ function gattaiBtn(){
 function gattai(){
   if (!B || B.busy || !B.q || (B.gauge || 0) < GMAX || B.mon.hp <= 0) return;
   B.busy = true; B.gauge = 0; refreshBar();
-  const f = allyOn() ? partner() : null, name = f ? GATTAI[f.id] : 'スーパー・ミラクル・シャワー';
+  const f = allyOn() ? partner() : null, sup = fHas(f, 'super'), name = f ? (sup ? 'スーパー・' : '') + GATTAI[f.id] : 'スーパー・ミラクル・シャワー';
   const bl = f ? bondLv(f.id) : 0;
   const dmg = Math.round(atkOf(S.lv) * (f ? 4 + bl * .2 : 3.5) * (B.power || 1) * (hasSkill('aura') ? 1.2 : 1) * (f && hasSkill('link') ? 1.2 : 1)
-    * (f && f.kind === 'rush' ? 1.25 : f && f.kind === 'atk' ? 1.15 : 1) * (0.95 + Math.random() * .1));
+    * (f && f.kind === 'rush' ? 1.25 : f && f.kind === 'atk' ? 1.15 : 1) * (sup ? 1.5 : 1) * (0.95 + Math.random() * .1));
   const hadBarrier = B.mon.barrier > 0; B.mon.barrier = 0;
   const wasCharging = B.charging > 0; if (wasCharging) { B.charging = 0; B.broken = 2; }
   VOICE.say('h_gattai'); if (f) setTimeout(() => B && VOICE.say(f.luna ? 'l_yaru' : `f${f.n}_sk`), 2300);
@@ -3338,32 +3410,37 @@ function onCorrect(){
   if (S.weak[it.id]) { S.weak[it.id]--; if (S.weak[it.id] <= 0) delete S.weak[it.id]; }
   const ult = hasSkill('hissatsu') && B.streak >= 5 && B.streak % 5 === 0;
   const crit = !ult && (inkGood || (hasSkill('tame') && B.streak >= 3 && B.streak % 3 === 0) || Math.random() < gpOf('luck') * .03);
-  B.mp = Math.min(maxMpOf(S.lv), B.mp + 2 * (hasSkill('star2') ? 2 : 1) + (gpOf('mp') >= 5 ? 1 : 0));
+  const pf0 = allyOn() && $('#ally') ? partner() : null;
+  B.mp = Math.min(maxMpOf(S.lv), B.mp + 2 * (hasSkill('star2') ? 2 : 1) + (gpOf('mp') >= 5 ? 1 : 0) + (fHas(pf0, 'crystal') || fHas(pf0, 'moonmp') ? 1 : 0));
   const boost = (B.charge || 1) * (B.song ? 2 : 1); B.charge = 0; if (B.song) B.song--;
   // ④ ためている わるものを 2もん れんぞくで とめる → ブレイク
   let brokeNow = false;
   if (B.charging) { B.charging--; if (!B.charging) { brokeNow = true; B.broken = 3; } }
-  const brkMul = B.broken > 0 ? 1.5 : 1; if (B.broken > 0) B.broken--;
+  const brkMul = B.broken > 0 ? (fHas(pf0, 'diamond') ? 2 : 1.5) : 1; if (B.broken > 0) B.broken--;
   // ⑥ ほんきの ボスの バリア（かきで こわれる）
   let barrier = '', barMul = 1;
   if (B.mon.barrier > 0) {
     if (B.q.kind === 'kaki') { B.mon.barrier = 0; barrier = 'break'; barMul = 1.2; }
     else { B.mon.barrier--; barMul = .4; barrier = B.mon.barrier ? 'block' : 'break'; }
   }
-  B.gauge = Math.min(GMAX, (B.gauge || 0) + 1 + (B.streak >= 3 ? 1 : 0));
-  let base = brkMul * barMul * atkOf(S.lv) * boost * (B.power || 1) * (hasSkill('aura') ? 1.2 : 1) * ((B.mon.boss || B.mon.noir) && hasSkill('tenku') ? 1.5 : 1);
+  B.gauge = Math.min(GMAX, (B.gauge || 0) + 1 + (B.streak >= 3 ? 1 : 0) + (fHas(pf0, 'blaze') ? 1 : 0));
+  const fMul = (B.sun > 0 ? 1.2 : 1) * (fHas(pf0, 'hot') && B.streak >= 3 ? 1.2 : 1); if (B.sun > 0) B.sun--;
+  let base = fMul * brkMul * barMul * atkOf(S.lv) * boost * (B.power || 1) * (hasSkill('aura') ? 1.2 : 1) * ((B.mon.boss || B.mon.noir) && hasSkill('tenku') ? 1.5 : 1);
   const hits = (ult ? [3.2] : crit ? (hasSkill('renzoku') ? [1.5, 1.5] : [1.8]) : [1]).map(m => Math.round(base * m * (0.9 + Math.random() * .2)));
   // なかまの まほう（こうげきタイプ）
-  const pf = allyOn() && $('#ally') ? partner() : null, bl = pf ? bondLv(pf.id) : 0, link = hasSkill('link') ? 1.5 : 1;
-  if (pf) { const b = S.bond || (S.bond = {}), lv0 = bondLv(pf.id); b[pf.id] = (b[pf.id] || 0) + 1; if (bondLv(pf.id) > lv0) setTimeout(() => toast(`💞 ${pf.name}との きずな Lv${bondLv(pf.id)}！ まほうが つよく なった`), 1200); }
-  let assist = false;
+  const pf = pf0, bl = pf ? bondLv(pf.id) : 0, link = hasSkill('link') ? 1.5 : 1;
+  friendXp(pf, 1);
+  let assist = false, nAssist = 0;
+  const pinchMon = B.mon.hp <= B.mon.max * .3;
   if (pf && pf.kind === 'atk') assist = crit || ult || Math.random() < (.25 + bl * .02) * link;
-  if (pf && pf.kind === 'rush') assist = B.streak >= 3 && (B.streak % 3 === 0 || Math.random() < .15 * link);
+  if (pf && pf.kind === 'rush') assist = (fHas(pf, 'finish') && pinchMon) || (B.streak >= 3 && (B.streak % 3 === 0 || Math.random() < .15 * link));
   if (pf && pf.kind === 'freeze' && Math.random() < .2 * link) { B.mp = Math.min(maxMpOf(S.lv), B.mp + 3); }
+  if (assist) nAssist = pf.kind === 'rush' || ((fHas(pf, 'sundouble') || fHas(pf, 'moonrush')) && Math.random() < .35) ? 2 : 1;
   const apow = (.5 + bl * .06) * link;
-  if (assist) hits.push(Math.round(atkOf(S.lv) * apow * (0.9 + Math.random() * .2)));
-  if (assist && pf.kind === 'rush') hits.push(Math.round(atkOf(S.lv) * apow * (0.9 + Math.random() * .2)));
+  for (let i = 0; i < nAssist; i++) hits.push(Math.round(atkOf(S.lv) * apow * (0.9 + Math.random() * .2)));
   if (assist) { friendCall(pf); }
+  // しずくの「いやしの しずく」
+  if (fHas(pf, 'drop') && Math.random() < .25) { const h = Math.round(maxHpOf(S.lv) * .08); B.heroHp = Math.min(maxHpOf(S.lv), B.heroHp + h); setTimeout(() => { if (B && $('#arena')) { floatText('+' + h, 'heal', '16%', '35%'); updateHeroHp(); } }, 500); }
   const dmg = hits.reduce((a, b) => a + b, 0);
   const [color, shape] = curStyle().magic || MAGIC[heroTier(S.lv) - 1];
   if (ult || crit) { $('#arena').insertAdjacentHTML('beforeend', `<div class="skillcall">${ult ? 'ミラクル・レインボー！' : inkGood ? 'きれいな 字で かいしん！' : hits.length > 1 ? 'ダブルスター！' : 'キラキラチャージ！'}</div>`); setTimeout(() => $('.skillcall')?.remove(), 1200); }
@@ -3388,7 +3465,7 @@ function onCorrect(){
         else if (Math.random() < .55) rivalSay(pick(rd.hit), talker());
       }
     };
-    if (assist && k >= hits.length - (pf.kind === 'rush' ? 2 : 1)) return castBolt(pf.kind === 'rush', pf.color, pf.shape, land, 'ally');
+    if (assist && k >= hits.length - nAssist) return castBolt(nAssist > 1, pf.color, pf.shape, land, 'ally');
     if (k === 0 && ink) return castInk(ink, land);
     ult ? castBeam(land) : castBolt(crit || boost > 1, color, shape, land);
   }, 120 + k * 260 + (k ? lag : 0) + (assist && k >= hits.length - 2 && ult ? 500 : 0)));
@@ -3434,15 +3511,26 @@ function onWrong(self){
     anim($('#heroArt'), 'h-hurt', 500); heroPose('dmg'); setTimeout(() => heroPose(''), 650);
     if (boss) { anim($('#arena'), 'shake-big', 550); $('#arena').insertAdjacentHTML('beforeend', '<div class="redflash"></div>'); setTimeout(() => $('.redflash')?.remove(), 500); }
     const blocked = B.shield > 0; if (blocked) B.shield--;
+    B.petalNow = blocked && B.petal && !(B.petal = 0);
     const pf = allyOn() && $('#ally') ? partner() : null, bl = pf ? bondLv(pf.id) : 0, link = hasSkill('link') ? 1.5 : 1;
     const charged = B.charging > 0; B.charging = 0;
     if (charged) { anim($('#arena'), 'shake-big', 550); $('#arena').insertAdjacentHTML('beforeend', '<div class="redflash"></div>'); setTimeout(() => $('.redflash')?.remove(), 500); }
     const asleep = !blocked && !charged && B.mon.sleepy && Math.random() < .45;
-    const fsave = !blocked && !asleep && pf && ((pf.kind === 'guard' && Math.random() < (.25 + bl * .03) * link) || (pf.kind === 'freeze' && Math.random() < (.18 + bl * .02) * link));
-    let dmg = blocked || asleep || fsave ? 0 : Math.round(B.mon.atk * (0.85 + Math.random() * .3) * (hasSkill('tate') ? .7 : 1) * (charged ? 1.7 : 1));
+    const moon = !blocked && !asleep && fHas(pf, 'moonguard') && Math.random() < .2;
+    const fsave = moon || (!blocked && !asleep && pf && ((pf.kind === 'guard' && Math.random() < (.25 + bl * .03) * link) || (pf.kind === 'freeze' && Math.random() < (.18 + bl * .02) * link)));
+    const fsName = moon ? 'ムーンシールド' : pf ? pf.sk : '';
+    let dmg = blocked || asleep || fsave ? 0 : Math.round(B.mon.atk * (0.85 + Math.random() * .3) * (hasSkill('tate') ? .7 : 1) * (charged ? (fHas(pf, 'spring') ? .85 : 1.7) : 1) * (fHas(pf, 'veil') ? .85 : 1));
+    // こはるの「さくらふぶき」：ふせいだら はんげき（とどめは ささない）
+    let counter = 0;
+    if ((blocked || fsave) && fHas(pf, 'storm') && B.mon.hp > 1) {
+      counter = Math.min(B.mon.hp - 1, Math.round(atkOf(S.lv) * .8));
+      B.mon.hp -= counter;
+      setTimeout(() => { if (!B || !$('#arena')) return; castBolt(true, '#ffb3d1', 'flower', () => { anim($('#monArt'), 'm-hurt', 450); floatText(counter, 'crit', '62%', '30%'); $('#monHp') && ($('#monHp').style.width = B.mon.hp / B.mon.max * 100 + '%'); }, 'ally'); }, 450);
+    }
     B.heroHp = Math.max(0, B.heroHp - dmg);
     refreshMon();
     if (B.heroHp <= 0 && hasSkill('goddess') && !B.goddess) { B.goddess = true; B.heroHp = Math.round(maxHpOf(S.lv) * .5); setTimeout(() => toast('🌟 めがみの いのり！ HPが ふっかつした！'), 500); }
+    if (B.heroHp <= 0 && fHas(pf, 'arevive') && !B.arevive) { B.arevive = true; B.heroHp = Math.round(maxHpOf(S.lv) * .4); setTimeout(() => { if (B && $('#arena')) { friendCall(pf); toast('💧 しずくの アクア・リバイブ！ HPが ふっかつした！'); } }, 500); }
     let fheal = 0;
     if (dmg && pf && pf.kind === 'heal' && B.heroHp > 0 && Math.random() < (.4 + bl * .03) * link) { fheal = Math.round(maxHpOf(S.lv) * (.2 + bl * .02)); }
     if (fsave || fheal) {
@@ -3453,7 +3541,7 @@ function onWrong(self){
     if (!boss) anim($('#arena'), 'shake', 400);
     floatText(dmg, 'ouch', '16%', '45%');
     updateHeroHp();
-    $('#msg').textContent = blocked ? `${B.mon.name}の こうげき！ ローズシールドで ふせいだ！` : asleep ? `${B.mon.name}は ねむっていて こうげきしてこない… ZZZ` : fsave ? `${pf.name}の ${pf.sk}！ こうげきを ${pf.kind === 'freeze' ? 'こおらせて とめた' : 'ふせいだ'}！` : fheal ? `${B.mon.name}の ${charged ? 'ためた 大こうげき' : 'こうげき'}！ ${dmg}の ダメージ… ${pf.name}の ${pf.sk}で HP+${fheal}！` : `${B.mon.name}の ${charged ? 'ためた 大こうげき' : 'こうげき'}！ ${dmg}の ダメージ…`;
+    $('#msg').textContent = blocked ? `${B.mon.name}の こうげき！ ${B.petalNow ? 'こはるの はなびらの まもり' : 'ローズシールド'}で ふせいだ！${counter ? ` さくらふぶきで はんげき！ ${counter}の ダメージ！` : ''}` : asleep ? `${B.mon.name}は ねむっていて こうげきしてこない… ZZZ` : fsave ? `${pf.name}の ${fsName}！ こうげきを ${pf.kind === 'freeze' && !moon ? 'こおらせて とめた' : 'ふせいだ'}！${counter ? ` さくらふぶきで はんげき！ ${counter}の ダメージ！` : ''}` : fheal ? `${B.mon.name}の ${charged ? 'ためた 大こうげき' : 'こうげき'}！ ${dmg}の ダメージ… ${pf.name}の ${pf.sk}で HP+${fheal}！` : `${B.mon.name}の ${charged ? 'ためた 大こうげき' : 'こうげき'}！ ${dmg}の ダメージ…`;
     if (blocked) { const p = arenaPoints(); burst(p.x0 - 20, p.y0 + 40, '#ff6f8f', 'flower', 8, 60); }
     if (B.mon.rival || B.mon.noir) rivalSay(pick(talkData().taunt), talker());
     const ans = `<div class="answer">正しくは「${esc(it.pre)}<b>${esc(it.target)}</b>${esc(it.post)}」<br>よみ：${esc(it.yomi)}</div>`;
@@ -3552,6 +3640,8 @@ function defeat(ups, accs){
   if (big) { anim($('#arena'), 'shake-big', 550); setTimeout(() => B && $('#arena') && burst(p.x1, p.y1 - 40, 'rainbow', 'star', 14, 160), 600); }
   const bonus = Math.round((big ? 60 + B.idx * 10 : 15 + B.idx * 3) * (B.mon.rare ? 2.5 : B.mon.shiny ? 1.5 : 1) * (B.mon.expMul || 1));
   ups = ups.concat(addExp(bonus));
+  const df = fNow(); friendXp(df, big ? 6 : 2);
+  if (fHas(df, 'sunheal') && B.heroHp < maxHpOf(S.lv)) { const h = Math.round(maxHpOf(S.lv) * .15); B.heroHp = Math.min(maxHpOf(S.lv), B.heroHp + h); setTimeout(() => { if (B && $('#arena')) { floatText('+' + h, 'heal', '16%', '35%'); updateHeroHp(); toast(`☀ ひまりの たいようの めぐみ！ HP+${h}`); } }, 700); }
   S.beaten[B.sid] = (S.beaten[B.sid] || 0) + 1;
   const ms = S.monSeen || (S.monSeen = {}); ms[B.mon.src] = (ms[B.mon.src] || 0) + 1;
   if (B.mon.rare) earnShards(3, 'めずらしい わるもの');
@@ -3731,7 +3821,7 @@ function dbgUnlockAll(lv){
   S.items.potion = 99; S.items.seed = 99; S.shards = 999;
   STICKERS.forEach(x => { S.stickers[x.src] = Math.max(1, S.stickers[x.src] || 0); });
   S.met = S.met || {}; S.bond = S.bond || {};
-  FRIENDS.forEach(f => { if (!f.luna) S.met[f.id] = true; S.bond[f.id] = Math.max(S.bond[f.id] || 0, 250); });
+  FRIENDS.forEach(f => { if (!f.luna) S.met[f.id] = true; S.bond[f.id] = Math.max(S.bond[f.id] || 0, fNeed(FMAX)); (FSK[f.id] || []).forEach(k => { (S.fKnown || (S.fKnown = {}))[f.id + '.' + k.id] = 1; }); });
   KANJI_POOL.forEach(c => { S.km[c] = Math.max(S.km[c] || 0, 10); });
   if (!Object.keys(S.weak).length) ALL.slice(0, 6).forEach(it => { S.weak[it.id] = 1; });   // にがて ふくしゅうも ためせるように
   S.dojo.open = true; S.rushBest = Math.max(S.rushBest || 0, 30);
@@ -3742,6 +3832,7 @@ function dbgPanel(){
     <p style="font-size:.85em">こどもの セーブとは べつの きろくです。ここで かえても こどもの きろくは かわりません。</p>
     <div style="display:grid;gap:8px;margin:10px 0">
       <label>レベル <input id="dbgLv" type="number" min="1" max="99" value="${S.lv}" style="width:5em;font-size:1em"> <button class="btn small" id="dbgLvGo">セット</button></label>
+      <label>なかまの レベル <input id="dbgFLv" type="number" min="1" max="20" value="1" style="width:5em;font-size:1em"> <button class="btn small" id="dbgFLvGo">ぜんいん セット</button></label>
       <button class="btn" id="dbgAll">ぜんぶ ひらく（Lv50・全ステージ・アイテム・シール・なかま）</button>
       <button class="btn" id="dbgItems">アイテム・かけら を 99に</button>
       <button class="btn" id="dbgGp">ほしのちから を もどす</button>
@@ -3751,6 +3842,7 @@ function dbgPanel(){
     <button class="btn small" data-close>とじる</button>`, () => {
     const done = msg => { closeOv(); toast(msg); B ? null : renderMap(); };
     $('#dbgLvGo').onclick = () => { const v = Math.max(1, Math.min(99, parseInt($('#dbgLv').value) || 1)); S.lv = v; S.exp = 0; save(); done('Lv ' + v + ' に した'); };
+    $('#dbgFLvGo').onclick = () => { const v = Math.max(1, Math.min(FMAX, parseInt($('#dbgFLv').value) || 1)); S.fKnown = {}; S.fNews = []; FRIENDS.forEach(f => { S.bond[f.id] = fNeed(v); (FSK[f.id] || []).forEach(k => { if (k.lv <= v) S.fKnown[f.id + '.' + k.id] = 1; }); }); save(); done('なかまを Lv' + v + ' に した'); };
     $('#dbgAll').onclick = () => { dbgUnlockAll(Math.max(50, S.lv)); done('ぜんぶ ひらいた'); };
     $('#dbgItems').onclick = () => { S.items.potion = 99; S.items.seed = 99; S.shards = 999; save(); done('アイテム 99'); };
     $('#dbgGp').onclick = () => { S.gp = {atk:0, hp:0, mp:0, luck:0}; save(); done('ほしのちから を もどした'); };
