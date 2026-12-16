@@ -410,6 +410,31 @@ h1 small{display:block;font-size:.5em;color:var(--gold);text-shadow:1px 1px 0 #0
 .bolt{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none;z-index:4}
 .bolt svg{width:100%;height:100%;overflow:visible;animation:spin .5s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+/* ===== ひっさつわざの カットイン ===== */
+.spcut{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden;--c:#ff7fbf;--c2:#a0306f;animation:scOut var(--d,1.3s) forwards}
+.spcut .scbg{position:absolute;inset:0;background:radial-gradient(ellipse at 35% 60%,var(--c) 0,#3a0a52 48%,#0a0018 100%);animation:scIn .18s ease-out both}
+.spcut .sclines{position:absolute;left:35%;top:60%;width:300vmax;height:300vmax;margin:-150vmax 0 0 -150vmax;background:repeating-conic-gradient(rgba(255,255,255,.4) 0 1.2deg,transparent 1.2deg 7deg);-webkit-mask:radial-gradient(circle,transparent 9%,#000 30%);mask:radial-gradient(circle,transparent 9%,#000 30%);animation:spin 2.4s linear infinite}
+.spcut .scband{position:absolute;left:-20%;right:-20%;top:48%;height:30%;transform:skewY(-7deg);background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(255,255,255,.18) 50%,rgba(0,0,0,.75));border-top:5px solid #fff;border-bottom:5px solid var(--c);animation:scBand .3s .05s cubic-bezier(.2,.9,.3,1.2) both}
+.spcut .sceye{position:absolute;left:-5%;right:-5%;top:7%;height:17%;overflow:hidden;background:#140022;transform:skewY(-4deg);border-top:4px solid var(--c);border-bottom:4px solid #fff;animation:scEye .28s .12s ease-out both}
+.spcut .sceye img{position:absolute;left:50%;top:0;width:min(150vw,960px);transform:translate(-50%,var(--eye,-22%));image-rendering:pixelated;filter:drop-shadow(0 0 10px #fff)}
+.spcut .schero{position:absolute;bottom:-2%;left:0;height:min(66vh,560px);width:auto;image-rendering:pixelated;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 22px var(--c));animation:scHeroL .5s .1s cubic-bezier(.2,.9,.3,1.15) both}
+.spcut .scfriend{position:absolute;bottom:-2%;right:0;height:min(60vh,500px);width:auto;image-rendering:pixelated;transform:scaleX(-1);filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 22px var(--c));animation:scHeroR .5s .25s cubic-bezier(.2,.9,.3,1.15) both}
+.spcut .scname{position:absolute;left:3%;right:3%;top:52%;text-align:right;font-weight:900;font-style:italic;font-size:clamp(28px,7.5vw,62px);line-height:1.05;color:#fff;-webkit-text-stroke:2px var(--c2);paint-order:stroke fill;text-shadow:4px 4px 0 #000,0 0 22px var(--c);letter-spacing:.02em;white-space:nowrap;animation:scName .5s .32s cubic-bezier(.2,.9,.3,1.35) both;z-index:3}
+.spcut.duo .scname{text-align:center}
+.spcut .scname small{display:block;font-size:.38em;letter-spacing:.4em;color:#ffe680;-webkit-text-stroke:0;text-shadow:2px 2px 0 #000}
+.spcut .scstar{position:absolute;width:34px;height:34px;animation:scTw .7s ease-in-out infinite alternate;z-index:2}
+.spcut .scflash{position:absolute;inset:0;background:#fff;animation:scFlash var(--d,1.3s) forwards;z-index:4}
+@keyframes scIn{from{opacity:0}}
+@keyframes scBand{from{transform:skewY(-7deg) scaleY(0)}}
+@keyframes scEye{from{transform:skewY(-4deg) translateX(-110%)}}
+@keyframes scHeroL{0%{transform:translateX(-110%)}70%{transform:translateX(3%)}100%{transform:translateX(0)}}
+@keyframes scHeroR{0%{transform:scaleX(-1) translateX(-110%)}100%{transform:scaleX(-1) translateX(0)}}
+@keyframes scName{0%{opacity:0;transform:scale(2.6) rotate(-6deg)}100%{opacity:1;transform:none}}
+@keyframes scTw{from{transform:scale(.5) rotate(0);opacity:.5}to{transform:scale(1.2) rotate(40deg);opacity:1}}
+@keyframes scFlash{0%{opacity:.95}8%{opacity:0}86%{opacity:0}95%{opacity:.9}100%{opacity:0}}
+@keyframes scOut{0%,92%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.spcut .sclines{animation:none}}
+
 .spark{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;pointer-events:none;z-index:4;border-radius:50%;animation:sparkFade .5s forwards}
 @keyframes sparkFade{to{opacity:0;transform:scale(.2)}}
 .burst{position:absolute;left:0;top:0;pointer-events:none;z-index:4}
@@ -2849,10 +2874,32 @@ function spUsable(){
   return true;
 }
 function refreshBar(){ if (!B || !$('#itembar')) return; $('#itembar').outerHTML = itemBar(); bindItems(); }
+// ===== ひっさつわざの カットイン（ぜんがめんで かっこよく）=====
+function spCutin({name, sub = 'ひっさつ', friend = null, color = null, dur = 1300}){
+  document.querySelectorAll('.spcut').forEach(e => e.remove());
+  let c = color || (curStyle().magic || MAGIC[heroTier(S.lv) - 1])[0];
+  if (!c || c === 'rainbow') c = '#ff7fbf';
+  const hero = heroSrc(S.lv, '_atk');
+  const stars = Array.from({length: 7}, (_, i) => `<span class="scstar" style="left:${8 + Math.random() * 84}%;top:${6 + Math.random() * 80}%;animation-delay:${(i * .09).toFixed(2)}s">${shapeSvg('star', i % 2 ? '#fff' : '#ffe680')}</span>`).join('');
+  const d = document.createElement('div');
+  d.className = 'spcut' + (friend ? ' duo' : '');
+  d.style.cssText = `--d:${dur}ms;--c:${c}`;
+  d.innerHTML = `<div class="scbg"></div><div class="sclines"></div><div class="scband"></div>
+    <div class="sceye"><img src="${hero}" alt=""></div>
+    <img class="schero" src="${hero}" alt="">${friend ? `<img class="scfriend" src="${friendImg(friend, 1)}" alt="">` : ''}
+    ${stars}<div class="scname" style="font-size:min(${name.length > 9 ? (88 / name.length).toFixed(1) + 'vw' : '7.5vw'},62px)"><small>${sub}</small>${esc(name)}</div><div class="scflash"></div>`;
+  document.body.appendChild(d);
+  // めの ところ（絵の 上から 約30%）を 帯の まんなかに
+  const eye = d.querySelector('.sceye img'), fit = () => { const box = eye.parentNode.clientHeight; eye.style.transform = `translate(-50%,${Math.round(box / 2 - eye.clientHeight * .3)}px)`; };
+  eye.complete ? fit() : eye.onload = fit;
+  tone([[220,.04],[440,.04],[880,.04],[1760,.08]], 'sawtooth', .035);
+  setTimeout(() => tone([[1568,.06],[2093,.06],[2637,.22]], 'square', .045), 330);
+  setTimeout(() => d.remove(), dur);
+}
 function useSp(){
   if (!spUsable()) return;
   const sp = curStyle().sp; B.mp -= sp.mp; VOICE.say('h_sp_' + sp.id);
-  const ar = $('#arena'); ar && ar.insertAdjacentHTML('beforeend', `<div class="skillcall">${sp.name}！</div>`); setTimeout(() => $('.skillcall')?.remove(), 1200);
+  spCutin({name: sp.name + '！', sub: 'とくぎ', dur: 1100});
   anim($('#heroArt'), 'h-atk', 500); heroPose('atk'); setTimeout(() => heroPose(''), 600);
   const p = arenaPoints(), [color, shape] = curStyle().magic || MAGIC[heroTier(S.lv) - 1];
   burst(p.x0 - 30, p.y0 + 30, color, shape, 10, 70);
@@ -3356,7 +3403,7 @@ function gattai(){
   const wasCharging = B.charging > 0; if (wasCharging) { B.charging = 0; B.broken = 2; }
   VOICE.say('h_gattai'); fSay(f, 'g', 2700);
   tone([[523,.08],[659,.08],[784,.08],[1047,.08],[1319,.08],[1568,.3]], 'triangle', .06);
-  $('#arena').insertAdjacentHTML('beforeend', `<div class="gattai"><div class="gband"></div><img class="gh" src="${heroSrc(S.lv, '_atk')}" alt="">${f ? `<img class="gf" src="${friendImg(f, 1)}" alt="">` : ''}<div class="gname">${name}！</div></div>`);
+  spCutin({name: name + '！', sub: f ? 'がったいまほう' : 'ひっさつまほう', friend: f, color: f ? f.color : null, dur: 1850});
   $('#msg').textContent = f ? `${f.name}と こころを あわせて… がったいまほう！` : 'ちからを ぜんぶ あつめて… ひっさつまほう！';
   B.mon.hp = Math.max(0, B.mon.hp - dmg);
   if (B.mon.rival === 6 && !B.revived && B.mon.hp <= B.mon.max * .3) { B.revived = true; B.reviving = true; B.mon.hp = Math.max(1, B.mon.hp); }
@@ -3441,7 +3488,7 @@ function onCorrect(){
   if (B.q.kind === 'kaki' && S.kaki === 'hand') track('hand');
   if (B.sid === 'weak') track('weak');
   if (S.weak[it.id]) { S.weak[it.id]--; if (S.weak[it.id] <= 0) delete S.weak[it.id]; }
-  const ult = hasSkill('hissatsu') && B.streak >= 5 && B.streak % 5 === 0;
+  const ult = hasSkill('hissatsu') && B.streak >= 5 && B.streak % 5 === 0, cut = ult ? 1300 : 0;
   const crit = !ult && (inkGood || (hasSkill('tame') && B.streak >= 3 && B.streak % 3 === 0) || Math.random() < gpOf('luck') * .03);
   const pf0 = allyOn() && $('#ally') ? partner() : null;
   B.mp = Math.min(maxMpOf(S.lv), B.mp + 2 * (hasSkill('star2') ? 2 : 1) + (gpOf('mp') >= 5 ? 1 : 0) + (fHas(pf0, 'crystal') || fHas(pf0, 'moonmp') ? 1 : 0));
@@ -3482,7 +3529,8 @@ function onCorrect(){
   if (fHas(pf, 'drop') && Math.random() < .25) { if (!assist) setTimeout(() => B && $('#arena') && fSkill(pf, 'drop'), 400); const h = Math.round(maxHpOf(S.lv) * .08); B.heroHp = Math.min(maxHpOf(S.lv), B.heroHp + h); setTimeout(() => { if (B && $('#arena')) { floatText('+' + h, 'heal', '16%', '35%'); updateHeroHp(); } }, 500); }
   const dmg = hits.reduce((a, b) => a + b, 0);
   const [color, shape] = curStyle().magic || MAGIC[heroTier(S.lv) - 1];
-  if (ult || crit) { $('#arena').insertAdjacentHTML('beforeend', `<div class="skillcall">${ult ? 'ミラクル・レインボー！' : inkGood ? 'きれいな 字で かいしん！' : hits.length > 1 ? 'ダブルスター！' : 'キラキラチャージ！'}</div>`); setTimeout(() => $('.skillcall')?.remove(), 1200); }
+  if (ult) spCutin({name: 'ミラクル・レインボー！', sub: 'ひっさつまほう', color: '#c48cff', dur: cut});
+  else if (crit) { $('#arena').insertAdjacentHTML('beforeend', `<div class="skillcall">${ult ? 'ミラクル・レインボー！' : inkGood ? 'きれいな 字で かいしん！' : hits.length > 1 ? 'ダブルスター！' : 'キラキラチャージ！'}</div>`); setTimeout(() => $('.skillcall')?.remove(), 1200); }
   if (hasSkill('iyashi')) { B.heroHp = Math.min(maxHpOf(S.lv), B.heroHp + Math.round(maxHpOf(S.lv) * .06)); updateHeroHp(); }
   petFace(3);
   anim($('#heroArt'), 'h-atk', 500);
@@ -3507,7 +3555,7 @@ function onCorrect(){
     if (assist && k >= hits.length - nAssist) return castBolt(nAssist > 1, pf.color, pf.shape, land, 'ally');
     if (k === 0 && ink) return castInk(ink, land);
     ult ? castBeam(land) : castBolt(crit || boost > 1, color, shape, land);
-  }, 120 + k * 260 + (k ? lag : 0) + (assist && k >= hits.length - 2 && ult ? 500 : 0)));
+  }, cut + 120 + k * 260 + (k ? lag : 0) + (assist && k >= hits.length - 2 && ult ? 500 : 0)));
   B.mon.hp = Math.max(0, B.mon.hp - dmg);
   if (B.mon.rival === 6 && !B.revived && B.mon.hp <= B.mon.max * .3) { B.revived = true; B.reviving = true; B.mon.hp = Math.max(1, B.mon.hp); }
   checkRage();
@@ -3517,7 +3565,7 @@ function onCorrect(){
     refreshMon();
     $('#msg').textContent = (ink ? (inkGood ? 'きれいな 字が まほうに なった！ ' : '書いた 字が まほうに なった！ ') : '') + (brokeNow ? 'ためこうげきを とめた！ ブレイク！ ' : '') + (assist ? `${pf.name}の ${pf.sk}！ ` : '') + (ult ? `ミラクル・レインボー！ ${B.mon.name}に ${dmg}の ダメージ！` : crit ? `かいしんの まほう！ ${B.mon.name}に ${dmg}の ダメージ！` : `せいかい！ ${B.mon.name}に ${dmg}の ダメージ！`)
       + (barrier === 'block' ? ` バリアで ダメージが へった…「${S.mode === 'yomi' ? 'よみ' : 'かき'}」で こわそう！` : barrier === 'break' ? ' バリアを こわした！' : '');
-  }, 420 + lag);
+  }, cut + 420 + lag);
   const gain = Math.round(10 + B.idx * 2) + (crit ? 5 : 0);
   const ups = addExp(gain);
   save();
@@ -3527,7 +3575,7 @@ function onCorrect(){
     if (B.reviving) return lunaRevive(() => rewards(ups, newAccs, askNext));
     if (B.rageNow) return bossRage(() => rewards(ups, newAccs, askNext));
     rewards(ups, newAccs, askNext);
-  }, 1050 + (hits.length - 1) * 260 + lag);
+  }, cut + 1050 + (hits.length - 1) * 260 + lag);
 }
 function onWrong(self){
   const {it, kind} = B.q;
