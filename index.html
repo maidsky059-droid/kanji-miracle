@@ -1674,6 +1674,23 @@ const EXTRA = {
 // どこにでも まよいこむ レアな わるもの（たおすと ほしのかけら）
 const RARE = [['きんいろスライム キラリン','slime','rare_1'],['にじいろユニコーン','mush','rare_2'],['ほしのこペガサス','bat','rare_3'],['たからばこミミック','golem','rare_4']];
 const RARE_RATE = .15, SHINY_RATE = .07;
+// さすらいボス：クリアした ステージに ときどき あらわれる ボス（絵は wb_1..8）
+const WBOSS = [['くいしんぼうドラゴン パクパクドン','dragon','wb_1'],['とけいのまおう チクタクロック','golem','wb_2'],['うみのおうさま タコキング','king','wb_3'],['まほうのぼうし マジカルハット','ghost','wb_4'],
+  ['かがみのじょおう ミラリス','ghost','wb_5'],['ほのおのライオン バーニンガオー','dragon','wb_6'],['おばけかぼちゃ パンプキング','king','wb_7'],['ほしくいクジラ スターホエール','dragon','wb_8']];
+const BOSS_SWAP = .55, BOSS_TRAITS = ['angry', 'hard'];
+// きょうの ボス：はじめては いつもの ボス。クリアしたあとは さすらいボス・ほかの ステージの ボスに かわることも
+function bossPick(st){
+  const i = st.mons.length - 1, last = st.mons[i], home = [last[0], last[1], srcOf(st, last, i), last[3]];
+  if (last[3] || !S.cleared[st.id] || Math.random() >= BOSS_SWAP) return home;
+  const seen = S.monSeen || {};
+  const visitors = STAGE_LIST.filter(o => o !== st && S.cleared[o.id] && !o.mons[o.mons.length - 1][3])
+    .map(o => { const j = o.mons.length - 1, m = o.mons[j]; return [m[0], m[1], srcOf(o, m, j), {visit: o.area}]; });
+  if (!visitors.length || Math.random() < .6) {
+    const fresh = WBOSS.filter(b => !seen[b[2]]), b = pick(fresh.length && Math.random() < .7 ? fresh : WBOSS);
+    return [b[0], b[1], b[2], {wander: 1}];
+  }
+  return pick(visitors);
+}
 const srcOf = (st, m, i) => m[2] || st.art + '_' + (i + 1);
 function stagePool(st){
   const fixed = i => i === st.mons.length - 1 || st.mons[i][3];
@@ -1725,6 +1742,14 @@ function makeLineup(st){
     if (Math.random() < TRAIT_RATE) o.trait = pick(TRAITS).id;
     mobs[i] = [m[0], m[1], m[2], Object.keys(o).length ? o : undefined];
   });
+  const bp = bossPick(st), bo = bp[3] || {};
+  if (!bo.rival && !bo.noir && S.cleared[st.id]) {
+    const o = Object.assign({}, bo);
+    if (Math.random() < .05) o.shiny = 60 + Math.floor(Math.random() * 240);
+    if (Math.random() < .25) o.trait = pick(BOSS_TRAITS);
+    bp[3] = Object.keys(o).length ? o : undefined;
+  }
+  fixed[fixed.length - 1] = bp;
   return mobs.concat(fixed);
 }
 function appearMsg(){
@@ -1984,6 +2009,7 @@ const STICKERS = (() => {
   })));
   Object.entries(EXTRA).forEach(([art, ms]) => ms.forEach((m, i) => add(art + '_x' + (i + 1), m[0], 1)));
   RARE.forEach(r => add(r[2], r[0], 2));
+  WBOSS.forEach(b => add(b[2], b[0], 2));
   WEAK_STAGE.mons.forEach((m, i) => add('weak_' + (i + 1), m[0], i === 2 ? 2 : 1));
   [['friend_1','たいようの ひまり'],['friend_2','みずの しずく'],['friend_3','さくらの こはる'],['friend_4','ゆきの ノエル'],['friend_5','ほのおの あかり']].forEach(([k, n]) => { add(k, n, 2); add(k + '_atk', n + '（まほう）', 3); });
   add('rival_5', 'なかなおりした ルナ', 3); add('rival_friend_3', 'えがおの ルナ', 3);
@@ -2568,7 +2594,7 @@ function renderMap(){
           return `<button class="stage ${locked ? 'locked' : ''}" data-s="${st.id}" ${locked ? 'disabled' : ''}>
             <img src="${monSrc(st, st.mons.length - 1)}" alt="${locked ? '？？？' : boss[0]}">
             <div style="min-width:0"><div class="nm">${st.ci}-${si + 1}　${st.area}</div>
-            <div class="meta">${locked ? 'まえの ステージを クリアすると 行ける' : `${st.items.length}問・ボス ${boss[0]}`}
+            <div class="meta">${locked ? 'まえの ステージを クリアすると 行ける' : `${st.items.length}問・ボス ${S.cleared[st.id] && !boss[3] ? boss[0] + '？ <small>（ほかの ボスが くることも）</small>' : boss[0]}`}
             ${S.cleared[st.id] ? `<span class="clear">★クリア${S.cleared[st.id] > 1 ? '×' + S.cleared[st.id] : ''}</span>` : ''}</div></div></button>`;
         }).join('')}</div></div>`;
     }).join('')}
@@ -2890,7 +2916,7 @@ function spawn(){
   const o = m[3] || {};
   const seen = S.monSeen || (S.monSeen = {});
   const tr = TRAITS.find(x => x.id === o.trait) || {};
-  B.mon = {name: (o.shiny ? 'いろちがいの ' : '') + (tr.pre || '') + m[0], type: m[1], src: m[2], boss, rival: o.rival, noir: o.noir, rare: o.rare, shiny: o.shiny, trait: o.trait, guest: o.guest, sleepy: tr.sleepy, expMul: tr.exp || 1, first: !seen[m[2]],
+  B.mon = {name: (o.shiny ? 'いろちがいの ' : '') + (tr.pre || '') + m[0], type: m[1], src: m[2], boss, rival: o.rival, noir: o.noir, rare: o.rare, shiny: o.shiny, trait: o.trait, guest: o.guest, wander: o.wander, visit: o.visit, sleepy: tr.sleepy, expMul: tr.exp || 1, first: !seen[m[2]],
     max: Math.round((boss ? base * (o.rival ? 3.2 : 2.6) : o.noir ? base * (o.noir === 2 ? 2.8 : 2.4) : o.rival ? base * 1.8 : o.rare ? base * 1.3 : base) * (tr.hp || 1)), atk: (8 + B.idx * 3 + (o.rival ? 3 : 0) + (o.noir === 2 ? 4 : 0)) * (tr.atk || 1)};
   B.mon.hp = B.mon.max;
   B.charging = 0; B.broken = 0; B.qn = 0;
@@ -2996,10 +3022,10 @@ function renderBattle(){
   if (B.mon.boss && B.mon.hp === B.mon.max && B.bossShown !== B.mi) {
     B.bossShown = B.mi;
     anim($('#monArt'), 'boss-in', 1300); anim($('#arena'), 'shake-big', 550);
-    $('#arena').insertAdjacentHTML('beforeend', '<div class="bosscall">BOSS</div>');
+    $('#arena').insertAdjacentHTML('beforeend', `<div class="bosscall">${B.mon.wander ? 'さすらいBOSS' : 'BOSS'}</div>`);
     setTimeout(() => $('.bosscall')?.remove(), 1700);
     tone([[90, .25], [70, .35], [55, .5]], 'sawtooth', .06);
-    $('#msg').textContent = `ボスの ${B.mon.name}が あらわれた！`;
+    $('#msg').textContent = B.mon.wander ? `${B.mon.first ? 'はじめて 見る ' : ''}さすらいの ボス ${B.mon.name}が あらわれた！` : B.mon.visit ? `${B.mon.visit}の ボス ${B.mon.name}が のりこんできた！` : `ボスの ${B.mon.name}が あらわれた！`;
   }
   askNext();
 }
@@ -3663,8 +3689,9 @@ function defeat(ups, accs){
   S.beaten[B.sid] = (S.beaten[B.sid] || 0) + 1;
   const ms = S.monSeen || (S.monSeen = {}); ms[B.mon.src] = (ms[B.mon.src] || 0) + 1;
   if (B.mon.rare) earnShards(3, 'めずらしい わるもの');
+  else if (B.mon.wander) earnShards(B.mon.shiny ? 3 : 2, 'さすらいの ボス');
   else if (B.mon.shiny) earnShards(1, 'いろちがい');
-  if (B.mon.rare && !S.stickers[B.mon.src]) S.stickers[B.mon.src] = 1;
+  if ((B.mon.rare || B.mon.wander) && !S.stickers[B.mon.src]) { S.stickers[B.mon.src] = 1; setTimeout(() => toast(`${B ? B.mon.name : ''}の シールを もらった！`), 1200); }
   track('kill'); if (B.mon.boss) track('boss');
   $('#msg').textContent = B.mon.rival ? `ルナに かった！ けいけんち +${bonus}` : `${B.mon.name}を やっつけた！ キラキラの ひかりに なった！ けいけんち +${bonus}`;
   save();
