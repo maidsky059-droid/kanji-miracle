@@ -504,6 +504,44 @@ img{-webkit-user-drag:none;image-rendering:pixelated}
 .story p{text-align:left;font-size:15px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
 @media (max-width:420px){.ally{left:34%;width:64px;height:84px;bottom:36px}.say{font-size:12px;max-width:66%}.arena{height:260px}.mon{width:150px;right:2%}.mon img{width:125px;height:125px}.mon.boss img{width:150px;height:150px}.arena.bossfight{height:330px}.arena.bossfight .mon.boss{width:66%}.arena.bossfight .mon.boss img{height:250px;width:100%}.mon .bar{width:110px}.hero{width:120px;left:1%}.hero img.girl{width:112px;height:130px}.hero .bar{width:100px}.hero .hplabel{font-size:10px}.pet{width:44px;height:44px}.album .alb img{height:60px}}
+.renshu{border-color:#ff9fd0;background:linear-gradient(180deg,#46205f,#1d1230)}
+.renshu .dtop{display:flex;gap:10px;align-items:center}
+.renshu .dtop img{width:64px;height:64px;object-fit:contain}
+.renshu .rank{color:var(--gold);font-weight:bold;font-size:17px}
+.renshu .rub{line-height:2}
+.top .area ruby{line-height:1.9}
+.krooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.kroom{display:flex;gap:10px;align-items:center;text-align:left;background:#1d0f33;border:2px solid var(--line);border-radius:14px;padding:10px;min-width:0}
+.kroom.done{border-color:var(--gold)}
+.kroom:disabled{opacity:.5}
+.kroom img{width:44px;height:44px;object-fit:contain;flex:none}
+.kroom>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kroom small{color:var(--muted);font-size:12px}
+.kst i{font-style:normal;color:#5a4a7a}.kst i.on{color:var(--gold)}
+.kst.big{font-size:40px;line-height:1}
+.klog{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.klog div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:3px 0}
+.klog b{color:var(--muted);white-space:nowrap}.klog b.ok{color:var(--gold)}
+.kbig{display:flex;justify-content:center;gap:8px}
+.kstk{width:min(240px,60vw);background:#fff;border:3px solid #7a4ab0;border-radius:10px}
+.kbig.small .kstk{width:130px;margin:6px 0}
+.kstk path{fill:none;stroke:#2a2030;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.kstk path.hi{stroke:#d4337a;stroke-width:8}
+.kstk path.an{stroke-dasharray:100 200;stroke-dashoffset:101;animation:kdraw .4s linear forwards}
+@keyframes kdraw{to{stroke-dashoffset:0}}
+.kstk text{font:bold 13px var(--ui);fill:#1f5ac8;stroke:#fff;stroke-width:3;paint-order:stroke}
+.kpart{display:flex;align-items:center;justify-content:center;gap:10px}
+.kpart .kstk{width:84px;border-style:dashed}
+.sentence .kana i{display:inline-block;width:1em;height:1em;vertical-align:-.12em;border:3px solid #d4337a;border-radius:6px;background:#fff;margin:0 3px}
+.choices.nums{grid-template-columns:repeat(6,1fr)}.choices.six{grid-template-columns:repeat(3,1fr)}
+.kcert{align-items:center;text-align:center}.kcert p{margin:0}
+.kcert .kbust{width:min(260px,64vw);height:auto}
+.kcert .hanko{margin-top:-70px;z-index:1}
+.kpt{font-size:52px;color:var(--gold);font-weight:bold;line-height:1.1}.kpt small{font-size:20px;color:var(--text)}
+.kng{display:flex;align-items:center;gap:10px;justify-content:space-between;border-bottom:1px dashed #d4337a;padding:4px 0}
+.kng .answer{text-align:left;flex:1}.kng .btn{flex:none}
+.kink{width:64px;height:64px;background:#fff;border:1px solid #7a4ab0;flex:none}
+.kink polyline{fill:none;stroke:#22202a;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -1148,7 +1186,7 @@ const SE = (() => {
 // ===== こえ（VOICEVOX で つくった みじかい セリフ）=====
 const VOICE = (() => {
   const buf = {}, LIST = ['h_ei','h_yaa','h_sore','h_ikke','h_kya','h_itai','h_yatta','h_yattane','h_dekita','h_henshin','h_makenai',
-    'h_sp_star','h_sp_heal','h_sp_shield','h_sp_book','h_sp_song','h_sp_time','h_ult','h_get','l_shoubu','l_kya','l_oboete','l_yaru','b_hello','b_goal','b_rest','b_good','f1_hi','f1_sk','f2_hi','f2_sk','f3_hi','f3_sk','f4_hi','f4_sk','f5_hi','f5_sk','h_grow','h_gattai','h_break','h_jouzu','f1_lv','f1_new','f1_g','f1_win','f1_hurt','f1_s5','f1_s10','f1_s15','f2_lv','f2_new','f2_g','f2_win','f2_hurt','f2_s5','f2_s10','f2_s15','f3_lv','f3_new','f3_g','f3_win','f3_hurt','f3_s5','f3_s10','f3_s15','f4_lv','f4_new','f4_g','f4_win','f4_hurt','f4_s5','f4_s10','f4_s15','f5_lv','f5_new','f5_g','f5_win','f5_hurt','f5_s5','f5_s10','f5_s15','l_hi','l_sk','l_lv','l_new','l_g','l_win','l_hurt','l_s5','l_s10','l_s15'];
+    'h_sp_star','h_sp_heal','h_sp_shield','h_sp_book','h_sp_song','h_sp_time','h_ult','h_get','h_renshu','h_goukaku','l_shoubu','l_kya','l_oboete','l_yaru','b_hello','b_goal','b_rest','b_good','f1_hi','f1_sk','f2_hi','f2_sk','f3_hi','f3_sk','f4_hi','f4_sk','f5_hi','f5_sk','h_grow','h_gattai','h_break','h_jouzu','f1_lv','f1_new','f1_g','f1_win','f1_hurt','f1_s5','f1_s10','f1_s15','f2_lv','f2_new','f2_g','f2_win','f2_hurt','f2_s5','f2_s10','f2_s15','f3_lv','f3_new','f3_g','f3_win','f3_hurt','f3_s5','f3_s10','f3_s15','f4_lv','f4_new','f4_g','f4_win','f4_hurt','f4_s5','f4_s10','f4_s15','f5_lv','f5_new','f5_g','f5_win','f5_hurt','f5_s5','f5_s10','f5_s15','l_hi','l_sk','l_lv','l_new','l_g','l_win','l_hurt','l_s5','l_s10','l_s15'];
   let loading = false, lastSrc = null, lastAt = 0;
   function load(){
     if (loading) return; loading = true;
@@ -1928,7 +1966,8 @@ const RECOG = (() => {
     _tpl: () => TPL,
   };
 })();
-fetch('strokes.json').then(r => r.json()).then(d => RECOG.load(d)).catch(() => {});
+let STK = {};   // 書きじゅんの 絵に つかう もとの データ
+fetch('strokes.json').then(r => r.json()).then(d => { STK = d; RECOG.load(d); }).catch(() => {});
 // 書き順データの出典: KanjiVG (Ulrich Apel, CC BY-SA 3.0) https://kanjivg.tagaini.net/
 
 // ===== ユーティリティ =====
@@ -2425,6 +2464,448 @@ function dojoEnd(){
   });
 }
 
+// ===== 魔法練習会（漢検9級の れんしゅう）=====
+// 大問8つ・150点・40分・合かく120点は、本番の 9級の もんだい用紙と おなじ くみたて。もんだい文は ぜんぶ 自作
+// 例文：{漢字|よみ}。となりあう {}{} は「よみ」では 1つの ことば、「かき」では 1字ずつ 出す
+const KS = `{朝|あさ}ごはんに {魚|さかな}を {食|た}べた。
+{公|こう}{園|えん}の {池|いけ}に {黒|くろ}い {鳥|とり}が いる。
+{弟|おとうと}は {牛|ぎゅう}{肉|にく}が 大すきだ。
+{姉|あね}は {毎|まい}{週|しゅう} ピアノを ならう。
+{父|ちち}と {母|はは}は {同|おな}じ {会|かい}{社|しゃ}で はたらく。
+{兄|あに}は {来|らい}{年|ねん} 中学生に なる。
+{妹|いもうと}に {絵|え}{本|ほん}を {読|よ}む。
+{夏|なつ}の {夜|よる}に {星|ほし}を ながめる。
+{冬|ふゆ}の {北|きた}{風|かぜ}は つめたい。
+{春|はる}に なると {野|の}{山|やま}が みどりに なる。
+{秋|あき}の {晴|は}れた 日に {遠|とお}くまで 行く。
+{東|ひがし}の 空に {雲|くも}が 出た。
+{南|みなみ}の しまへ {船|ふね}で 行く。
+{西|にし}の 空が 夕やけに なる。
+{東|とう}{京|きょう}から {電|でん}{車|しゃ}で {帰|かえ}る。
+えきまで {歩|ある}いて {行|い}く。
+{市|いち}{場|ば}で 花を {売|う}る。
+{馬|うま}が 草の 上を {走|はし}る。
+{教|きょう}{室|しつ}で {国|こく}{語|ご}の 本を ひらく。
+{算|さん}{数|すう}の {答|こた}えを たしかめる。
+{理|り}{科|か}の {時|じ}{間|かん}に なる。
+{音|おん}{楽|がく}に {合|あ}わせて {歌|うた}う。
+ノートに {日|にっ}{記|き}を {書|か}く。
+{新|あたら}しい {紙|かみ}を {切|き}る。
+{古|ふる}い お{寺|てら}の {門|もん}が 見える。
+せまい {道|みち}を {通|とお}る。
+じょうぎで {線|せん}を {引|ひ}く。
+{丸|まる}と {三|さん}{角|かく}を かく。
+{体|たい}{力|りょく}を つけて {強|つよ}く なる。
+火を {弱|よわ}く する。
+{近|ちか}くの {店|みせ}で パンを {買|か}う。
+大きな {声|こえ}で {話|はな}す。
+{友|とも}だちの うたを {聞|き}く。
+{自|じ}{分|ぶん}で よく {考|かんが}える。
+{心|こころ}の 中で うれしいと {思|おも}う。
+{親|おや}{鳥|どり}が {羽|はね}を {広|ひろ}げる。
+草むらで 虫が {鳴|な}く。
+ことしは {雪|ゆき}の 日が {多|おお}い。
+{少|すこ}し {後|うし}ろに 下がる。
+{前|まえ}を むいて {止|と}まる。
+{長|なが}い {毛|け}{糸|いと}で ぼうしを あむ。
+{細|ほそ}い えだと {太|ふと}い えだを ひろう。
+おさむらいが {刀|かたな}を さす。
+{顔|かお}と {首|くび}を タオルで ふく。
+ぼうしを {頭|あたま}に のせる。
+{弓|ゆみ}と {矢|や}で まとを ねらう。
+ボールが せなかに {当|あ}たる。
+{地|ち}{図|ず}を 見て ふかい {谷|たに}を さがす。
+大きな {岩|いわ}に のぼる。
+{海|うみ}の {水|みず}は しょっぱい。
+{汽|き}{車|しゃ}の まどから {麦|むぎ}ばたけが 見える。
+{黄|き}{色|いろ}い 花が さく。
+{生|せい}{活|かつ}の じゅぎょうで ミニトマトを そだてる。
+くつばこの {番|ばん}ごうを 見る。
+{昼|ひる}{休|やす}みに {外|そと}で あそぶ。
+{家|いえ}の {戸|と}を しめる。
+{今|いま}から お{茶|ちゃ}を のむ。
+{台|だい}どころで お{米|こめ}を あらう。
+{図|ず}{工|こう}で はこを {作|つく}る。
+ほしの {形|かたち}に きりぬく。
+あしたは {何|なに}を しようか。
+ありがとうと {言|い}う。
+山の {里|さと}の {方|ほう}から ふえの 音が する。
+あの人は サッカーの {天|てん}{才|さい}だ。
+{午|ご}{後|ご}から 雨が ふる。
+さいふから {一|いち}{万|まん}{円|えん}を 出す。
+りんごを {半|はん}{分|ぶん}に する。
+えきの 中に {交|こう}{番|ばん}が ある。
+{電|でん}{話|わ}の ベルが {鳴|な}る。
+{画|が}{用|よう}{紙|し}に 色を ぬる。
+{土|ど}{曜|よう}{日|び}は プールに 行く。
+はこの {内|うち}がわを ふく。
+なわとびを {三|さん}{回|かい} とぶ。
+まぶしい {光|ひかり}が さす。
+{元|げん}{気|き}に あいさつを する。
+{原|はら}っぱで たこを あげる。
+{計|けい}さんの まちがいを {直|なお}す。
+テストで よい {点|てん}を とる。
+本を 読んで 虫の 名まえを {知|し}る。
+{明|あか}るい へやで 本を 読む。
+みんなで 一れつに {組|く}む。
+いとこが うちに {来|く}る。
+{夕|ゆう}{方|がた}に なると {高|たか}い ビルに あかりが つく。`.split('\n').map(s => s.trim()).filter(Boolean);
+// 音よみと 訓よみ（おなじ 漢字を つかった 2つの 文）
+const KP = `{新聞|しんぶん}が とどく。/先生の 話を {聞|き}く。
+{親友|しんゆう}と あそぶ。/{友|とも}だちに 手がみを 出す。
+{海水|かいすい}は しょっぱい。/{海|うみ}で およぐ。
+パンの {朝食|ちょうしょく}を とる。/{朝|あさ} 早く おきる。
+{強風|きょうふう}で かさが こわれた。/{強|つよ}い 力で おす。
+{新年|しんねん}を いわう。/{新|あたら}しい ふくを きる。
+{歩道|ほどう}を すすむ。/学校まで {歩|ある}く。
+えきの {売店|ばいてん}に よる。/花を {売|う}る 人。
+{読書|どくしょ}の 時間。/ゆっくり 本を {読|よ}む。
+{広大|こうだい}な 草原が つづく。/{広|ひろ}い にわで あそぶ。
+{外出|がいしゅつ}の じゅんびを する。/{外|そと}は とても さむい。
+{中古|ちゅうこ}の 車を かう。/{古|ふる}い 本を 見つけた。
+出かける {直前|ちょくぜん}に 気づく。/字の まちがいを {直|なお}す。
+{春分|しゅんぶん}の 日は 休みだ。/{春|はる}に なると あたたかい。
+{来週|らいしゅう} えい画を 見る。/手がみが {来|く}る。
+{合計|ごうけい}を 出す。/手を {合|あ}わせる。
+すずしい {高原|こうげん}へ 行く。/{高|たか}い 山に のぼる。
+{長文|ちょうぶん}を 読む。/{長|なが}い かいだんを 上がる。
+{夜食|やしょく}を つくる。/{夜|よる}に なると しずかだ。
+{光線|こうせん}が まぶしい。/月が {光|ひか}る。
+{少年|しょうねん}が はしる。/のこりが {少|すく}ない。
+この 道は {通行|つうこう}どめだ。/トンネルを {通|とお}る。
+{人形|にんぎょう}で あそぶ。/おもしろい {形|かたち}の 石。
+{野鳥|やちょう}を かんさつする。/小さな {鳥|とり}が とぶ。
+{会話|かいわ}を たのしむ。/大きな 声で {話|はな}す。
+{前後|ぜんご}を よく 見る。/{前|まえ}の せきに すわる。
+{名作|めいさく}を 読む。/おにぎりを {作|つく}る。
+{図形|ずけい}を かく。/{形|かたち}を ととのえる。`.split('\n').map(s => s.trim().split('/'));
+// どちらが 正しい？ [ ]＝ひらがなの ところ ｜ 正しい ｜ まちがい
+const KC = `[らい]週|来週|米週,[ご]前|午前|牛前,[とも]だち|友だち|左だち,[ふる]い|古い|台い,お[かあ]さん|お母さん|お毎さん,お[とう]さん|お父さん|お交さん,[かい]話|会話|合話,[はん]分|半分|番分,[こう]園|公園|工園,[ち]図|地図|池図,[おお]い|多い|大い,[き]車|汽車|気車,[うし]ごや|牛ごや|午ごや,[や]じるし|矢じるし|天じるし,[いわ]山|岩山|石山,[た]べる|食べる|会べる,[ふと]い|太い|犬い,[からだ]つき|体つき|休つき,[とり]かご|鳥かご|馬かご,[ゆき]国|雪国|雲国,お[みせ]|お店|お広,お[にい]さん|お兄さん|お元さん,[まる]い|丸い|九い,[げん]気|元気|原気,[か]く|書く|昼く,日[よう]日|日曜日|日用日,[き]く|聞く|間く,[じ]間|時間|寺間,[さん]数|算数|三数,[とう]京|東京|車京,[き]る|切る|刀る,国[ご]|国語|国話,[まい]日|毎日|海日,電[わ]|電話|電語,[うち]がわ|内がわ|肉がわ,[し]る|知る|矢る,[くろ]い|黒い|里い,[くび]わ|首わ|道わ,[ある]く|歩く|走く,[おも]う|思う|心う`.split(',').map(s => s.split('|'));
+// 熟語の よみ（ひらがなを 1字 入れる）
+const KA = `正午しょうご 来週らいしゅう 教室きょうしつ 新聞しんぶん 東京とうきょう 兄弟きょうだい 公園こうえん 算数さんすう 国語こくご 音楽おんがく 図工ずこう 理科りか 電池でんち 汽車きしゃ 当番とうばん 交番こうばん 会社かいしゃ 夕方ゆうがた 黄色きいろ 広場ひろば 親友しんゆう 高校こうこう 体力たいりょく 海草かいそう 朝食ちょうしょく 前後ぜんご 遠近えんきん 画家がか 地下ちか 船長せんちょう 小鳥ことり 人形にんぎょう 竹馬たけうま 昼夜ちゅうや 歩行ほこう 生活せいかつ 直線ちょくせん 工作こうさく 雪国ゆきぐに 水道すいどう 書店しょてん 丸太まるた 歌声うたごえ`.split(' ').map(s => s.match(/^([一-鿿]+)(.+)$/).slice(1));
+// おなじ なかま（ぶぶん）の 漢字：[見本の 字, その ぶぶんの 画（まいなすは うしろから）, もんだい…]
+const KB = [
+ ['雲',[1,2,3,4,5,6,7,8],'{雲|くも}の 上','{雪|ゆき}がっせん','{電|でん}気'],
+ ['話',[1,2,3,4,5,6,7],'{話|はな}す','日{記|き}','{計|けい}さん','国{語|ご}','{読|よ}み書き'],
+ ['道',[-3,-2,-1],'山{道|みち}','{近|ちか}道','{通|とお}り雨','{遠|えん}足','今{週|しゅう}'],
+ ['国',[1,2,-1],'外{国|こく}','{図|ず}工','どうぶつ{園|えん}','二{回|かい}目'],
+ ['引',[1,2,3],'{引|ひ}き算','{強|つよ}気'],
+ ['紙',[1,2,3,4,5,6],'手{紙|がみ}','{細|こま}かい','一年二{組|くみ}','{絵|え}本','{線|せん}ろ'],
+ ['時',[1,2,3,4],'{時|じ}間','{明|あか}るい','{晴|は}れ','月{曜|よう}日'],
+ ['海',[1,2,3],'{海|うみ}べ','ため{池|いけ}','{汽|き}車','生{活|かつ}'],
+ ['校',[1,2,3,4],'学{校|こう}','{村|むら}まつり','山{林|りん}'],
+ ['草',[1,2,3],'{草|くさ}むら','{茶|ちゃ}色','{花|はな}火'],
+ ['姉',[1,2,3],'{姉|あね}と 弟','{妹|いもうと}と 兄'],
+ ['体',[1,2],'{体|からだ}を あらう','{作|さく}文','{何|なん}人','{休|やす}み時間'],
+ ['答',[1,2,3,4,5,6],'{答|こた}える','{算|さん}数'],
+ ['家',[1,2,3],'{家|か}ぞく','教{室|しつ}'],
+ ['店',[1,2,3],'{店|てん}長','{広|ひろ}場'],
+ ['地',[1,2,3],'土{地|ち}','{場|ば}しょ'],
+ ['秋',[1,2,3,4,5],'{秋|あき}まつり','理{科|か}'],
+ ['顔',[-9,-8,-7,-6,-5,-4,-3,-2,-1],'{顔|かお}色','{頭|あたま}を さげる'],
+ ['教',[-4,-3,-2,-1],'{教|おし}える','{数|かず}を たす'],
+ ['光',[-2,-1],'{光|ひか}る','{兄|あに}と 姉','{先|せん}生','{元|もと}に もどす'],
+];
+// はんたいの ことば・なかまの ことば
+const KT = `父/{母|はは},母/{父|ちち},兄/{弟|おとうと},弟/{兄|あに},姉/{妹|いもうと},妹/{姉|あね},春/{秋|あき},秋/{春|はる},夏/{冬|ふゆ},冬/{夏|なつ},東/{西|にし},西/{東|ひがし},南/{北|きた},北/{南|みなみ},朝/{夜|よる},夜/{昼|ひる},後ろ/{前|まえ},前/{後|うし}ろ,内/{外|そと},外/{内|うち},少ない/{多|おお}い,多い/{少|すく}ない,弱い/{強|つよ}い,強い/{弱|よわ}い,古い/{新|あたら}しい,新しい/{古|ふる}い,買う/{売|う}る,売る/{買|か}う,行く/{来|く}る,来る/{行|い}く,遠い/{近|ちか}い,近い/{遠|とお}い,くらい/{明|あか}るい,細い/{太|ふと}い,太い/{細|ほそ}い,山/{谷|たに},馬/{牛|うし},石/{岩|いわ},魚/{肉|にく},麦/{米|こめ},米/{麦|むぎ},月/{星|ほし},雨/{雪|ゆき},書く/{読|よ}む,読む/{書|か}く,話す/{聞|き}く,歩く/{走|はし}る,走る/{歩|ある}く,考える/{思|おも}う,思う/{考|かんが}える,白/{黒|くろ},みじかい/{長|なが}い,ひくい/{高|たか}い,せまい/{広|ひろ}い,子/{親|おや},弓/{矢|や},虫/{鳥|とり},足/{頭|あたま}`.split(',').map(s => s.split('/'));
+const KQ = (() => {
+  const toks = s => { const out = []; let m, i = 0; const re = /\{([^|}]+)\|([^}]+)\}/g; while ((m = re.exec(s))) { if (m.index > i) out.push({t: s.slice(i, m.index)}); out.push({k: m[1], y: m[2]}); i = re.lastIndex; } if (i < s.length) out.push({t: s.slice(i)}); return out; };
+  const merge = ts => ts.reduce((a, x) => { const l = a[a.length - 1]; if (x.k && l && l.k) { l.k += x.k; l.y += x.y; } else a.push(Object.assign({}, x)); return a; }, []);
+  const at = (ts, n) => { let j = -1; const i = ts.findIndex(x => x.k && ++j === n), str = a => a.map(x => x.t || x.k).join(''); return {pre: str(ts.slice(0, i)), target: ts[i].k, yomi: ts[i].y, post: str(ts.slice(i + 1))}; };
+  const R = KS.map(s => merge(toks(s))), W = KS.map(toks), P = KP.map(p => p.map(toks)), G = KB.map(g => g.slice(2).map(toks)), T = KT.map(x => toks(x[1]));
+  const n = ts => ts.filter(x => x.k).length;
+  return {toks, merge, at, R, W, P, G, T, n};
+})();
+const KSEC = [null,
+  {name:'よみの へや', ask:'—の 漢字の よみかたは？', img:5, num:26, pt:1, sub:'文の 中の 漢字を よむ'},
+  {name:'ひつじゅんの へや', ask:'ふとい ところは なんばんめに 書く？', img:3, num:10, pt:1, sub:'書く じゅんばん'},
+  {name:'ひらがな あなうめ', ask:'□に 入る ひらがなは？', img:4, num:8, pt:1, sub:'ことばの よみ'},
+  {name:'ふたつの よみかた', ask:'—の 漢字の よみかたは？', img:6, num:10, pt:1, sub:'おなじ 漢字の ちがう よみ'},
+  {name:'どっちの 漢字？', ask:'正しい ほうは どっち？', img:1, num:6, pt:1, sub:'にた 漢字を 見わける'},
+  {name:'なかまの 漢字', ask:'おなじ ぶぶんを もつ 漢字を 書こう', img:7, num:10, pt:2, sub:'おなじ ぶぶんの 漢字を 書く'},
+  {name:'はんたい・なかま ことば', ask:'はんたいや なかまの ことばを 書こう', img:9, num:10, pt:2, sub:'父と 母、行くと 来る'},
+  {name:'かきの へや', ask:'□の 漢字を 書こう', img:10, num:25, pt:2, sub:'文の 中の 漢字を 書く'}];
+const KMINI = [0, 8, 4, 3, 4, 3, 3, 4, 7];   // ミニもぎ 50点
+const KEX = {full: {name:'もぎしけん', num: s => KSEC[s].num, max:150, pass:120, sec:2400}, mini: {name:'ミニもぎしけん', num: s => KMINI[s], max:50, pass:40, sec:800}};
+const kk = () => { const k = S.kk || (S.kk = {}); for (const [a, b] of [['room', {}], ['miss', {}], ['hist', []], ['day', {}]]) if (!k[a]) k[a] = b; return k; };
+// もんだいの 番号（キー）は「へや:ばんごう:…」。ちゅうだんした しけんも キーだけで もとに もどせる
+const KKEYS = [null,
+  KQ.R.flatMap((r, i) => Array.from({length: KQ.n(r)}, (_, j) => `1:${i}:${j}`)),
+  null,
+  KA.map((_, i) => `3:${i}`),
+  KP.flatMap((_, i) => [`4:${i}:0`, `4:${i}:1`]),
+  KC.map((_, i) => `5:${i}`),
+  KB.flatMap((g, i) => g.slice(2).map((_, j) => `6:${i}:${j}`)),
+  KT.map((_, i) => `7:${i}`),
+  KQ.W.flatMap((w, i) => Array.from({length: KQ.n(w)}, (_, j) => `8:${i}:${j}`))];
+const kkKeys = s => s !== 2 ? KKEYS[s] : Object.keys(STK).filter(c => STK[c].length >= 4 && !KG1.includes(c)).map(c => `2:${c}`);
+const KG1 = '一右雨円王音下火花貝学気九休玉金空月犬見五口校左三山子四糸字耳七車手十出女小上森人水正生青夕石赤千川先早草足村大男竹中虫町天田土二日入年白八百文木本名目立力林六';
+const kShow = it => `${esc(it.pre)}<span class="h">${esc(it.yomi)}</span>${esc(it.post)}`;
+const kAns = it => `${esc(it.pre)}<b>${esc(it.target)}</b>${esc(it.post)}（${esc(it.yomi)}）`;
+// 手本の 線：こまかい ガタガタを とり、まがりは なめらかに、かどは かどの まま つなぐ
+function strokePath(s){
+  const P = []; for (let i = 0; i < s.length; i += 2) P.push([s[i], s[i + 1]]);
+  const cut = (a, b) => { let m = 0, k = -1; const [x, y] = P[a], dx = P[b][0] - x, dy = P[b][1] - y, L = Math.hypot(dx, dy) || 1;
+    for (let i = a + 1; i < b; i++) { const d = Math.abs(dx * (P[i][1] - y) - dy * (P[i][0] - x)) / L; if (d > m) { m = d; k = i; } }
+    return m > 1.1 ? [...cut(a, k), ...cut(k, b).slice(1)] : [P[a], P[b]]; };
+  const Q = cut(0, P.length - 1), mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  let d = `M${Q[0]}`;
+  for (let i = 1; i < Q.length - 1; i++) {
+    const a = Q[i - 1], b = Q[i], c = Q[i + 1]; let t = Math.abs(Math.atan2(c[1] - b[1], c[0] - b[0]) - Math.atan2(b[1] - a[1], b[0] - a[0])); if (t > Math.PI) t = 2 * Math.PI - t;
+    d += t > .9 ? `L${b}` : `L${mid(a, b)}Q${b} ${mid(b, c)}`;
+  }
+  return d + `L${Q[Q.length - 1]}`;
+}
+// 画の 絵。hi = ふとくする 画、upto = そこまで 書く、num = 番号を つける
+function strokeSvg(ch, {hi = [], only = null, num = false, anim = false, upto = 99} = {}){
+  const path = strokePath;
+  const T = Math.min(.45, 4 / STK[ch].length);
+  return `<svg class="kstk" viewBox="0 0 109 109" role="img" aria-label="${only ? 'かん字の ぶぶん' : ch}">` + STK[ch].map((s, i) => (only && !only.includes(i)) || i >= upto ? '' :
+    `<path d="${path(s)}" pathLength="100" class="${hi.includes(i) ? 'hi' : ''} ${anim ? 'an' : ''}" ${anim ? `style="animation-delay:${(i * T).toFixed(2)}s;animation-duration:${T.toFixed(2)}s"` : ''}/>`).join('') +
+    (num ? STK[ch].map((s, i) => hi.includes(i) ? `<text x="${Math.max(8, Math.min(101, s[0] - 5))}" y="${Math.max(10, s[1] - 3)}">${i + 1}</text>` : '').join('') : '') + '</svg>';
+}
+function kkMake(key){
+  const [s0, a, b] = key.split(':'), s = +s0, i = +a, j = +b, q = {key, s, kind: 'choice'};
+  const sent = it => `<div class="sentence">${esc(it.pre)}<span class="t">${esc(it.target)}</span>${esc(it.post)}</div>`;
+  if (s === 1 || s === 4) {
+    const it = q.it = s === 1 ? KQ.at(KQ.R[i], j) : KQ.at(KQ.P[i][j], 0);
+    Object.assign(q, {html: sent(it), correct: it.yomi, choices: yomiChoices(it), ansHtml: kAns(it), track: 'yomi'});
+  } else if (s === 2) {
+    const n = STK[a].length, k = j ? j - 1 : 1 + Math.floor(Math.random() * (n - 1));
+    Object.assign(q, {key: `2:${a}:${k + 1}`, it: {target: a}, html: `<div class="kbig">${strokeSvg(a, {hi: [k]})}</div>`, correct: String(k + 1), nums: true,
+      choices: Array.from({length: n}, (_, x) => String(x + 1)), ansHtml: `「${a}」の ふとい ところは <b>${k + 1}</b>ばんめ（ぜんぶで ${n}画）<div class="kbig small">${strokeSvg(a, {hi: [k], num: true, anim: true})}</div>`});
+  } else if (s === 3) {
+    const [w, y] = KA[i], c = [...y], p = b != null ? j : Math.floor(Math.random() * c.length), ok = c[p];
+    const near = [DAKU[ok], ...({ゃ:'やゅょ', ゅ:'ゆゃょ', ょ:'よゃゅ', う:'おいん', い:'えう', ん:'うむ', お:'う', え:'い'}[ok] || '')].filter(Boolean);
+    const opt = new Set([ok, ...near]); while (opt.size < 6) opt.add(pick([...'あいうえかきくけこさしすせとたちつてにはひまみもやゆよらりわん']));
+    Object.assign(q, {key: `3:${i}:${p}`, it: {target: w}, html: `<div class="sentence">${w}<br><span class="kana">${c.map((x, z) => z === p ? '<i></i>' : x).join('')}</span></div>`,
+      correct: ok, choices: shuffle([...opt].slice(0, 6)), six: true, ansHtml: `<b>${w}</b>（${y}）`});
+  } else if (s === 5) {
+    const [w, ok, ng] = KC[i];
+    Object.assign(q, {it: {target: ok}, html: `<div class="sentence">${w.replace(/\[(.+)\]/, '<span class="t">$1</span>')}</div>`, correct: ok, choices: shuffle([ok, ng]), ansHtml: `<b>${ok}</b>（${w.replace(/[\[\]]/g, '')}）`});
+  } else {
+    const it = q.it = s === 6 ? KQ.at(KQ.G[i][j], 0) : s === 7 ? KQ.at(KQ.T[i], 0) : KQ.at(KQ.W[i], j);
+    q.kind = 'write'; q.track = 'kaki'; q.ansHtml = kAns(it);
+    if (s === 7) q.ansHtml = `${KT[i][0]} <small>と</small> ${q.ansHtml}`;
+    const n = s === 6 ? STK[KB[i][0]].length : 0;
+    q.html = s === 6 ? `<div class="kpart">${strokeSvg(KB[i][0], {only: KB[i][1].map(x => x > 0 ? x - 1 : n + x)})}<span>の なかま</span></div><div class="sentence">${kShow(it)}</div>`
+      : s === 7 ? `<div class="sentence">${KT[i][0]} <small>と</small> ${kShow(it)}</div>` : `<div class="sentence">${kShow(it)}</div>`;
+    if (!(RECOG.ready() && [...it.target].every(RECOG.has))) Object.assign(q, {kind: 'choice', correct: it.target, choices: kakiChoices(it)});
+  }
+  return q;
+}
+const kkWord = key => { const [s, a, b] = key.split(':'); return s === '1' ? KQ.at(KQ.R[a], +b).target : s === '2' ? a : s === '4' ? 'p' + a + b : s === '6' ? KQ.at(KQ.G[a][b], 0).target : s === '7' ? KQ.at(KQ.T[a], 0).target : s === '8' ? KQ.at(KQ.W[a], +b).target : a; };
+const kkBase = key => key.startsWith('2:') || key.startsWith('3:') ? key.split(':').slice(0, 2).join(':') : key;
+// n問 えらぶ。まちがえた もんだい・まだ なれていない 漢字ほど 出やすい（even = しけん用に ひとしく）
+function kkPick(s, n, even = false, ban = new Set()){
+  const miss = {}; for (const [k, v] of Object.entries(kk().miss)) miss[kkBase(k)] = v;
+  if (s === 4) { const ws = shuffle(KP.map((_, i) => i)); if (!even) ws.sort((a, b) => ((miss[`4:${b}:0`] || 0) + (miss[`4:${b}:1`] || 0)) - ((miss[`4:${a}:0`] || 0) + (miss[`4:${a}:1`] || 0))); return ws.slice(0, n / 2).flatMap(i => [`4:${i}:0`, `4:${i}:1`]); }
+  const pool = kkKeys(s).filter(k => !ban.has(k.split(':')[1])).map(k => ({k, r: Math.random() ** (1 / (even ? 1 : 1 + 4 * (miss[k] || 0) + 2 / (1 + Math.min(...[...kkWord(k)].map(c => S.km[c] || 0)))))})).sort((a, b) => b.r - a.r);
+  const out = [], seen = new Set();
+  for (const {k} of pool) { if (out.length >= n) break; const w = kkWord(k); if (seen.has(w)) continue; seen.add(w); out.push(k); }
+  return out;
+}
+const kkRooms = () => KSEC.slice(1).filter((_, i) => (kk().room[i + 1] || 0) >= 3).length;
+function kkPanel(){
+  const k = kk(), best = Math.max(-1, ...k.hist.filter(h => h.k === 'full').map(h => h.p));
+  return `<section class="panel renshu"><h2 class="rub"><ruby>魔法練習会<rt>まほう れんしゅうかい</rt></ruby></h2>
+    <div class="dtop"><img src="assets/pet_${k.pass ? 3 : 1}.png" alt="ようせいのピピ"><div>
+      <div class="rank">漢字けんてい 9きゅうに ちょうせん！</div>
+      <div class="small-num">めいじんの へや ${kkRooms()} / 8　もぎしけん さいこう ${best < 0 ? '—' : best + '点'} / 150点${k.pass ? '　<b style="color:var(--pink)">🌸 合かく！</b>' : ''}</div>
+    </div></div>
+    <div class="row"><button class="btn gold" id="kkGo">${k.exam ? 'れんしゅうかいへ（しけんの とちゅう）' : 'れんしゅうかいへ 行く'}</button></div></section>`;
+}
+let KK = null, kkTimer = 0;
+const kkStop = () => { clearInterval(kkTimer); KK = null; };
+const kkBars = n => [0, 1, 2].map(i => `<i class="${n > i ? 'on' : ''}">★</i>`).join('');
+function renderRenshu(){
+  kkStop(); B = null; R = null; DJ = null; BGM.play('dojo');
+  const k = kk(), missN = Object.keys(k.miss).length, ex = k.exam;
+  $('#app').innerHTML = `
+    <div class="top"><button class="btn small" id="kkBack">◀ マップ</button><div class="area"><ruby>魔法練習会<rt>まほう れんしゅうかい</rt></ruby></div><div class="small-num">漢検9きゅう</div></div>
+    <section class="panel renshu"><div class="dojo-talk"><img src="assets/pet_1.png" alt="ようせいのピピ"><div class="bubble">${ex ? 'しけんが とちゅうだよ。つづきから できるよ！' : missN >= 5 ? 'にがてが たまってきたね。「にがて なおし」を やってみよう！' : kkRooms() >= 8 ? 'ぜんぶの へやが めいじん！ もぎしけんで 合かくを めざそう！' : 'へやを えらんで 10問 れんしゅう！ 8問 正かいで ★が 1つ もらえるよ。'}</div></div></section>
+    <section class="panel"><h2>れんしゅうの へや</h2>
+      <div class="krooms">${KSEC.slice(1).map((r, i) => `<button class="kroom ${(k.room[i + 1] || 0) >= 3 ? 'done' : ''}" data-r="${i + 1}"><img src="assets/item_${r.img}.png" alt=""><span><b>${r.name}</b><small>${r.sub}</small><span class="kst">${kkBars(k.room[i + 1] || 0)}</span></span></button>`).join('')}
+        <button class="kroom" data-r="miss" ${missN ? '' : 'disabled'}><img src="assets/weak_1.png" alt=""><span><b>にがて なおし</b><small>${missN ? `まちがえた もんだい ${missN}問` : 'まちがえた もんだいは ないよ'}</small></span></button></div></section>
+    <section class="panel"><h2>もぎしけん</h2>
+      <p class="sub" style="font-size:13px">本番と おなじ 8つの もんだいが 出るよ。こたえは さいごに わかるよ。とちゅうで 休んでも だいじょうぶ。</p>
+      ${ex ? `<button class="btn gold" id="kkResume">${KEX[ex.k].name}の つづき（${ex.i + 1}問め・のこり ${kkClock(ex.left)}）</button>` : ''}
+      <div class="row"><button class="btn ${ex ? '' : 'gold'}" data-ex="mini">ミニ（50点・13分）</button><button class="btn" data-ex="full">本番と おなじ（150点・40分）</button></div>
+      ${k.hist.length ? `<div class="klog">${k.hist.slice(-6).reverse().map(h => `<div><span>${h.d.slice(5).replace('-', '/')}　${KEX[h.k].name}</span><b class="${h.p >= KEX[h.k].pass ? 'ok' : ''}">${h.p} / ${KEX[h.k].max}点${h.p >= KEX[h.k].pass ? '　合かく' : ''}</b></div>`).join('')}</div>` : ''}
+    </section>
+    <p class="sub" style="font-size:12px">おうちの人へ：漢検9級（小学2年生しゅうりょう・240字）の出題形式に あわせた 自作の れんしゅう問題です。日本漢字能力検定協会とは かんけい ありません。本番では「よみ」も ひらがなで 書いて こたえます。</p>`;
+  $('#kkBack').onclick = () => { kkStop(); renderMap(); };
+  document.querySelectorAll('.kroom').forEach(b => b.onclick = () => { SE.tap(); kkRoom(b.dataset.r); });
+  document.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { SE.tap();
+    if (!k.exam) return kkExam(b.dataset.ex);
+    overlay('<h3>あたらしく はじめる？</h3><p>とちゅうの しけんは きえます。</p><div class="row"><button class="btn" data-close>やめる</button><button class="btn gold" id="kkNew">はじめる</button></div>', () => { $('#kkNew').onclick = () => { closeOv(); kkExam(b.dataset.ex); }; }); });
+  if (ex) $('#kkResume').onclick = () => { SE.tap(); kkExam(null); };
+  window.scrollTo(0, 0);
+}
+const kkClock = s => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
+function kkRoom(r){
+  const keys = r === 'miss' ? Object.entries(kk().miss).sort((a, b) => b[1] - a[1]).slice(0, 10).map(x => x[0]) : kkPick(+r, 10);
+  KK = {r, keys, i: 0, res: [], busy: false};
+  VOICE.say('h_renshu'); kkFrame(r === 'miss' ? 'にがて なおし' : KSEC[r].name); kkAsk();
+}
+function kkFrame(title){
+  $('#app').innerHTML = `<div class="top"><button class="btn small" id="kkQuit">◀ ${KK.ex ? '休む' : 'やめる'}</button><div class="area">${title}</div><div class="small-num" id="kkTime"></div></div>
+    <section class="panel" style="padding:10px"><div class="dprog" id="djProg" style="flex-wrap:wrap"></div></section><section class="sheet" id="sheet"></section>`;
+  $('#kkQuit').onclick = () => { SE.tap(); renderRenshu(); };
+  window.scrollTo(0, 0);
+}
+function kkAsk(){
+  if (!KK) return;
+  const me = KK, ex = me.ex;
+  if (!ex && me.i >= me.keys.length) return kkRoomEnd();
+  me.busy = false;
+  const key = ex ? ex.qs[ex.i].q : me.keys[me.i], q = me.q = kkMake(key), sec = KSEC[q.s];
+  if (ex) {
+    ex.qs[ex.i].q = q.key;   // ひつじゅんの 画など、きまった もんだいを おぼえておく
+    const same = ex.qs.filter(x => x.q[0] === key[0]), no = same.indexOf(ex.qs[ex.i]) + 1;
+    $('#djProg').innerHTML = `<span class="small-num">だい${q.s}もん　${no} / ${same.length}（1問 ${sec.pt}点）</span><div class="bar exp" style="width:100%"><i style="width:${ex.i / ex.qs.length * 100}%"></i></div>`;
+  } else $('#djProg').innerHTML = me.keys.map((_, i) => `<i class="${me.res[i] === true ? 'ok' : me.res[i] === false ? 'ng' : i === me.i ? 'now' : ''}"></i>`).join('');
+  const head = `<div class="qhead"><span class="tag ${q.kind === 'write' ? 'kaki' : 'yomi'}">${sec.ask}</span><span class="streak">${ex ? '' : `${me.i + 1} / ${me.keys.length}`}</span></div>`;
+  const skip = ex ? `<button class="btn small" id="kkSkip">${ex.back ? 'わからない' : 'あとで やる'}</button>` : '';
+  if (q.kind === 'choice') {
+    $('#sheet').innerHTML = `${head}${q.html}<div class="choices ${q.nums ? 'nums' : q.six ? 'six' : ''}">${q.choices.map(c => `<button class="choice" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="row">${skip}</div>`;
+    document.querySelectorAll('#sheet .choice').forEach(b => b.onclick = () => {
+      if (me.busy) return; me.busy = true;
+      const ok = b.dataset.v === q.correct;
+      if (ex) { SE.tap(); return kkExamAns(ok, b.dataset.v); }
+      document.querySelectorAll('#sheet .choice').forEach(x => { x.disabled = true; if (x.dataset.v === q.correct) x.classList.add('ok'); });
+      if (!ok) b.classList.add('ng');
+      kkResult(ok);
+    });
+  } else {
+    const n = [...q.it.target].length;
+    $('#sheet').innerHTML = `${head}${q.html}<div class="canvas-wrap"><canvas class="pad" id="pad"></canvas></div><div class="row" id="handBtns">${skip}<button class="btn" id="clr">けす</button><button class="btn gold" id="reveal">${ex ? '書けた ▶' : 'こたえあわせ'}</button></div>`;
+    setupPad(n); $('#clr').onclick = () => setupPad(n);
+    $('#reveal').onclick = () => {
+      if (me.busy) return;
+      const r = judgePad(q.it);
+      if (r.empty) { $('#judgeMsg')?.remove(); $('#handBtns').insertAdjacentHTML('beforebegin', '<div class="judge" id="judgeMsg">マスに 漢字を 書いてから おしてね</div>'); return; }
+      me.busy = true;
+      if (ex) { SE.tap(); return kkExamAns(r.ok, r.ok ? null : kkInk()); }
+      $('#pad').style.pointerEvents = 'none'; $('#judgeMsg')?.remove();
+      $('#handBtns').outerHTML = `<div class="judge ${r.ok ? 'ok' : 'ng'}" id="judgeMsg"><b>${r.ok ? '◯ せいかい！' : '✕ ざんねん'}</b>${r.notes.length ? '<br>' + r.notes.join('<br>') : ''}</div>`;
+      kkResult(r.ok, true);
+    };
+  }
+  if (ex) $('#kkSkip').onclick = () => { if (me.busy) return; me.busy = true; SE.tap(); kkExamAns(null); };
+}
+// 書いた 字を 小さな 絵に する（しけんの あとで 見なおす ため）
+function kkInk(){
+  const cv = $('#pad'), W = cv._box * cv._cols, f = 100 / W;
+  return {w: 100, s: cv._strokes.map(s => { const st = Math.max(1, Math.floor(s.length / 12)); return s.filter((_, i) => i % st === 0 || i === s.length - 1).flatMap(p => [Math.round(p[0] * f), Math.round(p[1] * f)]); })};
+}
+const inkSvg = k => `<svg class="kink" viewBox="0 0 100 100">${k.s.map(s => `<polyline points="${s.join(' ')}"/>`).join('')}</svg>`;
+// せいせきを つける（n = 1 正かい / 0 まちがい）
+function kkScore(q, ok, hand){
+  const k = kk(), key = kkBase(q.key), had = Object.keys(k.miss).find(x => kkBase(x) === key);
+  if (ok) {
+    S.total++; stampToday(); track('correct'); if (q.track) track(q.track); if (hand) track('hand'); kmAdd(q.it);
+    if (had) { if (--k.miss[had] <= 0) delete k.miss[had]; }
+  } else { const n = had ? k.miss[had] : 0; if (had) delete k.miss[had]; k.miss[q.key] = Math.min(3, n + 1); logNg(); }
+}
+function kkResult(ok, hand){
+  const me = KK, q = me.q; me.res[me.i] = ok;
+  kkScore(q, ok, hand); save();
+  if (ok) { SE.hit(); VOICE.say(['h_dekita', 'h_yatta']); } else SE.ouch();
+  document.querySelectorAll('#djProg i')[me.i].className = ok ? 'ok' : 'ng';
+  const last = me.i + 1 >= me.keys.length, nextBtn = `<button class="btn gold" id="kkNext">${last ? 'けっかを 見る' : 'つぎへ ▶'}</button>`;
+  const write = q.kind === 'write';
+  $('#sheet').insertAdjacentHTML('beforeend', `<div class="answer">こたえ：${q.ansHtml}${write && !ok ? `<div class="kbig small">${[...q.it.target].map(c => strokeSvg(c, {anim: true})).join('')}</div><small>書きじゅんを よく 見てね</small>` : ''}</div>
+    <div class="row">${write && !ok ? '<button class="btn small" id="kkOver">判定が おかしい？ ◯にする</button><button class="btn" id="kkRe">もういちど 書く</button>' : ''}${nextBtn}</div>`);
+  const next = () => { SE.tap(); me.i++; if (KK === me) kkAsk(); };
+  $('#kkNext').onclick = next;
+  if (!write || ok) return;
+  $('#kkOver').onclick = () => { const L = logDay(); L.ng = Math.max(0, L.ng - 1); const k = kk().miss; if (--k[q.key] <= 0) delete k[q.key]; kkScore(q, true, true); save(); me.res[me.i] = true; next(); };
+  $('#kkRe').onclick = () => {
+    const n = [...q.it.target].length; SE.tap();
+    document.querySelectorAll('#sheet .answer, #sheet .row, #judgeMsg').forEach(x => x.remove());
+    $('#sheet').insertAdjacentHTML('beforeend', `<div class="answer">おてほん：<b style="font-size:40px">${esc(q.it.target)}</b></div><div class="row" id="handBtns"><button class="btn" id="clr">けす</button><button class="btn gold" id="kkRe2">書けた！</button></div>`);
+    setupPad(n); $('#clr').onclick = () => setupPad(n);
+    $('#kkRe2').onclick = () => { const r = judgePad(q.it); if (r.empty) return; $('#pad').style.pointerEvents = 'none'; if (r.ok) SE.hit();
+      $('#handBtns').outerHTML = `<div class="judge ${r.ok ? 'ok' : 'ng'}"><b>${r.ok ? '◯ おぼえたね！' : 'もう すこし！ また 出てくるよ'}</b></div><div class="row">${nextBtn}</div>`; $('#kkNext').onclick = next; };
+  };
+}
+function kkRoomEnd(){
+  const me = KK, k = kk(), ok = me.res.filter(Boolean).length, n = me.keys.length, room = me.r !== 'miss', pass = room && ok >= n * .8, d = today();
+  kkStop();
+  let star = '';
+  if (pass && (k.room[me.r] || 0) < 3) { k.room[me.r] = (k.room[me.r] || 0) + 1; star = k.room[me.r] >= 3 ? 'この へやの めいじんに なった！' : `★が ${k.room[me.r]}つに なった！`; }
+  const first = k.day.d !== d || !(k.day.r || []).includes(String(me.r)), shards = first && ok ? 3 : 0, exp = 10 + ok * 5;
+  if (k.day.d !== d) k.day = {d, r: []}; if (first) k.day.r.push(String(me.r));
+  S.shards = (S.shards || 0) + shards; const ups = addExp(exp); save();
+  BGM.play('fanfare');
+  overlay(`<h3>${room ? KSEC[me.r].name : 'にがて なおし'}</h3><p style="font-size:26px">${ok} / ${n} 正かい</p>${room ? `<div class="kst big">${kkBars(k.room[me.r] || 0)}</div>` : ''}
+    <p>${star ? `<b style="color:var(--pink)">${star}</b><br>` : ''}${pass || ok === n ? 'すごい！ その ちょうし！' : room ? `あと ${Math.ceil(n * .8) - ok}問で ★だよ。もういちど やってみよう！` : 'すこしずつ へらして いこう！'}</p>
+    <p>けいけんち +${exp}${shards ? `　${SHARD_ICON} ほしのかけら +${shards}` : ''}</p>
+    <div class="row"><button class="btn" id="kkAgain" ${room || Object.keys(k.miss).length ? '' : 'disabled'}>もういちど</button><button class="btn gold" id="kkOut">へやを えらぶ</button></div>`, () => {
+    const go = f => () => { closeOv(); ups.length ? showLevelUp(ups, f) : f(); };
+    $('#kkAgain').onclick = go(() => { BGM.play('dojo'); kkRoom(me.r); }); $('#kkOut').onclick = go(renderRenshu);
+  });
+}
+// ===== もぎしけん =====
+function kkExam(kind){
+  const k = kk();
+  if (kind) {
+    const E = KEX[kind], qs = [], ban = new Set();
+    for (let s = 1; s <= 8; s++) { const ks = kkPick(s, E.num(s), true, s === 8 ? ban : undefined); if (s === 1) ks.forEach(x => ban.add(x.split(':')[1])); ks.forEach(q => qs.push({q})); }
+    k.exam = {k: kind, qs, i: 0, left: E.sec, back: false}; save();
+  }
+  const ex = k.exam; KK = {ex, busy: false};
+  VOICE.say('h_renshu'); kkFrame(KEX[ex.k].name);
+  const me = KK, show = () => { const t = $('#kkTime'); if (t) t.textContent = 'のこり ' + kkClock(ex.left); };
+  show(); clearInterval(kkTimer);
+  kkTimer = setInterval(() => { if (KK !== me) return; if (document.hidden) return; ex.left--; show(); if (ex.left % 10 === 0) save(); if (ex.left <= 0) kkExamEnd('じかんに なったよ！'); }, 1000);
+  kkAsk();
+}
+// ok が null = とばす。さいごまで 行ったら、とばした もんだいに 1回だけ もどる
+function kkExamAns(ok, ink){
+  const me = KK, ex = me.ex, x = ex.qs[ex.i];
+  x.a = ok === null ? null : ok ? 1 : 0; if (ok !== null && me.q.kind === 'write') x.h = 1;
+  if (ok === false && ink) x.ink = ink;
+  const un = i => ex.qs.findIndex((y, z) => z >= i && y.a == null);
+  let nx = ex.back ? un(ex.i + 1) : ex.i + 1;
+  if (!ex.back && nx >= ex.qs.length) { ex.back = true; nx = un(0); if (nx >= 0) toast('とばした もんだいに もどるよ！'); }
+  if (nx < 0) return kkExamEnd();
+  ex.i = nx; save(); kkAsk();
+}
+function kkExamEnd(msg){
+  const k = kk(), ex = k.exam, E = KEX[ex.k]; kkStop(); closeOv();
+  const h = {d: today(), k: ex.k, p: 0}; k.hist.push(h); if (k.hist.length > 30) k.hist.shift();
+  for (const x of ex.qs) kkScore(kkMake(x.q), !!x.a, !!x.h);
+  // ずかんの お知らせが たくさん 出て けっかが かくれないように、1つに まとめる
+  const tb = $('#toasts'), zn = tb ? [...tb.children].filter(t => t.textContent.includes('かん字ずかん')).length : 0;
+  if (tb) tb.innerHTML = ''; if (zn) toast(`かん字ずかんの 漢字が ${zn}こ レベルアップ！`);
+  k.exam = null;
+  const ok = ex.qs.filter(x => x.a).length, exp = ex.k === 'full' ? 100 + ok * 4 : 30 + ok * 4, shards = ex.k === 'full' ? 15 : 5;
+  S.shards = (S.shards || 0) + shards; const ups = addExp(exp);
+  const draw = () => {
+    const sum = s => ex.qs.filter(x => x.q[0] === String(s) && x.a).length * KSEC[s].pt;
+    h.p = KSEC.slice(1).reduce((a, _, i) => a + sum(i + 1), 0);
+    const pass = h.p >= E.pass; let bonus = false;
+    if (pass && !h.paid) { h.paid = 1; bonus = ex.k === 'full' && !k.pass; if (ex.k === 'full') k.pass = k.pass || h.d; S.shards += bonus ? 30 : 10; }
+    save();
+    const ng = ex.qs.filter(x => !x.a);
+    $('#app').innerHTML = `<div class="top"><button class="btn small" id="kkBack">◀ れんしゅうかい</button><div class="area">${E.name} けっか</div><div></div></div>
+      <section class="panel renshu kcert">${msg ? `<p>${msg}</p>` : ''}${pass ? `<img class="kbust" src="${bustSrc()}" alt="${lookName()}">` : '<img src="assets/pet_1.png" alt="ようせいのピピ" style="width:96px">'}
+        ${pass ? '<div class="hanko">ごうかく</div>' : ''}<div class="kpt">${h.p}<small> / ${E.max}点</small></div>
+        <p>${pass ? (ex.k === 'full' ? '合かくの 点が とれたよ！ 本番も この ちょうし！' : '合かく！ つぎは 本番と おなじ しけんに ちょうせん！') : `合かくまで あと ${E.pass - h.p}点！ まちがえた ところを れんしゅうしよう。`}</p>
+        <p>けいけんち +${exp}　${SHARD_ICON} +${shards}${h.paid ? `　合かく ボーナス ${SHARD_ICON} +${h.paid === 1 && bonus ? (h.paid = 30) : h.paid === 1 ? (h.paid = 10) : h.paid}` : ''}</p></section>
+      <section class="panel"><h2>もんだいごとの 点</h2><div class="klog">${KSEC.slice(1).map((r, i) => { const s = i + 1, m = E.num(s) * r.pt, p = sum(s); return `<div><span>${s}　${r.name}</span><b class="${p >= m * .8 ? 'ok' : ''}">${p} / ${m}</b></div>`; }).join('')}</div></section>
+      ${ng.length ? `<section class="sheet"><div class="qhead"><span class="tag">まちがえた もんだい ${ng.length}問</span></div>${ng.map(x => { const q = kkMake(x.q); return `<div class="kng"><div class="answer">${x.q[0] === '2' ? q.ansHtml.split('<div')[0] : q.ansHtml}</div>${x.ink && x.ink.s ? `${inkSvg(x.ink)}<button class="btn small" data-fix="${ex.qs.indexOf(x)}">◯にする</button>` : typeof x.ink === 'string' ? `<small>えらんだ：${esc(x.ink)}</small>` : '<small>こたえなし</small>'}</div>`; }).join('')}<small>「◯にする」は、正しく 書けているのに まちがいに なった ときに、おうちの人と おしてね。</small></section>` : ''}
+      <div class="row"><button class="btn gold" id="kkDone">れんしゅうかいへ</button></div>`;
+    const out = () => { SE.tap(); const u = ups.splice(0); u.length ? showLevelUp(u, renderRenshu) : renderRenshu(); };
+    $('#kkBack').onclick = $('#kkDone').onclick = out;
+    document.querySelectorAll('[data-fix]').forEach(b => b.onclick = () => { const x = ex.qs[+b.dataset.fix], y = scrollY; x.a = 1; const q = kkMake(x.q), m = k.miss; if (m[q.key] && --m[q.key] <= 0) delete m[q.key]; const L = logDay(); L.ng = Math.max(0, L.ng - 1); kkScore(q, true, true); const was = h.paid; draw(); if (!was && h.paid) { window.scrollTo(0, 0); cheer(true); } else window.scrollTo(0, y); });
+  };
+  const cheer = p => { BGM.play('fanfare'); setTimeout(() => VOICE.say(p ? 'h_goukaku' : 'h_makenai'), 700); };
+  draw(); window.scrollTo(0, 0); cheer(!!h.paid);
+}
+
 function rushEnd(){
   clearInterval(R.timer);
   $('.rush-pop')?.remove();
@@ -2579,6 +3060,7 @@ function renderMap(){
     </div>
   </section>
   ${coachPanel()}
+  ${kkPanel()}
   ${dojoPanel()}
   ${friendPanel()}
   ${growPanel()}
@@ -2679,7 +3161,7 @@ function renderMap(){
   $('#goRush').onclick = () => { SE.tap(); startRush(); };
   $('#goZukan').onclick = () => { SE.tap(); showZukan(); };
   $('#goCap').onclick = () => { SE.tap(); showCapsule(); };
-  bindDojo(); bindCoach();
+  bindDojo(); bindCoach(); $('#kkGo').onclick = () => { SE.tap(); renderRenshu(); };
   $('#reset').onclick = () => overlay(`<h3>さいしょから？</h3><p>レベルと きろくが ぜんぶ きえます。</p>
     <div class="row"><button class="btn" data-close>やめる</button><button class="btn gold" id="doReset">けす</button></div>`, () => {
       $('#doReset').onclick = () => { S = Object.assign(JSON.parse(JSON.stringify(DEF)), {sound:S.sound, bgm:S.bgm, intro:true}); save(true); closeOv(); renderMap(); };
