@@ -267,7 +267,6 @@ h1 small{display:block;font-size:.5em;color:var(--gold);text-shadow:1px 1px 0 #0
 .spbtn{background:linear-gradient(#b48cff,#7a4ab0);border-color:#e8d6ff;display:inline-flex;align-items:center;gap:6px}
 .spbtn small{font-size:11px;background:rgba(0,0,0,.3);border-radius:999px;padding:0 6px}
 .spbtn:disabled{opacity:.45}
-.choice.hinted{opacity:.25;text-decoration:line-through}
 .float.heal{color:#6fe0a0}
 .styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .sty{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;background:#1d0f33;border:2px solid var(--line);border-radius:12px;padding:8px 6px;min-width:0;font-size:12px;line-height:1.45}
@@ -414,19 +413,17 @@ h1 small{display:block;font-size:.5em;color:var(--gold);text-shadow:1px 1px 0 #0
 .spcut{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden;--c:#ff7fbf;--c2:#a0306f;animation:scOut var(--d,1.3s) forwards}
 .spcut .scbg{position:absolute;inset:0;background:radial-gradient(ellipse at 35% 60%,var(--c) 0,#3a0a52 48%,#0a0018 100%);animation:scIn .18s ease-out both}
 .spcut .sclines{position:absolute;left:35%;top:60%;width:300vmax;height:300vmax;margin:-150vmax 0 0 -150vmax;background:repeating-conic-gradient(rgba(255,255,255,.4) 0 1.2deg,transparent 1.2deg 7deg);-webkit-mask:radial-gradient(circle,transparent 9%,#000 30%);mask:radial-gradient(circle,transparent 9%,#000 30%);animation:spin 2.4s linear infinite}
-.spcut .scband{position:absolute;left:-20%;right:-20%;top:48%;height:30%;transform:skewY(-7deg);background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(255,255,255,.18) 50%,rgba(0,0,0,.75));border-top:5px solid #fff;border-bottom:5px solid var(--c);animation:scBand .3s .05s cubic-bezier(.2,.9,.3,1.2) both}
-.spcut .sceye{position:absolute;left:-5%;right:-5%;top:7%;height:17%;overflow:hidden;background:#140022;transform:skewY(-4deg);border-top:4px solid var(--c);border-bottom:4px solid #fff;animation:scEye .28s .12s ease-out both}
-.spcut .sceye img{position:absolute;left:50%;top:0;width:min(150vw,960px);transform:translate(-50%,var(--eye,-22%));image-rendering:pixelated;filter:drop-shadow(0 0 10px #fff)}
-.spcut .schero{position:absolute;bottom:-2%;left:0;height:min(66vh,560px);width:auto;image-rendering:pixelated;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 22px var(--c));animation:scHeroL .5s .1s cubic-bezier(.2,.9,.3,1.15) both}
-.spcut .scfriend{position:absolute;bottom:-2%;right:0;height:min(60vh,500px);width:auto;image-rendering:pixelated;transform:scaleX(-1);filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 22px var(--c));animation:scHeroR .5s .25s cubic-bezier(.2,.9,.3,1.15) both}
-.spcut .scname{position:absolute;left:3%;right:3%;top:52%;text-align:right;font-weight:900;font-style:italic;font-size:clamp(28px,7.5vw,62px);line-height:1.05;color:#fff;-webkit-text-stroke:2px var(--c2);paint-order:stroke fill;text-shadow:4px 4px 0 #000,0 0 22px var(--c);letter-spacing:.02em;white-space:nowrap;animation:scName .5s .32s cubic-bezier(.2,.9,.3,1.35) both;z-index:3}
+.spcut .scband{position:absolute;left:-20%;right:-20%;top:34%;height:44%;transform:skewY(-7deg);background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(255,255,255,.18) 50%,rgba(0,0,0,.75));border-top:5px solid #fff;border-bottom:5px solid var(--c);animation:scBand .3s .05s cubic-bezier(.2,.9,.3,1.2) both}
+.spcut .schero{position:absolute;z-index:1;bottom:0;left:2%;height:min(86vh,92vw);width:auto;image-rendering:pixelated;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 22px var(--c));animation:scHeroL .5s .1s cubic-bezier(.2,.9,.3,1.15) both}
+.spcut.duo .schero{left:-2%;height:min(78vh,54vw)}
+.spcut .scfriend{position:absolute;z-index:1;bottom:0;right:-2%;height:min(78vh,54vw);width:auto;image-rendering:pixelated;transform:scaleX(-1);filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 22px var(--c));animation:scHeroR .5s .25s cubic-bezier(.2,.9,.3,1.15) both}
+.spcut .scname{position:absolute;left:3%;right:3%;bottom:9%;text-align:right;font-weight:900;font-style:italic;font-size:clamp(28px,7.5vw,62px);line-height:1.05;color:#fff;-webkit-text-stroke:2px var(--c2);paint-order:stroke fill;text-shadow:4px 4px 0 #000,0 0 22px var(--c);letter-spacing:.02em;white-space:nowrap;animation:scName .5s .32s cubic-bezier(.2,.9,.3,1.35) both;z-index:3}
 .spcut.duo .scname{text-align:center}
 .spcut .scname small{display:block;font-size:.38em;letter-spacing:.4em;color:#ffe680;-webkit-text-stroke:0;text-shadow:2px 2px 0 #000}
-.spcut .scstar{position:absolute;width:34px;height:34px;animation:scTw .7s ease-in-out infinite alternate;z-index:2}
+.spcut .scstar{position:absolute;width:34px;height:34px;animation:scTw .7s ease-in-out infinite alternate;z-index:0}
 .spcut .scflash{position:absolute;inset:0;background:#fff;animation:scFlash var(--d,1.3s) forwards;z-index:4}
 @keyframes scIn{from{opacity:0}}
 @keyframes scBand{from{transform:skewY(-7deg) scaleY(0)}}
-@keyframes scEye{from{transform:skewY(-4deg) translateX(-110%)}}
 @keyframes scHeroL{0%{transform:translateX(-110%)}70%{transform:translateX(3%)}100%{transform:translateX(0)}}
 @keyframes scHeroR{0%{transform:scaleX(-1) translateX(-110%)}100%{transform:scaleX(-1) translateX(0)}}
 @keyframes scName{0%{opacity:0;transform:scale(2.6) rotate(-6deg)}100%{opacity:1;transform:none}}
@@ -982,7 +979,7 @@ const STYLES = [
   {id: 'knight', lv: 10, name: 'ナイト', job: 'バラの ナイト', hp: 1.3, atk: 1, mp: .9, img: 2, magic: ['#ff6f8f', 'flower'], feat: 'HPが とても 多い',
     sp: {id: 'shield', name: 'ローズシールド', mp: 7, desc: 'わるものの こうげきを 2回 ふせぐ'}},
   {id: 'magician', lv: 15, name: 'マジシャン', job: 'ほしの マジシャン', hp: .95, atk: 1.1, mp: 1.4, img: 3, magic: ['#b48cff', 'star'], feat: 'まほうと MPが つよい',
-    sp: {id: 'hint', name: 'ヒントミラー', mp: 4, desc: 'いまの もんだいの ヒント（えらぶ ときは 2つに しぼる・書く ときは さいしょの 字）'}},
+    sp: {id: 'book', name: 'マジカルブック', mp: 8, desc: 'がったいまほうの ゲージが 4つ たまる'}},
   {id: 'idol', lv: 20, name: 'アイドル', job: 'キラキラ アイドル', hp: 1, atk: 1.15, mp: 1.1, img: 4, magic: ['#ffd84d', 'heart'], feat: 'まほうが つよい',
     sp: {id: 'song', name: 'エールソング', mp: 9, desc: 'つぎの 3回の こうげきが 2ばい'}},
   {id: 'time', lv: 25, name: 'タイム', job: 'ときの まほう少女', hp: 1.1, atk: 1.1, mp: 1.2, img: 5, magic: ['rainbow', 'star'], feat: 'ぜんぶ バランスよく つよい',
@@ -1151,7 +1148,7 @@ const SE = (() => {
 // ===== こえ（VOICEVOX で つくった みじかい セリフ）=====
 const VOICE = (() => {
   const buf = {}, LIST = ['h_ei','h_yaa','h_sore','h_ikke','h_kya','h_itai','h_yatta','h_yattane','h_dekita','h_henshin','h_makenai',
-    'h_sp_star','h_sp_heal','h_sp_shield','h_sp_hint','h_sp_song','h_sp_time','h_ult','h_get','l_shoubu','l_kya','l_oboete','l_yaru','b_hello','b_goal','b_rest','b_good','f1_hi','f1_sk','f2_hi','f2_sk','f3_hi','f3_sk','f4_hi','f4_sk','f5_hi','f5_sk','h_grow','h_gattai','h_break','h_jouzu','f1_lv','f1_new','f1_g','f1_win','f1_hurt','f1_s5','f1_s10','f1_s15','f2_lv','f2_new','f2_g','f2_win','f2_hurt','f2_s5','f2_s10','f2_s15','f3_lv','f3_new','f3_g','f3_win','f3_hurt','f3_s5','f3_s10','f3_s15','f4_lv','f4_new','f4_g','f4_win','f4_hurt','f4_s5','f4_s10','f4_s15','f5_lv','f5_new','f5_g','f5_win','f5_hurt','f5_s5','f5_s10','f5_s15','l_hi','l_sk','l_lv','l_new','l_g','l_win','l_hurt','l_s5','l_s10','l_s15'];
+    'h_sp_star','h_sp_heal','h_sp_shield','h_sp_book','h_sp_song','h_sp_time','h_ult','h_get','l_shoubu','l_kya','l_oboete','l_yaru','b_hello','b_goal','b_rest','b_good','f1_hi','f1_sk','f2_hi','f2_sk','f3_hi','f3_sk','f4_hi','f4_sk','f5_hi','f5_sk','h_grow','h_gattai','h_break','h_jouzu','f1_lv','f1_new','f1_g','f1_win','f1_hurt','f1_s5','f1_s10','f1_s15','f2_lv','f2_new','f2_g','f2_win','f2_hurt','f2_s5','f2_s10','f2_s15','f3_lv','f3_new','f3_g','f3_win','f3_hurt','f3_s5','f3_s10','f3_s15','f4_lv','f4_new','f4_g','f4_win','f4_hurt','f4_s5','f4_s10','f4_s15','f5_lv','f5_new','f5_g','f5_win','f5_hurt','f5_s5','f5_s10','f5_s15','l_hi','l_sk','l_lv','l_new','l_g','l_win','l_hurt','l_s5','l_s10','l_s15'];
   let loading = false, lastSrc = null, lastAt = 0;
   function load(){
     if (loading) return; loading = true;
@@ -2870,28 +2867,26 @@ function spUsable(){
   if (sp.id === 'shield' && B.shield) return false;
   if (sp.id === 'song' && B.song) return false;
   if (sp.id === 'time' && B.timeGuard) return false;
-  if (sp.id === 'hint' && B.hinted) return false;
+  if (sp.id === 'book' && (B.gauge || 0) >= GMAX) return false;
   return true;
 }
 function refreshBar(){ if (!B || !$('#itembar')) return; $('#itembar').outerHTML = itemBar(); bindItems(); }
+// カットイン用の バストアップ（f = なかま、なしなら いまの すがたの 主人公）
+const bustSrc = f => `assets/bust_${f ? (f.luna ? 'rival_5' : 'friend_' + f.n) : curStyle().img ? 'style_' + curStyle().img : 'girl_t' + heroTier(S.lv)}.png`;
 // ===== ひっさつわざの カットイン（ぜんがめんで かっこよく）=====
 function spCutin({name, sub = 'ひっさつ', friend = null, color = null, dur = 1300}){
   document.querySelectorAll('.spcut').forEach(e => e.remove());
   let c = color || (curStyle().magic || MAGIC[heroTier(S.lv) - 1])[0];
   if (!c || c === 'rainbow') c = '#ff7fbf';
-  const hero = heroSrc(S.lv, '_atk');
+  const hero = bustSrc();
   const stars = Array.from({length: 7}, (_, i) => `<span class="scstar" style="left:${8 + Math.random() * 84}%;top:${6 + Math.random() * 80}%;animation-delay:${(i * .09).toFixed(2)}s">${shapeSvg('star', i % 2 ? '#fff' : '#ffe680')}</span>`).join('');
   const d = document.createElement('div');
   d.className = 'spcut' + (friend ? ' duo' : '');
   d.style.cssText = `--d:${dur}ms;--c:${c}`;
   d.innerHTML = `<div class="scbg"></div><div class="sclines"></div><div class="scband"></div>
-    <div class="sceye"><img src="${hero}" alt=""></div>
-    <img class="schero" src="${hero}" alt="">${friend ? `<img class="scfriend" src="${friendImg(friend, 1)}" alt="">` : ''}
+    <img class="schero" src="${hero}" alt="">${friend ? `<img class="scfriend" src="${bustSrc(friend)}" alt="">` : ''}
     ${stars}<div class="scname" style="font-size:min(${name.length > 9 ? (88 / name.length).toFixed(1) + 'vw' : '7.5vw'},62px)"><small>${sub}</small>${esc(name)}</div><div class="scflash"></div>`;
   document.body.appendChild(d);
-  // めの ところ（絵の 上から 約30%）を 帯の まんなかに
-  const eye = d.querySelector('.sceye img'), fit = () => { const box = eye.parentNode.clientHeight; eye.style.transform = `translate(-50%,${Math.round(box / 2 - eye.clientHeight * .3)}px)`; };
-  eye.complete ? fit() : eye.onload = fit;
   tone([[220,.04],[440,.04],[880,.04],[1760,.08]], 'sawtooth', .035);
   setTimeout(() => tone([[1568,.06],[2093,.06],[2637,.22]], 'square', .045), 330);
   setTimeout(() => d.remove(), dur);
@@ -2909,15 +2904,8 @@ function useSp(){
   if (sp.id === 'shield') { B.shield = 2; $('#msg').textContent = 'ローズシールド！ わるものの こうげきを 2回 ふせぐよ！'; }
   if (sp.id === 'song') { B.song = 3; $('#msg').textContent = 'エールソング！ つぎの 3回の こうげきが 2ばいに なった！'; }
   if (sp.id === 'time') { B.timeGuard = true; $('#msg').textContent = 'タイムリバース！ つぎに まちがえても もういちど こたえられるよ！'; }
-  if (sp.id === 'hint') { B.hinted = true; showHint(); $('#msg').textContent = 'ヒントミラー！ もんだいの ヒントが 見えた！'; }
+  if (sp.id === 'book') { B.gauge = Math.min(GMAX, (B.gauge || 0) + 4); $('#msg').textContent = B.gauge >= GMAX ? 'マジカルブック！ がったいまほうの ゲージが まんたんに なった！' : 'マジカルブック！ がったいまほうの ゲージが 4つ たまった！'; }
   updateHeroHp();
-}
-// ヒント：えらぶ もんだいは まちがいを 2つ けす、書く もんだいは さいしょの 字を 見せる
-function showHint(){
-  const {it, kind} = B.q, correct = kind === 'yomi' ? it.yomi : it.target;
-  const wrongs = shuffle([...document.querySelectorAll('.choice')].filter(b => b.dataset.v !== correct && !b.disabled));
-  if (wrongs.length) wrongs.slice(0, 2).forEach(b => { b.disabled = true; b.classList.add('hinted'); });
-  else $('#sheet .sentence')?.insertAdjacentHTML('afterend', `<div class="judge">ヒント：さいしょの 字は「<b>${esc([...correct][0])}</b>」</div>`);
 }
 function bindItems(){
   const gb = $('#gtBtn'); if (gb) gb.onclick = gattai;
@@ -3028,6 +3016,7 @@ function renderBattle(){
       const p = arenaPoints(); burst(p.x1, p.y1, 'rainbow', 'star', 12, 120); }, 400);
   }
   ['_atk', '_dmg'].forEach(p => { const im = new Image(); im.src = heroSrc(S.lv, p); });
+  [bustSrc(), partner() && bustSrc(partner())].filter(Boolean).forEach(x => { const im = new Image(); im.src = x; });
   // ステージのはじめに へんしん！
   if (B.makeup) {
     B.makeup = false;
@@ -3109,7 +3098,7 @@ function anim(el, cls, ms){ if (!el) return; el.classList.remove(cls); void el.o
 function heroPose(p){ const im = $('#heroArt img.girl'); if (!im) return; im.src = heroSrc(S.lv, p ? '_' + p : ''); im.style.animation = p ? 'none' : ''; }
 function petFace(n, ms = 900){ const p = $('#arena .pet'); if (!p) return; p.src = `assets/pet_${n}.png`; clearTimeout(petFace.t); petFace.t = setTimeout(() => { const q = $('#arena .pet'); if (q) q.src = 'assets/pet_1.png'; }, ms); }
 function askNext(){
-  B.busy = false; B.hinted = false;
+  B.busy = false;
   const again = !!B.retry;
   B.q = B.retry || nextItem(); B.retry = null;
   if (!again) { B.qn = (B.qn || 0) + 1; maybeCharge(); maybeHappen(); }
