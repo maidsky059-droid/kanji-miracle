@@ -542,6 +542,22 @@ img{-webkit-user-drag:none;image-rendering:pixelated}
 .kng .answer{text-align:left;flex:1}.kng .btn{flex:none}
 .kink{width:64px;height:64px;background:#fff;border:1px solid #7a4ab0;flex:none}
 .kink polyline{fill:none;stroke:#22202a;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.trace{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff0f7;border:2px solid #ff9fd0;border-radius:12px;padding:10px;color:var(--ink)}
+.trhead{display:flex;gap:12px;align-items:center;font-family:var(--ui)}
+.trchars i{font:600 24px var(--kyokasho);padding:0 6px;border-radius:8px;color:#a99bb8}.trchars i.now{background:#ffd3e8;color:#d4337a}.trchars i.ok{color:#1f8a4a}
+.trbody{display:flex;gap:12px;align-items:flex-end;justify-content:center;width:100%}
+.trmine{display:flex;flex-direction:column;align-items:center;font-family:var(--ui)}
+.trpad{width:min(280px,64vw);aspect-ratio:1;background:#fff;border:3px solid #7a4ab0;border-radius:10px;touch-action:none;-webkit-user-select:none;user-select:none}
+.trpad path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.trpad .gr{stroke:#e6dcc4;stroke-width:.5;stroke-dasharray:3 3}
+.trpad .gd{stroke:#e2dce8;stroke-width:7}.trpad .dn{stroke:#2a2030;stroke-width:6}.trpad .cu{stroke:#ffb0d6;stroke-width:8}
+.trpad .go{stroke:#d4337a;stroke-width:2;stroke-dasharray:14 200;animation:trgo 1.6s linear infinite}
+@keyframes trgo{from{stroke-dashoffset:14}to{stroke-dashoffset:-100}}
+.trpad .st{fill:#1f5ac8;stroke:#fff;stroke-width:1}.trpad text{font:bold 7.5px var(--ui);fill:#fff;text-anchor:middle}
+.trpad .lv{fill:none;stroke:#d4337a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.trpad .st,.trpad text{pointer-events:none}
+.trmsg{font-family:var(--ui);font-size:16px;min-height:1.5em;text-align:center}.trmsg.ok{color:#1f8a4a;font-weight:bold}.trmsg.ng{color:#c0392b}
+.ovbox .trace{width:100%;box-sizing:border-box}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -955,7 +971,7 @@ CHAPTERS.forEach((ch, ci) => {
 // ===== セーブ =====
 const DEF = {lv:1, exp:0, cleared:{}, beaten:{}, weak:{}, mode:'mix', kaki:'hand', style:'miracle', sound:true, bgm:true, total:0, intro:false,
   login:{last:'', streak:0, days:0}, daily:null, items:{potion:0, seed:0}, stamps:{},
-  km:{}, shards:0, stickers:{}, rushBest:0, rushPlays:0, monSeen:{}, met:{}, party:'', bond:{}, gp:{atk:0, hp:0, mp:0, luck:0}, dojo:{days:{}, streak:0, last:'', open:false}, log:{}, goal:20, coachHi:''};
+  km:{}, shards:0, stickers:{}, rushBest:0, rushPlays:0, monSeen:{}, met:{}, party:'', bond:{}, gp:{atk:0, hp:0, mp:0, luck:0}, dojo:{days:{}, streak:0, last:'', open:false}, log:{}, goal:20, coachHi:'', gauge:0};
 let S = JSON.parse(JSON.stringify(DEF));
 // おとな用 デバッグモード（タイトルを 7回 タップ → あいことば）。こどもの セーブとは べつに しまい、Macにも おくらない
 const DBG = (() => { try { return sessionStorage.getItem('kmDebug') === '1'; } catch (e) { return false; } })();
@@ -2415,11 +2431,12 @@ function dojoResult(ok, it, kind, hand){
   $('#sheet').insertAdjacentHTML('beforeend', ans + row);
   const next = () => { DJ.i++; dojoAsk(); };
   $('#djNext').onclick = () => { SE.tap(); next(); };
+  if (!ok && kind === 'kaki') addTrace(it.target, $('#djNext'));
   // まちがえた字は、こたえを 見ながら もういちど 書いて れんしゅう（てんすうは そのまま）
   const rt = $('#djRetry');
   if (rt) rt.onclick = () => {
     const n = [...it.target].length;
-    document.querySelectorAll('#sheet .answer, #sheet .row, #judgeMsg').forEach(x => x.remove());
+    document.querySelectorAll('#sheet .answer, #sheet .row, #sheet .trace, #judgeMsg').forEach(x => x.remove());
     $('#sheet').insertAdjacentHTML('beforeend', `<div class="answer">おてほん：<b style="font-size:40px">${esc(it.target)}</b></div>
       <div class="row" id="handBtns"><button class="btn" id="clr">けす</button><button class="btn gold" id="djRe2">書けた！</button></div>`);
     setupPad(n); $('#clr').onclick = () => setupPad(n);
@@ -2815,15 +2832,16 @@ function kkResult(ok, hand){
   document.querySelectorAll('#djProg i')[me.i].className = ok ? 'ok' : 'ng';
   const last = me.i + 1 >= me.keys.length, nextBtn = `<button class="btn gold" id="kkNext">${last ? 'けっかを 見る' : 'つぎへ ▶'}</button>`;
   const write = q.kind === 'write';
-  $('#sheet').insertAdjacentHTML('beforeend', `<div class="answer">こたえ：${q.ansHtml}${write && !ok ? `<div class="kbig small">${[...q.it.target].map(c => strokeSvg(c, {anim: true})).join('')}</div><small>書きじゅんを よく 見てね</small>` : ''}</div>
+  $('#sheet').insertAdjacentHTML('beforeend', `<div class="answer">こたえ：${q.ansHtml}</div>
     <div class="row">${write && !ok ? '<button class="btn small" id="kkOver">判定が おかしい？ ◯にする</button><button class="btn" id="kkRe">もういちど 書く</button>' : ''}${nextBtn}</div>`);
   const next = () => { SE.tap(); me.i++; if (KK === me) kkAsk(); };
   $('#kkNext').onclick = next;
+  if (q.s >= 6 && !ok) addTrace(q.it.target, $('#kkNext'));
   if (!write || ok) return;
   $('#kkOver').onclick = () => { const L = logDay(); L.ng = Math.max(0, L.ng - 1); const k = kk().miss; if (--k[q.key] <= 0) delete k[q.key]; kkScore(q, true, true); save(); me.res[me.i] = true; next(); };
   $('#kkRe').onclick = () => {
     const n = [...q.it.target].length; SE.tap();
-    document.querySelectorAll('#sheet .answer, #sheet .row, #judgeMsg').forEach(x => x.remove());
+    document.querySelectorAll('#sheet .answer, #sheet .row, #sheet .trace, #judgeMsg').forEach(x => x.remove());
     $('#sheet').insertAdjacentHTML('beforeend', `<div class="answer">おてほん：<b style="font-size:40px">${esc(q.it.target)}</b></div><div class="row" id="handBtns"><button class="btn" id="clr">けす</button><button class="btn gold" id="kkRe2">書けた！</button></div>`);
     setupPad(n); $('#clr').onclick = () => setupPad(n);
     $('#kkRe2').onclick = () => { const r = judgePad(q.it); if (r.empty) return; $('#pad').style.pointerEvents = 'none'; if (r.ok) SE.hit();
@@ -2896,16 +2914,78 @@ function kkExamEnd(msg){
         <p>${pass ? (ex.k === 'full' ? '合かくの 点が とれたよ！ 本番も この ちょうし！' : '合かく！ つぎは 本番と おなじ しけんに ちょうせん！') : `合かくまで あと ${E.pass - h.p}点！ まちがえた ところを れんしゅうしよう。`}</p>
         <p>けいけんち +${exp}　${SHARD_ICON} +${shards}${h.paid ? `　合かく ボーナス ${SHARD_ICON} +${h.paid === 1 && bonus ? (h.paid = 30) : h.paid === 1 ? (h.paid = 10) : h.paid}` : ''}</p></section>
       <section class="panel"><h2>もんだいごとの 点</h2><div class="klog">${KSEC.slice(1).map((r, i) => { const s = i + 1, m = E.num(s) * r.pt, p = sum(s); return `<div><span>${s}　${r.name}</span><b class="${p >= m * .8 ? 'ok' : ''}">${p} / ${m}</b></div>`; }).join('')}</div></section>
-      ${ng.length ? `<section class="sheet"><div class="qhead"><span class="tag">まちがえた もんだい ${ng.length}問</span></div>${ng.map(x => { const q = kkMake(x.q); return `<div class="kng"><div class="answer">${x.q[0] === '2' ? q.ansHtml.split('<div')[0] : q.ansHtml}</div>${x.ink && x.ink.s ? `${inkSvg(x.ink)}<button class="btn small" data-fix="${ex.qs.indexOf(x)}">◯にする</button>` : typeof x.ink === 'string' ? `<small>えらんだ：${esc(x.ink)}</small>` : '<small>こたえなし</small>'}</div>`; }).join('')}<small>「◯にする」は、正しく 書けているのに まちがいに なった ときに、おうちの人と おしてね。</small></section>` : ''}
+      ${ng.length ? `<section class="sheet"><div class="qhead"><span class="tag">まちがえた もんだい ${ng.length}問</span></div>${ng.map(x => { const q = kkMake(x.q); return `<div class="kng"><div class="answer">${x.q[0] === '2' ? q.ansHtml.split('<div')[0] : q.ansHtml}</div>${x.ink && x.ink.s ? `${inkSvg(x.ink)}<button class="btn small" data-fix="${ex.qs.indexOf(x)}">◯にする</button>` : typeof x.ink === 'string' ? `<small>えらんだ：${esc(x.ink)}</small>` : '<small>こたえなし</small>'}${q.s >= 6 ? `<button class="btn small" data-tr="${esc(q.it.target)}">なぞる</button>` : ''}</div>`; }).join('')}<small>「◯にする」は、正しく 書けているのに まちがいに なった ときに、おうちの人と おしてね。</small></section>` : ''}
       <div class="row"><button class="btn gold" id="kkDone">れんしゅうかいへ</button></div>`;
     const out = () => { SE.tap(); const u = ups.splice(0); u.length ? showLevelUp(u, renderRenshu) : renderRenshu(); };
     $('#kkBack').onclick = $('#kkDone').onclick = out;
+    document.querySelectorAll('[data-tr]').forEach(b => b.onclick = () => { SE.tap(); overlay('<div class="row"><button class="btn gold" id="trClose" data-close>とじる</button></div>', () => addTrace(b.dataset.tr, $('#trClose'))); });
     document.querySelectorAll('[data-fix]').forEach(b => b.onclick = () => { const x = ex.qs[+b.dataset.fix], y = scrollY; x.a = 1; const q = kkMake(x.q), m = k.miss; if (m[q.key] && --m[q.key] <= 0) delete m[q.key]; const L = logDay(); L.ng = Math.max(0, L.ng - 1); kkScore(q, true, true); const was = h.paid; draw(); if (!was && h.paid) { window.scrollTo(0, 0); cheer(true); } else window.scrollTo(0, y); });
   };
   const cheer = p => { BGM.play('fanfare'); setTimeout(() => VOICE.say(p ? 'h_goukaku' : 'h_makenai'), 700); };
   draw(); window.scrollTo(0, 0); cheer(!!h.paid);
 }
 
+// ===== なぞり れんしゅう（「かき」を まちがえたとき、つぎへ 行く まえに 手本を なぞる）=====
+// host の before の まえに 入れる。書きじゅんどおり 1画ずつ なぞり、ぜんぶ できたら next ボタンが「つぎへ」に もどる
+const canTrace = t => [...t].some(c => STK[c]);
+function addTrace(target, next, before = next.closest('.row')){
+  const chars = [...target].filter(c => STK[c]); if (!chars.length) return;
+  const label = next.textContent, pad = $('#pad'); let mine = '';
+  if (!next.hasAttribute('data-close')) next.textContent = 'とばす'; next.classList.remove('gold');
+  if (pad && pad._strokes && pad._strokes.length) { mine = `<div class="trmine"><small>きみの 字</small>${inkSvg(kkInk())}</div>`; pad.parentNode.style.display = 'none'; }
+  const el = document.createElement('div'); el.className = 'trace';
+  el.innerHTML = `<div class="trhead"><b>なぞって おぼえよう！</b><span class="trchars">${chars.map(c => `<i>${c}</i>`).join('')}</span></div>
+    <div class="trbody">${mine}<svg class="trpad" viewBox="0 0 109 109" role="img" aria-label="なぞり れんしゅう"></svg></div>
+    <div class="trmsg"></div><button class="btn small tragain">さいしょから なぞる</button>`;
+  before.parentNode.insertBefore(el, before);
+  const svg = el.querySelector('.trpad'), msg = el.querySelector('.trmsg');
+  let ci = 0, si = 0, miss = 0, live = null, pts = [], wait = false;
+  const P = f => { const o = []; for (let i = 0; i < f.length; i += 2) o.push([f[i], f[i + 1]]); return o; };
+  const len = p => p.reduce((a, q, i) => i ? a + Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) : 0, 0);
+  const even = (p, n = 10) => { const T = len(p); if (!T) return Array.from({length: n}, () => p[0]); const o = []; let j = 0, acc = 0;
+    for (let k = 0; k < n; k++) { const t = T * k / (n - 1); let d; while (j < p.length - 2 && acc + (d = Math.hypot(p[j + 1][0] - p[j][0], p[j + 1][1] - p[j][1])) < t) { acc += d; j++; }
+      const L = Math.hypot(p[j + 1][0] - p[j][0], p[j + 1][1] - p[j][1]) || 1, f = Math.min(1, (t - acc) / L); o.push([p[j][0] + (p[j + 1][0] - p[j][0]) * f, p[j][1] + (p[j + 1][1] - p[j][1]) * f]); } return o; };
+  const draw = () => {
+    const S0 = STK[chars[ci]], cur = S0[si];
+    el.querySelectorAll('.trchars i').forEach((x, i) => x.className = i < ci ? 'ok' : i === ci ? 'now' : '');
+    svg.innerHTML = `<path class="gr" d="M54.5 2V107M2 54.5H107"/>` + S0.map((s, i) => `<path class="${i < si ? 'dn' : 'gd'}" d="${strokePath(s)}"/>`).join('')
+      + (cur ? `<path class="cu" d="${strokePath(cur)}"/><path class="go" pathLength="100" d="${strokePath(cur)}"/><circle class="st" cx="${cur[0]}" cy="${cur[1]}" r="5.5"/><text x="${cur[0]}" y="${cur[1] + 2.6}">${si + 1}</text>` : '') + '<polyline class="lv"/>';
+    live = svg.querySelector('.lv');
+  };
+  const start = () => { ci = si = miss = 0; wait = false; msg.className = 'trmsg'; msg.textContent = '① の 丸から、ピンクの 線を なぞってね'; draw(); };
+  const judge = () => {
+    const S0 = STK[chars[ci]], t = even(P(S0[si])), a = even(pts), ez = miss >= 3 ? 1.6 : 1;   // なんども うまく いかないときは すこし やさしく
+    const avg = (x, y) => x.reduce((s, p, i) => s + Math.hypot(p[0] - y[i][0], p[1] - y[i][1]), 0) / x.length, gap = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+    const r = a.slice().reverse(), f = avg(a, t);
+    if (f < 13 * ez && gap(a[0], t[0]) < 20 * ez && gap(a[9], t[9]) < 22 * ez && len(pts) > len(t) * .5 && f <= avg(r, t)) {
+      si++; miss = 0; tone([[784 + si * 40, .06]], 'triangle', .05); msg.className = 'trmsg'; msg.textContent = si < S0.length ? `いいね！ つぎは ${si + 1}ばんめ` : '';
+      draw();
+      if (si < S0.length) return;
+      wait = true;
+      if (ci + 1 < chars.length) { msg.textContent = `「${chars[ci]}」が できた！ つぎの 字も なぞろう`; setTimeout(() => { if (!el.isConnected || !wait) return; ci++; si = 0; wait = false; draw(); }, 800); return; }
+      el.querySelectorAll('.trchars i').forEach(x => x.className = 'ok');
+      msg.className = 'trmsg ok'; msg.textContent = '◯ じょうずに なぞれたね！'; SE.hit(); VOICE.say('h_dekita');
+      next.textContent = label; next.classList.add('gold');
+      return;
+    }
+    miss++; msg.className = 'trmsg ng';
+    msg.textContent = avg(r, t) < f && avg(r, t) < 13 ? 'むきが はんたいだよ。丸から はじめよう' : gap(a[0], t[0]) >= 20 * ez ? `${si + 1}の 丸から はじめてね` : 'おしい！ ピンクの 線の 上を さいごまで なぞろう';
+    live.setAttribute('points', '');
+  };
+  let active = null;
+  const pos = e => { const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [q.x, q.y]; };
+  svg.onpointerdown = e => {
+    e.preventDefault(); if (e.pointerType === 'pen') PEN_USED = true;
+    if (wait || active !== null || (PEN_USED && e.pointerType === 'touch')) return;
+    active = e.pointerId; try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+    pts = [pos(e)];
+  };
+  svg.onpointermove = e => { if (e.pointerId !== active) return; e.preventDefault(); const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : []; for (const c of ev.length ? ev : [e]) pts.push(pos(c)); live.setAttribute('points', pts.join(' ')); };
+  svg.onpointerup = e => { if (e.pointerId !== active) return; active = null; if (pts.length > 1) judge(); };
+  svg.onpointercancel = e => { if (e.pointerId !== active) return; active = null; live.setAttribute('points', ''); };
+  el.querySelector('.tragain').onclick = () => { SE.tap(); start(); };
+  start(); el.scrollIntoView({block: 'center', behavior: 'smooth'});
+}
 function rushEnd(){
   clearInterval(R.timer);
   $('.rush-pop')?.remove();
@@ -3386,7 +3466,7 @@ function useSp(){
   if (sp.id === 'shield') { B.shield = 2; $('#msg').textContent = 'ローズシールド！ わるものの こうげきを 2回 ふせぐよ！'; }
   if (sp.id === 'song') { B.song = 3; $('#msg').textContent = 'エールソング！ つぎの 3回の こうげきが 2ばいに なった！'; }
   if (sp.id === 'time') { B.timeGuard = true; $('#msg').textContent = 'タイムリバース！ つぎに まちがえても もういちど こたえられるよ！'; }
-  if (sp.id === 'book') { B.gauge = Math.min(GMAX, (B.gauge || 0) + 4); $('#msg').textContent = B.gauge >= GMAX ? 'マジカルブック！ がったいまほうの ゲージが まんたんに なった！' : 'マジカルブック！ がったいまほうの ゲージが 4つ たまった！'; }
+  if (sp.id === 'book') { B.gauge = Math.min(GMAX, (B.gauge || 0) + 4); save(); $('#msg').textContent = B.gauge >= GMAX ? 'マジカルブック！ がったいまほうの ゲージが まんたんに なった！' : 'マジカルブック！ がったいまほうの ゲージが 4つ たまった！'; }
   updateHeroHp();
 }
 function bindItems(){
@@ -3420,7 +3500,9 @@ function startStage(sid){
   const items = sid === 'weak' ? ALL.filter(a => S.weak[a.id]) : st.items;
   if (!items.length) return;
   const idx = st.diff;
-  B = {st, sid, art: st.art, idx, items, mi: 0, line: makeLineup(st), heroHp: maxHpOf(S.lv), mp: maxMpOf(S.lv), streak: 0, correct: 0, wrong: 0, busy: false, power: 1, makeup: true};
+  B = {st, sid, art: st.art, idx, items, mi: 0, line: makeLineup(st), heroHp: maxHpOf(S.lv), mp: maxMpOf(S.lv), streak: 0, correct: 0, wrong: 0, busy: false, power: 1, makeup: true,
+    // がったいまほうの ゲージは セーブに 入れて、つぎの ステージへ ひきつぐ
+    get gauge(){ return Math.min(GMAX, S.gauge || 0); }, set gauge(v){ S.gauge = v; }};
   spawn();
   const sf = fNow();
   if (fHas(sf, 'sunrise')) B.sun = 3;
@@ -3652,17 +3734,17 @@ function autoGrade(it){
   if (ok) { $('#judgeMsg').insertAdjacentHTML('afterend', `<div class="answer">こたえ：<b>${esc(it.target)}</b>${esc(it.post)}</div>`); B.ink = makeInk(); B.inkGood = results.every(r => r && r.targetCost < .12); setTimeout(onCorrect, 700); return; }
   onWrong(false);
   setTimeout(() => {
-    const r = $('#sheet .row'); if (!r) return;
+    const r = $('#goNext')?.closest('.row'); if (!r) return;
     r.insertAdjacentHTML('beforeend', '<button class="btn small" id="override">判定がおかしい？ ◯にする</button>');
     $('#override').onclick = () => {
       $('#override').remove();
       if (S.weak[it.id]) { S.weak[it.id] -= 2; if (S.weak[it.id] <= 0) delete S.weak[it.id]; }
       B.wrong--; B.heroHp = Math.min(maxHpOf(S.lv), B.heroHp + Math.round(B.mon.atk)); updateHeroHp();
-      document.querySelectorAll('#sheet .row, #sheet .answer').forEach(x => x.remove());
+      document.querySelectorAll('#sheet .row, #sheet .answer, #sheet .trace').forEach(x => x.remove()); $('#pad').parentNode.style.display = '';
       $('#judgeMsg').outerHTML = '<div class="judge ok" id="judgeMsg"><b>◯ せいかいにしたよ</b></div>';
       B.busy = true; B.ink = makeInk(); onCorrect();
     };
-  }, 350);
+  }, 520);   // ボスの こうげき（420ms）の あと
 }
 function selfGrade(it){
   const html = `<div class="answer">こたえ：<b>${esc(it.target)}</b>${esc(it.post)}</div>
@@ -3674,6 +3756,7 @@ function selfGrade(it){
 }
 function setupPad(n){
   // マスは最大220px。横に入りきらないときは2段・3段に折り返す
+  $('#pad').parentNode.style.display = '';   // なぞりれんしゅうで かくしていたら もどす
   const cv = $('#pad'), avail = Math.max(120, ($('#sheet').clientWidth || 360) - 40);
   const cols = Math.max(1, Math.min(n, Math.floor(avail / 220) || 1)), rows = Math.ceil(n / cols);
   const box = Math.min(220, Math.floor(avail / cols)), W = box * cols, H = box * rows;
@@ -3865,7 +3948,7 @@ function gattaiBtn(){
 }
 function gattai(){
   if (!B || B.busy || !B.q || (B.gauge || 0) < GMAX || B.mon.hp <= 0) return;
-  B.busy = true; B.gauge = 0; refreshBar();
+  B.busy = true; B.gauge = 0; save(); refreshBar();
   const f = allyOn() ? partner() : null, sup = fHas(f, 'super'), name = f ? (sup ? 'スーパー・' : '') + GATTAI[f.id] : 'スーパー・ミラクル・シャワー';
   const bl = f ? bondLv(f.id) : 0;
   const dmg = Math.round(atkOf(S.lv) * (f ? 4 + bl * .2 : 3.5) * (B.power || 1) * (hasSkill('aura') ? 1.2 : 1) * (f && hasSkill('link') ? 1.2 : 1)
@@ -3914,7 +3997,7 @@ function gattai(){
 const HAPPEN = [
   {cls: 'star', html: () => shapeSvg('star', '#ffd84d'), name: 'ながれぼし', get: () => { B.mp = maxMpOf(S.lv); return 'MPが まんたんに なった！'; }},
   {cls: 'float1', html: () => '<img src="assets/item_2.png" alt="">', name: 'ハートの ようせい', get: () => { const h = Math.round(maxHpOf(S.lv) * .3); B.heroHp = Math.min(maxHpOf(S.lv), B.heroHp + h); return `HPが ${h} かいふくした！`; }},
-  {cls: 'float2', html: () => '<img src="assets/item_7.png" alt="">', name: 'ようせいの はね', get: () => { B.gauge = Math.min(GMAX, (B.gauge || 0) + 3); return 'がったいまほうの ゲージが たまった！'; }},
+  {cls: 'float2', html: () => '<img src="assets/item_7.png" alt="">', name: 'ようせいの はね', get: () => { B.gauge = Math.min(GMAX, (B.gauge || 0) + 3); save(); return 'がったいまほうの ゲージが たまった！'; }},
   {cls: 'drop', html: () => '<img src="assets/item_8.png" alt="">', name: 'まほうの コンパクト', get: () => {
     const r = Math.random();
     if (r < .35) { S.items.potion = (S.items.potion || 0) + 1; save(); return 'ハートキャンディを 1こ ゲット！'; }
@@ -4112,7 +4195,8 @@ function onWrong(self){
     sheet.querySelectorAll('.row').forEach(r => r.remove());
     sheet.insertAdjacentHTML('beforeend', `${self ? '' : ans}<div class="row"><button class="btn gold" id="goNext">つぎへ ▶</button></div>`);
     if (self) sheet.insertAdjacentHTML('beforeend', '<div class="answer" style="font-size:16px">にがてリストに 入れたよ。あとで ふくしゅうしよう！</div>');
-    $('#goNext').focus();
+    $('#goNext').focus({preventScroll: true});
+    if (kind === 'kaki') addTrace(it.target, $('#goNext'));
     $('#goNext').onclick = () => {
       if (B.heroHp <= 0) {
         BGM.play('lose'); setTimeout(() => VOICE.say('h_makenai'), 700);
