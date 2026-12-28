@@ -306,8 +306,8 @@ h1 small{display:block;font-size:.5em;color:var(--gold);text-shadow:1px 1px 0 #0
 .dojo{border-color:#d9a441;background:linear-gradient(180deg,#2a1a3f,#1d1230)}
 .dojo .dtop{display:flex;gap:10px;align-items:center}
 .dojo .dtop img{width:64px;height:auto;image-rendering:pixelated}
+.mapnav button:disabled{opacity:.5}
 .dojo .rank{font-size:17px;color:var(--gold);font-weight:bold}
-.dojo .lock{color:var(--muted);font-size:14px}
 .hanko{display:inline-block;border:4px solid #e0403a;color:#e0403a;border-radius:50%;width:120px;height:120px;line-height:1.15;font-weight:bold;font-size:22px;background:#fff8ef;transform:rotate(-8deg);display:flex;align-items:center;justify-content:center;margin:6px auto;animation:hankoIn .35s ease-out}
 @keyframes hankoIn{from{transform:scale(2.2) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(-8deg);opacity:1}}
 .dprog{display:flex;gap:4px;justify-content:center}
@@ -508,11 +508,6 @@ img{-webkit-user-drag:none;image-rendering:pixelated}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
 @media (max-width:420px){.ally{left:34%;width:64px;height:84px;bottom:36px}.say{font-size:12px;max-width:66%}.arena{height:260px}.mon{width:150px;right:2%}.mon img{width:125px;height:125px}.mon.boss img{width:150px;height:150px}.arena.bossfight{height:330px}.arena.bossfight .mon.boss{width:66%}.arena.bossfight .mon.boss img{height:250px;width:100%}.mon .bar{width:110px}.hero{width:120px;left:1%}.hero img.girl{width:112px;height:130px}.hero .bar{width:100px}.hero .hplabel{font-size:10px}.pet{width:44px;height:44px}.album .alb img{height:60px}}
 .renshu{border-color:#ff9fd0;background:linear-gradient(180deg,#46205f,#1d1230)}
-.renshu .dtop{display:flex;gap:10px;align-items:center}
-.renshu .dtop img{width:64px;height:64px;object-fit:contain}
-.renshu .rank{color:var(--gold);font-weight:bold;font-size:17px}
-.renshu .rub{line-height:2}
-.top .area ruby{line-height:1.9}
 .krooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
 .kroom{display:flex;gap:10px;align-items:center;text-align:left;background:#1d0f33;border:2px solid var(--line);border-radius:14px;padding:10px;min-width:0}
 .kroom.done{border-color:var(--gold)}
@@ -1721,7 +1716,7 @@ const SE = (() => {
 // ===== こえ（VOICEVOX で つくった みじかい セリフ）=====
 const VOICE = (() => {
   const buf = {}, LIST = ['h_ei','h_yaa','h_sore','h_ikke','h_kya','h_itai','h_yatta','h_yattane','h_dekita','h_henshin','h_makenai',
-    'h_sp_star','h_sp_heal','h_sp_shield','h_sp_book','h_sp_song','h_sp_time','h_ult','h_get','h_renshu','h_goukaku','h_yobu','a_hi','a_hon','a_seal','a_end','d_himari','d_himari_ok','d_shizuku','d_shizuku_ok','d_koharu','d_koharu_ok','d_noel','d_noel_ok','d_akari','d_akari_ok','d_luna','d_luna_ok','l_shoubu','l_kya','l_oboete','l_yaru','b_hello','b_goal','b_rest','b_good','f1_hi','f1_sk','f2_hi','f2_sk','f3_hi','f3_sk','f4_hi','f4_sk','f5_hi','f5_sk','h_grow','h_gattai','h_break','h_jouzu','f1_lv','f1_new','f1_g','f1_win','f1_hurt','f1_s5','f1_s10','f1_s15','f2_lv','f2_new','f2_g','f2_win','f2_hurt','f2_s5','f2_s10','f2_s15','f3_lv','f3_new','f3_g','f3_win','f3_hurt','f3_s5','f3_s10','f3_s15','f4_lv','f4_new','f4_g','f4_win','f4_hurt','f4_s5','f4_s10','f4_s15','f5_lv','f5_new','f5_g','f5_win','f5_hurt','f5_s5','f5_s10','f5_s15','l_hi','l_sk','l_lv','l_new','l_g','l_win','l_hurt','l_s5','l_s10','l_s15'];
+    'h_sp_star','h_sp_heal','h_sp_shield','h_sp_book','h_sp_song','h_sp_time','h_ult','h_get','h_dojo','h_goukaku','h_yobu','a_hi','a_hon','a_seal','a_end','d_himari','d_himari_ok','d_shizuku','d_shizuku_ok','d_koharu','d_koharu_ok','d_noel','d_noel_ok','d_akari','d_akari_ok','d_luna','d_luna_ok','l_shoubu','l_kya','l_oboete','l_yaru','b_hello','b_goal','b_rest','b_good','f1_hi','f1_sk','f2_hi','f2_sk','f3_hi','f3_sk','f4_hi','f4_sk','f5_hi','f5_sk','h_grow','h_gattai','h_break','h_jouzu','f1_lv','f1_new','f1_g','f1_win','f1_hurt','f1_s5','f1_s10','f1_s15','f2_lv','f2_new','f2_g','f2_win','f2_hurt','f2_s5','f2_s10','f2_s15','f3_lv','f3_new','f3_g','f3_win','f3_hurt','f3_s5','f3_s10','f3_s15','f4_lv','f4_new','f4_g','f4_win','f4_hurt','f4_s5','f4_s10','f4_s15','f5_lv','f5_new','f5_g','f5_win','f5_hurt','f5_s5','f5_s10','f5_s15','l_hi','l_sk','l_lv','l_new','l_g','l_win','l_hurt','l_s5','l_s10','l_s15'];
   let loading = false, lastSrc = null, lastAt = 0;
   function load(){
     if (loading) return; loading = true;
@@ -3066,141 +3061,63 @@ setInterval(() => {
   if (L.sec % 60 === 0) save();
 }, 15000);
 
-// ===== かん字どうじょう（ゲームクリアのあと、まいにち 10もんの けいこ）=====
-const DOJO_N = 10;
+// ===== かん字どうじょう：漢検9級の べんきょうを ここに まとめる（まいにちの けいこ・8つの へや・にがて なおし・もぎしけん）=====
 const DOJO_RANKS = ['10きゅう','9きゅう','8きゅう','7きゅう','6きゅう','5きゅう','4きゅう','3きゅう','2きゅう','1きゅう','しょだん','にだん','さんだん','よんだん','ごだん','かん字めいじん'];
-const dojoOpen = () => !!S.cleared['c5-2'];
+const lunaIn = () => !!S.cleared['c5-2'];   // ノワールを たおすと、ルナが せんせいに なる（それまでは ピピ）
+const dojoFace = () => lunaIn() ? '<img src="assets/rival_friend_1_l.png" alt="ルナ">' : '<img src="assets/pet_1.png" alt="ようせいのピピ">';
 const dojoDays = () => Object.keys(S.dojo.days).length;
 const dojoRank = (n = dojoDays()) => DOJO_RANKS[Math.min(DOJO_RANKS.length - 1, Math.floor(n / 3))];
 const dojoNext = () => { const n = dojoDays(), i = Math.floor(n / 3); return i >= DOJO_RANKS.length - 1 ? 0 : (i + 1) * 3 - n; };
 const HANKO = sc => sc >= 100 ? ['はなまる', '💮'] : sc >= 80 ? ['よく\nできました', '◎'] : sc >= 50 ? ['がんばり\nました', '○'] : ['また\nあした', '△'];
-function seededRand(seed){ let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
-  return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-// きょうの おだい：にがて・まだ あまり 正かいしていない かん字を 中心に、日づけで きまる 10もん
-function dojoItems(practice){
-  const rnd = practice ? Math.random : seededRand('dojo' + today());
-  const pool = ALL.slice(), out = [];
-  const w = it => 1 + (S.weak[it.id] || 0) * 3 + 4 / (1 + Math.min(...kanjiOf(it).map(c => S.km[c] || 0)));
-  while (out.length < DOJO_N && pool.length) {
-    const ws = pool.map(w); let r = rnd() * ws.reduce((a, b) => a + b, 0), k = 0;
-    for (; k < pool.length - 1; k++) { r -= ws[k]; if (r <= 0) break; }
-    const it = pool.splice(k, 1)[0];
-    if (out.some(o => o.target === it.target)) continue;
-    out.push(it);
-  }
-  // 3もんは よみ、のこりは 手で 書く けいこ
-  return out.map((it, i) => ({it, kind: i < 3 ? 'yomi' : 'kaki'}));
+// まいにちの けいこ 10問：漢検9級の 8つの かたちが かならず ぜんぶ 出る（へや: 問だいの 数）
+const KDAY = [0, 2, 1, 1, 1, 1, 1, 1, 2];
+const dojoKeys = () => { const ban = new Set(); return KDAY.flatMap((n, s) => { if (!n) return [];
+  const ks = s === 4 ? kkPick(4, 2).slice(Math.random() * 2 | 0).slice(0, 1) : kkPick(s, n, false, s === 8 ? ban : undefined);
+  if (s === 1) ks.forEach(k => ban.add(k.split(':')[1])); return ks.map(k => kkMake(k).key); }); };
+const dojoCur = () => { const c = S.dojo.cur; return c && c.d === today() && S.dojo.days[c.d] == null ? c : null; };
+function startDojo(practice){
+  if (S.dojo.days[today()] != null) practice = true;
+  let c = {keys: null, res: []};
+  if (practice) c.keys = dojoKeys();
+  else { c = dojoCur() || (S.dojo.cur = {d: today(), keys: dojoKeys(), res: []}); save(); }   // とちゅうで やめても つづきから
+  kkStop(); B = null; R = null; BGM.play('dojo');
+  KK = {r: practice ? 'free' : 'daily', keys: c.keys, i: c.res.length, res: c.res, busy: false};
+  VOICE.say('h_dojo'); kkFrame(practice ? 'じゆう けいこ' : 'きょうの けいこ'); kkAsk();
 }
 // 「きょうの ぼうけん」の パネルの いちばん上に 出る カード
 function dojoCard(){
-  if (!dojoOpen()) return `<div class="quest dojo"><div class="dtop"><img src="assets/rival_friend_1_l.png" alt=""><div class="lock"><b>🔒 かん字どうじょう</b><br>ノワールを たおすと ひらくよ。まいにち ルナと かん字の けいこが できる！</div></div></div>`;
-  const d = today(), done = S.dojo.days[d] != null, nx = dojoNext();
+  const d = today(), done = S.dojo.days[d] != null, nx = dojoNext(), k = kk(), cur = dojoCur(), missN = Object.keys(k.miss).length;
+  const best = Math.max(-1, ...k.hist.filter(h => h.k === 'full').map(h => h.p));
   return `<div class="quest dojo">
-    <div class="dtop"><img src="assets/rival_friend_1_l.png" alt="ルナ"><div>
-      <div class="qt"><b>かん字どうじょう：まいにち 10もんの けいこ</b></div>
-      <div class="small-num"><b class="rank">${dojoRank()}</b>　けいこ ${dojoDays()}日・れんぞく ${S.dojo.streak || 0}日${nx ? `・あと${nx}日で ${DOJO_RANKS[DOJO_RANKS.indexOf(dojoRank()) + 1]}` : ''}</div>
-      <div class="small-num" style="color:var(--pink)">${done ? `きょうの けいこは おわり！ ${HANKO(S.dojo.days[d])[1]}（${S.dojo.days[d]}てん）` : 'きょうの けいこ まだだよ！'}</div>
+    <div class="dtop">${dojoFace()}<div>
+      <div class="rank">かん字どうじょう</div>
+      <div class="small-num"><b>漢字けんてい 9きゅうの べんきょうは、ぜんぶ ここで できるよ！</b>${k.pass ? '　<b style="color:var(--pink)">🌸 もぎしけん 合かく！</b>' : ''}</div>
+      <div class="small-num">どうじょうの だんい <b style="color:var(--gold)">${dojoRank()}</b>・けいこ ${dojoDays()}日・れんぞく ${S.dojo.streak || 0}日${nx ? `・あと${nx}日で ${DOJO_RANKS[DOJO_RANKS.indexOf(dojoRank()) + 1]}` : ''}</div>
+      <div class="small-num" style="color:var(--pink)">${done ? `きょうの けいこは おわり！ ${HANKO(S.dojo.days[d])[1]}（${S.dojo.days[d]}てん）` : cur && cur.res.length ? `きょうの けいこの とちゅうだよ（${cur.res.length} / ${cur.keys.length}）` : 'きょうの けいこ まだだよ！ 8つの かたちの もんだいが 10問 出るよ'}</div>
     </div></div>
-    <div class="row"><button class="btn gold ${done ? 'small' : 'hot'}" id="dojoGo">${done ? 'じゆう けいこ（なんども できる）' : 'きょうの けいこを はじめる'}</button></div>
+    <div class="row"><button class="btn gold ${done ? 'small' : 'hot'}" id="dojoGo">${done ? 'じゆう けいこ（なんども できる）' : cur && cur.res.length ? 'けいこの つづきを する' : 'きょうの けいこを はじめる'}</button></div>
+    <div class="mapnav">
+      <button id="kkGo"><img src="assets/item_5.png" alt="">へやで れんしゅう<small>めいじん ${kkRooms()} / 8</small></button>
+      <button id="kkMiss" ${missN ? '' : 'disabled'}><img src="assets/weak_1.png" alt="">にがて なおし<small>${missN ? missN + '問' : 'いまは ないよ'}</small></button>
+      <button id="kkTest" class="${k.exam ? 'hot' : ''}"><img src="assets/item_10.png" alt="">もぎしけん<small>${k.exam ? 'とちゅうだよ' : best < 0 ? 'ちょうせん しよう' : `さいこう ${best} / 150点`}</small></button>
+    </div>
   </div>`;
 }
-function bindDojo(){ const b = $('#dojoGo'); if (b) b.onclick = () => { SE.tap(); startDojo(S.dojo.days[today()] != null); }; }
-let DJ = null;
-function startDojo(practice){
-  B = null; R = null;
-  DJ = {practice, qs: dojoItems(practice), i: 0, res: [], busy: false};
-  BGM.play('dojo');
-  const lines = practice ? ['じゆう けいこね！ なんかいでも つきあうわよ。'] : S.dojo.streak >= 2 ? [`${S.dojo.streak}日 れんぞく！ やるじゃない。きょうも いくわよ！`] : ['きょうの おだいは 10もん。にがてな 字も でるからね！'];
-  $('#app').innerHTML = `
-    <div class="top"><button class="btn small" id="djBack">◀ やめる</button><div class="area">かん字どうじょう ${practice ? '（じゆう けいこ）' : '（きょうの おだい）'}</div><div class="small-num">${dojoRank()}</div></div>
-    <section class="panel">
-      <div class="dojo-talk"><img src="assets/rival_friend_1_l.png" alt="ルナ"><div class="bubble" id="djTalk">${lines[0]}</div></div>
-      <div class="dprog" id="djProg"></div>
-    </section>
-    <section class="sheet" id="sheet"></section>`;
-  $('#djBack').onclick = () => { DJ = null; renderMap(); };
-  dojoAsk();
+function bindDojo(){
+  const on = (id, f) => { $(id).onclick = () => { SE.tap(); f(); }; };
+  on('#dojoGo', () => startDojo(false)); on('#kkGo', renderRenshu);
+  on('#kkMiss', () => { BGM.play('dojo'); kkRoom('miss'); });
+  on('#kkTest', () => { renderRenshu(); $('#kkExamBox').scrollIntoView({block: 'center'}); });
 }
-function dojoProg(){ $('#djProg').innerHTML = DJ.qs.map((q, i) => `<i class="${DJ.res[i] === true ? 'ok' : DJ.res[i] === false ? 'ng' : i === DJ.i ? 'now' : ''}"></i>`).join(''); }
-function dojoAsk(){
-  if (!DJ) return;
-  if (DJ.i >= DJ.qs.length) return dojoEnd();
-  DJ.busy = false; dojoProg();
-  const {it, kind} = DJ.qs[DJ.i];
-  const hand = kind === 'kaki' && RECOG.ready() && kanjiOf(it).length && [...it.target].every(RECOG.has);
-  const sentence = kind === 'yomi' ? `${esc(it.pre)}<span class="t">${esc(it.target)}</span>${esc(it.post)}` : `${esc(it.pre)}<span class="h">${esc(it.yomi)}</span>${esc(it.post)}`;
-  const head = `<div class="qhead"><span class="tag ${kind}">${kind === 'yomi' ? 'よみ：あかい せんの よみかたは？' : hand ? 'かき：□の かん字を 書こう' : 'かき：□を かん字で かくと？'}</span><span class="streak">${DJ.i + 1} / ${DJ.qs.length}</span></div>`;
-  if (!hand) {
-    const choices = kind === 'yomi' ? yomiChoices(it) : kakiChoices(it), correct = kind === 'yomi' ? it.yomi : it.target;
-    $('#sheet').innerHTML = `${head}<div class="sentence">${sentence}</div><div class="choices">${choices.map(c => `<button class="choice" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>`;
-    document.querySelectorAll('.choice').forEach(b => b.onclick = () => {
-      if (DJ.busy) return; DJ.busy = true;
-      const ok = b.dataset.v === correct;
-      document.querySelectorAll('.choice').forEach(x => { x.disabled = true; if (x.dataset.v === correct) x.classList.add('ok'); });
-      if (!ok) b.classList.add('ng');
-      dojoResult(ok, it, kind);
-    });
-  } else {
-    const n = [...it.target].length;
-    $('#sheet').innerHTML = `${head}<div class="sentence">${sentence}</div>
-      <div class="canvas-wrap"><canvas class="pad" id="pad"></canvas></div>
-      <div class="row" id="handBtns"><button class="btn" id="clr">けす</button><button class="btn gold" id="reveal">こたえあわせ</button></div>`;
-    setupPad(n);
-    $('#clr').onclick = () => setupPad(n);
-    $('#reveal').onclick = () => {
-      if (DJ.busy) return;
-      const r = judgePad(it);
-      if (r.empty) { $('#judgeMsg')?.remove(); $('#handBtns').insertAdjacentHTML('beforebegin', '<div class="judge" id="judgeMsg">マスに かん字を 書いてから おしてね</div>'); return; }
-      DJ.busy = true; $('#pad').style.pointerEvents = 'none'; $('#judgeMsg')?.remove();
-      $('#handBtns').outerHTML = `<div class="judge ${r.ok ? 'ok' : 'ng'}" id="judgeMsg"><b>${r.ok ? '◯ せいかい！' : '✕ ざんねん'}</b>${r.notes.length ? '<br>' + r.notes.join('<br>') : ''}</div>`;
-      dojoResult(r.ok, it, kind, true);
-    };
-  }
-}
-function dojoResult(ok, it, kind, hand){
-  DJ.res[DJ.i] = ok;
-  const talk = $('#djTalk');
-  if (ok) {
-    S.total++; stampToday(); kmAdd(it); track('correct'); track(kind); if (hand) track('hand');
-    if (S.weak[it.id]) { S.weak[it.id]--; if (S.weak[it.id] <= 0) delete S.weak[it.id]; }
-    SE.hit(); VOICE.say(['h_dekita', 'h_yatta']); talk.textContent = ['いいわね！', 'その ちょうし！', 'さすが ライバル！', 'かんぺき！', 'やるじゃない！'][DJ.i % 5];
-  } else {
-    S.weak[it.id] = Math.min(3, (S.weak[it.id] || 0) + 1); logNg();
-    SE.ouch(); talk.textContent = 'おしい！ こたえを よく 見て おぼえてね。';
-  }
-  save(); dojoProg();
-  const ans = `<div class="answer">こたえ：${esc(it.pre)}<b>${esc(it.target)}</b>${esc(it.post)}（${esc(it.yomi)}）</div>`;
-  const row = `<div class="row">${!ok && hand ? '<button class="btn" id="djRetry">もういちど 書く</button>' : ''}<button class="btn gold" id="djNext">${DJ.i + 1 >= DJ.qs.length ? 'けっかを 見る' : 'つぎへ ▶'}</button></div>`;
-  $('#sheet').insertAdjacentHTML('beforeend', ans + row);
-  const next = () => { DJ.i++; dojoAsk(); };
-  $('#djNext').onclick = () => { SE.tap(); next(); };
-  if (!ok && kind === 'kaki') addTrace(it.target, $('#djNext'));
-  // まちがえた字は、こたえを 見ながら もういちど 書いて れんしゅう（てんすうは そのまま）
-  const rt = $('#djRetry');
-  if (rt) rt.onclick = () => {
-    const n = [...it.target].length;
-    document.querySelectorAll('#sheet .answer, #sheet .row, #sheet .trace, #judgeMsg').forEach(x => x.remove());
-    $('#sheet').insertAdjacentHTML('beforeend', `<div class="answer">おてほん：<b style="font-size:40px">${esc(it.target)}</b></div>
-      <div class="row" id="handBtns"><button class="btn" id="clr">けす</button><button class="btn gold" id="djRe2">書けた！</button></div>`);
-    setupPad(n); $('#clr').onclick = () => setupPad(n);
-    $('#djRe2').onclick = () => {
-      const r = judgePad(it); if (r.empty) return;
-      $('#pad').style.pointerEvents = 'none';
-      $('#handBtns').outerHTML = `<div class="judge ${r.ok ? 'ok' : 'ng'}"><b>${r.ok ? '◯ おぼえたね！' : 'もう すこし！ あしたも がんばろう'}</b></div><div class="row"><button class="btn gold" id="djNext">${DJ.i + 1 >= DJ.qs.length ? 'けっかを 見る' : 'つぎへ ▶'}</button></div>`;
-      if (r.ok) SE.hit();
-      $('#djNext').onclick = () => { SE.tap(); next(); };
-    };
-  };
-}
-function dojoEnd(){
-  const dj = DJ; DJ = null;
-  const ok = dj.res.filter(x => x).length, score = ok * 10, d = today();
+function dojoEnd(me){
+  const daily = me.r === 'daily', ok = me.res.filter(Boolean).length, n = me.keys.length, score = Math.round(ok / n * 100), d = today();
+  kkStop();
   const [hk] = HANKO(score);
   let reward = '', ups = [];
-  if (!dj.practice && S.dojo.days[d] == null) {
+  if (daily && S.dojo.days[d] == null) {
     const prevRank = dojoRank();
     S.dojo.streak = S.dojo.last && dayDiff(S.dojo.last, d) === 1 ? (S.dojo.streak || 0) + 1 : 1;
-    S.dojo.last = d; S.dojo.days[d] = score;
+    S.dojo.last = d; S.dojo.days[d] = score; S.dojo.cur = null;
     const exp = 40 + ok * 6, shards = 5 + (score >= 100 ? 5 : 0) + (S.dojo.streak % 7 === 0 ? 10 : 0);
     ups = addExp(exp); S.shards = (S.shards || 0) + shards;
     if (S.dojo.streak % 7 === 0) S.items.potion = (S.items.potion || 0) + 1;
@@ -3210,13 +3127,17 @@ function dojoEnd(){
     const exp = ok * 3; ups = addExp(exp);
     reward = `<p>じゆう けいこ　けいけんち +${exp}</p>`;
   }
-  save(); BGM.play('fanfare'); track('dojo'); setTimeout(() => VOICE.say(score >= 80 ? 'l_yaru' : 'h_makenai'), 900);
-  const luna = score >= 100 ? 'ぜんもん せいかい！？ …ま、まけないんだから！' : score >= 80 ? 'なかなか やるわね。あしたも まってるわよ！' : score >= 50 ? 'まちがえた 字は にがてリストに 入れておいたわ。' : 'だいじょうぶ、まいにち つづければ ぜったい できるように なるわ！';
+  if (daily) track('dojo');
+  save(); BGM.play('fanfare'); setTimeout(() => VOICE.say(lunaIn() && score >= 80 ? 'l_yaru' : score >= 80 ? 'h_yatta' : 'h_makenai'), 900);
+  const says = !lunaIn() ? (score >= 80 ? 'すごい！ あしたも いっしょに がんばろうね！' : 'まちがえた もんだいは「にがて なおし」で れんしゅうできるよ！') : score >= 100 ? 'ぜんもん せいかい！？ …ま、まけないんだから！' : score >= 80 ? 'なかなか やるわね。あしたも まってるわよ！' : score >= 50 ? 'まちがえた 字は 「にがて なおし」に 入れておいたわ。' : 'だいじょうぶ、まいにち つづければ ぜったい できるように なるわ！';
+  // どの かたちが できたか
+  const by = KSEC.slice(1).map((r, i) => { const z = me.keys.map((k, j) => [k, me.res[j]]).filter(x => x[0][0] === String(i + 1)); return `<div><span>${r.name}</span><b class="${z.every(x => x[1]) ? 'ok' : ''}">${z.map(x => x[1] ? '◯' : '✕').join(' ')}</b></div>`; }).join('');
   overlay(`<h3>けいこ おわり！</h3>
     <div class="hanko">${hk.replace('\n', '<br>')}</div>
-    <p style="font-size:24px">${score} てん <small style="color:var(--muted)">（${ok} / ${dj.qs.length}もん）</small></p>
+    <p style="font-size:24px">${score} てん <small style="color:var(--muted)">（${ok} / ${n}もん）</small></p>
     ${reward}
-    <div class="dojo-talk" style="justify-content:center"><img src="assets/rival_friend_1_l.png" alt="ルナ"><div class="bubble">${luna}</div></div>
+    <div class="klog" style="width:100%">${by}</div>
+    <div class="dojo-talk" style="justify-content:center">${dojoFace()}<div class="bubble">${says}</div></div>
     <div class="row"><button class="btn gold" id="djAgain">じゆう けいこ</button><button class="btn" id="djMap">マップへ</button></div>`, () => {
     const go = f => () => { closeOv(); ups.length ? showLevelUp(ups, f) : f(); };
     $('#djAgain').onclick = go(() => startDojo(true));
@@ -3224,7 +3145,7 @@ function dojoEnd(){
   });
 }
 
-// ===== 魔法練習会（漢検9級の れんしゅう）=====
+// ===== どうじょうの 中（漢検9級の れんしゅう。もとの 魔法練習会）=====
 // 大問8つ・150点・40分・合かく120点は、本番の 9級の もんだい用紙と おなじ くみたて。もんだい文は ぜんぶ 自作
 // 例文：{漢字|よみ}。となりあう {}{} は「よみ」では 1つの ことば、「かき」では 1字ずつ 出す
 const KS = `{朝|あさ}ごはんに {魚|さかな}を {食|た}べた。
@@ -3466,28 +3387,19 @@ function kkPick(s, n, even = false, ban = new Set()){
   return out;
 }
 const kkRooms = () => KSEC.slice(1).filter((_, i) => (kk().room[i + 1] || 0) >= 3).length;
-function kkPanel(){
-  const k = kk(), best = Math.max(-1, ...k.hist.filter(h => h.k === 'full').map(h => h.p));
-  return `<section class="panel renshu"><h2 class="rub"><ruby>魔法練習会<rt>まほう れんしゅうかい</rt></ruby></h2>
-    <div class="dtop"><img src="assets/pet_${k.pass ? 3 : 1}.png" alt="ようせいのピピ"><div>
-      <div class="rank">漢字けんてい 9きゅうに ちょうせん！</div>
-      <div class="small-num">めいじんの へや ${kkRooms()} / 8　もぎしけん さいこう ${best < 0 ? '—' : best + '点'} / 150点${k.pass ? '　<b style="color:var(--pink)">🌸 合かく！</b>' : ''}</div>
-    </div></div>
-    <div class="row"><button class="btn gold" id="kkGo">${k.exam ? 'れんしゅうかいへ（しけんの とちゅう）' : 'れんしゅうかいへ 行く'}</button></div></section>`;
-}
 let KK = null, kkTimer = 0;
 const kkStop = () => { clearInterval(kkTimer); KK = null; };
 const kkBars = n => [0, 1, 2].map(i => `<i class="${n > i ? 'on' : ''}">★</i>`).join('');
 function renderRenshu(){
-  kkStop(); B = null; R = null; DJ = null; BGM.play('dojo');
+  kkStop(); B = null; R = null; BGM.play('dojo');
   const k = kk(), missN = Object.keys(k.miss).length, ex = k.exam;
   $('#app').innerHTML = `
-    <div class="top"><button class="btn small" id="kkBack">◀ マップ</button><div class="area"><ruby>魔法練習会<rt>まほう れんしゅうかい</rt></ruby></div><div class="small-num">漢検9きゅう</div></div>
-    <section class="panel renshu"><div class="dojo-talk"><img src="assets/pet_1.png" alt="ようせいのピピ"><div class="bubble">${ex ? 'しけんが とちゅうだよ。つづきから できるよ！' : missN >= 5 ? 'にがてが たまってきたね。「にがて なおし」を やってみよう！' : kkRooms() >= 8 ? 'ぜんぶの へやが めいじん！ もぎしけんで 合かくを めざそう！' : 'へやを えらんで 10問 れんしゅう！ 8問 正かいで ★が 1つ もらえるよ。'}</div></div></section>
+    <div class="top"><button class="btn small" id="kkBack">◀ マップ</button><div class="area">かん字どうじょう</div><div class="small-num">漢検9きゅう</div></div>
+    <section class="panel renshu"><div class="dojo-talk">${dojoFace()}<div class="bubble">${ex ? 'しけんが とちゅうだよ。つづきから できるよ！' : missN >= 5 ? 'にがてが たまってきたね。「にがて なおし」を やってみよう！' : kkRooms() >= 8 ? 'ぜんぶの へやが めいじん！ もぎしけんで 合かくを めざそう！' : 'へやを えらんで 10問 れんしゅう！ 8問 正かいで ★が 1つ もらえるよ。'}</div></div></section>
     <section class="panel"><h2>れんしゅうの へや</h2>
       <div class="krooms">${KSEC.slice(1).map((r, i) => `<button class="kroom ${(k.room[i + 1] || 0) >= 3 ? 'done' : ''}" data-r="${i + 1}"><img src="assets/item_${r.img}.png" alt=""><span><b>${r.name}</b><small>${r.sub}</small><span class="kst">${kkBars(k.room[i + 1] || 0)}</span></span></button>`).join('')}
         <button class="kroom" data-r="miss" ${missN ? '' : 'disabled'}><img src="assets/weak_1.png" alt=""><span><b>にがて なおし</b><small>${missN ? `まちがえた もんだい ${missN}問` : 'まちがえた もんだいは ないよ'}</small></span></button></div></section>
-    <section class="panel"><h2>もぎしけん</h2>
+    <section class="panel" id="kkExamBox"><h2>もぎしけん</h2>
       <p class="sub" style="font-size:13px">本番と おなじ 8つの もんだいが 出るよ。こたえは さいごに わかるよ。とちゅうで 休んでも だいじょうぶ。</p>
       ${ex ? `<button class="btn gold" id="kkResume">${KEX[ex.k].name}の つづき（${ex.i + 1}問め・のこり ${kkClock(ex.left)}）</button>` : ''}
       <div class="row"><button class="btn ${ex ? '' : 'gold'}" data-ex="mini">ミニ（50点・13分）</button><button class="btn" data-ex="full">本番と おなじ（150点・40分）</button></div>
@@ -3506,18 +3418,18 @@ const kkClock = s => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.max(0, s)
 function kkRoom(r){
   const keys = r === 'miss' ? Object.entries(kk().miss).sort((a, b) => b[1] - a[1]).slice(0, 10).map(x => x[0]) : kkPick(+r, 10);
   KK = {r, keys, i: 0, res: [], busy: false};
-  VOICE.say('h_renshu'); kkFrame(r === 'miss' ? 'にがて なおし' : KSEC[r].name); kkAsk();
+  VOICE.say('h_dojo'); kkFrame(r === 'miss' ? 'にがて なおし' : KSEC[r].name); kkAsk();
 }
 function kkFrame(title){
   $('#app').innerHTML = `<div class="top"><button class="btn small" id="kkQuit">◀ ${KK.ex ? '休む' : 'やめる'}</button><div class="area">${title}</div><div class="small-num" id="kkTime"></div></div>
     <section class="panel" style="padding:10px"><div class="dprog" id="djProg" style="flex-wrap:wrap"></div></section><section class="sheet" id="sheet"></section>`;
-  $('#kkQuit').onclick = () => { SE.tap(); renderRenshu(); };
+  $('#kkQuit').onclick = () => { SE.tap(); if (KK && (KK.r === 'daily' || KK.r === 'free')) { kkStop(); renderMap(); } else renderRenshu(); };
   window.scrollTo(0, 0);
 }
 function kkAsk(){
   if (!KK) return;
   const me = KK, ex = me.ex;
-  if (!ex && me.i >= me.keys.length) return kkRoomEnd();
+  if (!ex && me.i >= me.keys.length) return me.r === 'daily' || me.r === 'free' ? dojoEnd(me) : kkRoomEnd();
   me.busy = false;
   const key = ex ? ex.qs[ex.i].q : me.keys[me.i], q = me.q = kkMake(key), sec = KSEC[q.s];
   if (ex) {
@@ -3564,7 +3476,7 @@ const inkSvg = k => `<svg class="kink" viewBox="0 0 100 100">${k.s.map(s => `<po
 function kkScore(q, ok, hand){
   const k = kk(), key = kkBase(q.key), had = Object.keys(k.miss).find(x => kkBase(x) === key);
   if (ok) {
-    S.total++; stampToday(); track('correct'); if (q.track) track(q.track); if (hand) track('hand'); kmAdd(q.it);
+    S.total++; stampToday(); track('correct'); track('kken'); if (q.track) track(q.track); if (hand) track('hand'); kmAdd(q.it);
     if (had) { if (--k.miss[had] <= 0) delete k.miss[had]; }
   } else { const n = had ? k.miss[had] : 0; if (had) delete k.miss[had]; k.miss[q.key] = Math.min(3, n + 1); logNg(); }
 }
@@ -3597,7 +3509,7 @@ function kkRoomEnd(){
   let star = '';
   if (pass && (k.room[me.r] || 0) < 3) { k.room[me.r] = (k.room[me.r] || 0) + 1; star = k.room[me.r] >= 3 ? 'この へやの めいじんに なった！' : `★が ${k.room[me.r]}つに なった！`; }
   const first = k.day.d !== d || !(k.day.r || []).includes(String(me.r)), shards = first && ok ? 3 : 0, exp = 10 + ok * 5;
-  if (k.day.d !== d) k.day = {d, r: []}; if (first) k.day.r.push(String(me.r));
+  if (k.day.d !== d) k.day = {d, r: []}; if (first) k.day.r.push(String(me.r)); track('kroom');
   S.shards = (S.shards || 0) + shards; const ups = addExp(exp); save();
   BGM.play('fanfare');
   overlay(`<h3>${room ? KSEC[me.r].name : 'にがて なおし'}</h3><p style="font-size:26px">${ok} / ${n} 正かい</p>${room ? `<div class="kst big">${kkBars(k.room[me.r] || 0)}</div>` : ''}
@@ -3617,7 +3529,7 @@ function kkExam(kind){
     k.exam = {k: kind, qs, i: 0, left: E.sec, back: false}; save();
   }
   const ex = k.exam; KK = {ex, busy: false};
-  VOICE.say('h_renshu'); kkFrame(KEX[ex.k].name);
+  VOICE.say('h_dojo'); kkFrame(KEX[ex.k].name);
   const me = KK, show = () => { const t = $('#kkTime'); if (t) t.textContent = 'のこり ' + kkClock(ex.left); };
   show(); clearInterval(kkTimer);
   kkTimer = setInterval(() => { if (KK !== me) return; if (document.hidden) return; ex.left--; show(); if (ex.left % 10 === 0) save(); if (ex.left <= 0) kkExamEnd('じかんに なったよ！'); }, 1000);
@@ -3651,14 +3563,14 @@ function kkExamEnd(msg){
     if (pass && !h.paid) { h.paid = 1; bonus = ex.k === 'full' && !k.pass; if (ex.k === 'full') k.pass = k.pass || h.d; S.shards += bonus ? 30 : 10; }
     save();
     const ng = ex.qs.filter(x => !x.a);
-    $('#app').innerHTML = `<div class="top"><button class="btn small" id="kkBack">◀ れんしゅうかい</button><div class="area">${E.name} けっか</div><div></div></div>
+    $('#app').innerHTML = `<div class="top"><button class="btn small" id="kkBack">◀ どうじょう</button><div class="area">${E.name} けっか</div><div></div></div>
       <section class="panel renshu kcert">${msg ? `<p>${msg}</p>` : ''}${pass ? `<img class="kbust" src="${bustSrc()}" alt="${lookName()}">` : '<img src="assets/pet_1.png" alt="ようせいのピピ" style="width:96px">'}
         ${pass ? '<div class="hanko">ごうかく</div>' : ''}<div class="kpt">${h.p}<small> / ${E.max}点</small></div>
         <p>${pass ? (ex.k === 'full' ? '合かくの 点が とれたよ！ 本番も この ちょうし！' : '合かく！ つぎは 本番と おなじ しけんに ちょうせん！') : `合かくまで あと ${E.pass - h.p}点！ まちがえた ところを れんしゅうしよう。`}</p>
         <p>けいけんち +${exp}　${SHARD_ICON} +${shards}${h.paid ? `　合かく ボーナス ${SHARD_ICON} +${h.paid === 1 && bonus ? (h.paid = 30) : h.paid === 1 ? (h.paid = 10) : h.paid}` : ''}</p></section>
       <section class="panel"><h2>もんだいごとの 点</h2><div class="klog">${KSEC.slice(1).map((r, i) => { const s = i + 1, m = E.num(s) * r.pt, p = sum(s); return `<div><span>${s}　${r.name}</span><b class="${p >= m * .8 ? 'ok' : ''}">${p} / ${m}</b></div>`; }).join('')}</div></section>
       ${ng.length ? `<section class="sheet"><div class="qhead"><span class="tag">まちがえた もんだい ${ng.length}問</span></div>${ng.map(x => { const q = kkMake(x.q); return `<div class="kng"><div class="answer">${x.q[0] === '2' ? q.ansHtml.split('<div')[0] : q.ansHtml}</div>${x.ink && x.ink.s ? `${inkSvg(x.ink)}<button class="btn small" data-fix="${ex.qs.indexOf(x)}">◯にする</button>` : typeof x.ink === 'string' ? `<small>えらんだ：${esc(x.ink)}</small>` : '<small>こたえなし</small>'}${q.s >= 6 ? `<button class="btn small" data-tr="${esc(q.it.target)}">なぞる</button>` : ''}</div>`; }).join('')}<small>「◯にする」は、正しく 書けているのに まちがいに なった ときに、おうちの人と おしてね。</small></section>` : ''}
-      <div class="row"><button class="btn gold" id="kkDone">れんしゅうかいへ</button></div>`;
+      <div class="row"><button class="btn gold" id="kkDone">どうじょうへ</button></div>`;
     const out = () => { SE.tap(); const u = ups.splice(0); u.length ? showLevelUp(u, renderRenshu) : renderRenshu(); };
     $('#kkBack').onclick = $('#kkDone').onclick = out;
     document.querySelectorAll('[data-tr]').forEach(b => b.onclick = () => { SE.tap(); overlay('<div class="row"><button class="btn gold" id="trClose" data-close>とじる</button></div>', () => addTrace(b.dataset.tr, $('#trClose'))); });
@@ -3883,7 +3795,6 @@ function renderMap(){
     </div>
   </section>
   ${coachPanel()}
-  ${kkPanel()}
   ${dailyPanel()}
   ${friendPanel()}
   ${growPanel()}
@@ -3983,7 +3894,7 @@ function renderMap(){
   $('#goRush').onclick = () => { SE.tap(); startRush(); };
   $('#goZukan').onclick = () => { SE.tap(); showZukan(); };
   $('#goCap').onclick = () => { SE.tap(); showCapsule(); };
-  bindDojo(); bindCoach(); $('#kkGo').onclick = () => { SE.tap(); renderRenshu(); };
+  bindDojo(); bindCoach();
   $('#reset').onclick = () => overlay(`<h3>さいしょから？</h3><p>レベルと きろくが ぜんぶ きえます。</p>
     <div class="row"><button class="btn" data-close>やめる</button><button class="btn gold" id="doReset">けす</button></div>`, () => {
       $('#doReset').onclick = () => { S = Object.assign(JSON.parse(JSON.stringify(DEF)), {sound:S.sound, bgm:S.bgm, intro:true}); save(true); closeOv(); renderMap(); };
@@ -4049,21 +3960,32 @@ const QUEST_POOL = [
   {id: 'rush1500', text: 'かん字ラッシュで 1500てん 以上', ev: 'rush1500', goal: 1, reward: {shards: 8}},
   {id: 'cap1', text: 'まほうの カプセルを 1回 まわす', ev: 'capsule', goal: 1, reward: {exp: 80}, needShards: true},
 ];
+// 漢検の べんきょうの おだい（まいにち 1つ かならず 入る）
+const KQUESTS = [
+  {id: 'keiko1', text: 'どうじょうで きょうの けいこを する', ev: 'dojo', goal: 1, reward: {exp: 100}},
+  {id: 'kken15', text: 'どうじょうで 15問 正かい', ev: 'kken', goal: 15, reward: {seed: 1}},
+  {id: 'kroom1', text: 'どうじょうの へやを 1つ れんしゅう', ev: 'kroom', goal: 1, reward: {potion: 1}},
+];
 const ALL_CLEAR_REWARD = {exp: 150, potion: 1, label: 'ボーナスの はこ'};
 const rewardText = r => [r.shards ? `かけら${r.shards}` : '', r.exp ? `EXP ${r.exp}` : '', r.potion ? `キャンディ${r.potion > 1 ? '×' + r.potion : ''}` : '', r.seed ? `シュガー${r.seed > 1 ? '×' + r.seed : ''}` : ''].filter(Boolean).join('＋');
 function seededRand(str){ let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; }
 function ensureDaily(){
   const d = today();
-  if (S.daily && S.daily.date === d) return;
+  const kq = KQUESTS[Math.floor(seededRand('kk' + d)() * KQUESTS.length)];
+  if (S.daily && S.daily.date === d) {   // きょうの ぶんが もう ある とき：まだ はじめていない おだいを 1つだけ 漢検に かえる
+    const qs = S.daily.quests, i = qs.some(q => KQUESTS.some(x => x.id === q.id)) || S.daily.bonus ? -1 : qs.map(q => !q.prog && !q.claimed).lastIndexOf(true);
+    if (i >= 0) { qs[i] = {id: S.dojo.days[d] == null ? kq.id : 'kken15', prog: 0, claimed: false}; save(); }
+    return;
+  }
   const rnd = seededRand(d), hasWeak = Object.keys(S.weak).length >= 3;
   const pool = QUEST_POOL.filter(q => (!q.needWeak || hasWeak) && (!q.needShards || (S.shards || 0) >= CAP_COST));
   const kakiQ = pool.filter(q => q.kaki), other = pool.filter(q => !q.kaki);
   const pick = arr => arr.splice(Math.floor(rnd() * arr.length), 1)[0];
-  const qs = [pick(kakiQ), pick(other), pick(other)];   // かきのクエストは毎日かならず1つ
+  const qs = [kq, pick(kakiQ), pick(other)];   // かきのクエストは毎日かならず1つ
   S.daily = {date: d, quests: qs.map(q => ({id: q.id, prog: 0, claimed: false})), bonus: false};
   save();
 }
-const questDef = id => QUEST_POOL.find(q => q.id === id);
+const questDef = id => QUEST_POOL.concat(KQUESTS).find(q => q.id === id);
 // ゲームの中のできごとをクエストに数える
 function track(ev, n = 1){
   ensureDaily();
@@ -4117,22 +4039,22 @@ function dailyPanel(){
   const cells = []; for (let i = 0; i < first; i++) cells.push('<i></i>');
   for (let k = 1; k <= days; k++) { const key = ymd(new Date(y, m, k)); cells.push(`<i class="${S.stamps[key] ? 'st' : ''} ${S.dojo.days[key] != null ? 'dj' : ''} ${k === d.getDate() ? 'td' : ''}">${S.stamps[key] ? '' : k}</i>`); }
   return `<section class="panel daily">
-    <h2>きょうの ぼうけん と かん字どうじょう</h2>
+    <h2>きょうの ぼうけん</h2>
     <div class="dq">${dojoCard()}
-      <div class="calh">きょうの ぼうけん（3つ）</div>
+      <div class="calh">きょうの おだい（3つ）</div>
       ${qs.map((q, i) => { const def = questDef(q.id), done = q.prog >= def.goal;
       return `<div class="quest ${q.claimed ? 'claimed' : done ? 'done' : ''}">
         <div class="qt"><span>${def.text}</span><span class="qr">${rewardText(def.reward)}</span></div>
         <div class="qrow"><div class="bar"><i style="width:${q.prog / def.goal * 100}%"></i></div><span class="small-num">${q.prog}/${def.goal}</span>
         ${q.claimed ? '<span class="qok">受け取りずみ</span>' : done ? `<button class="btn small gold qclaim" data-i="${i}">受け取る</button>` : ''}</div></div>`; }).join('')}
-      <div class="quest bonus ${S.daily.bonus ? 'claimed' : ''}"><div class="qt"><span>ぼうけん 3つ ぜんぶ達成で ${ALL_CLEAR_REWARD.label}</span><span class="qr">${rewardText(ALL_CLEAR_REWARD)}</span></div>
+      <div class="quest bonus ${S.daily.bonus ? 'claimed' : ''}"><div class="qt"><span>おだい 3つ ぜんぶ達成で ${ALL_CLEAR_REWARD.label}</span><span class="qr">${rewardText(ALL_CLEAR_REWARD)}</span></div>
         <div class="qrow">${S.daily.bonus ? '<span class="qok">受け取りずみ</span>' : allDone ? '<button class="btn small gold" id="bonusClaim">はこを あける</button>' : `<span class="small-num">${qs.filter(q => q.claimed).length}/3</span>`}</div></div>
     </div>
     <div class="dinfo">
       <div class="itemsrow">もちもの：${Object.entries(ITEMS_INFO).map(([k, v]) => `<span class="itm" title="${v.desc}"><i class="ico">${v.icon}</i>${v.name}×${S.items[k]}</span>`).join('')}</div>
       <div class="small-num">ログイン ${S.login.streak || 0}日れんぞく・べんきょう ${studyStreak()}日れんぞく</div>
     </div>
-    <div class="cal"><div class="calh">${m + 1}月のがんばりカレンダー${dojoOpen() ? '（ハート = べんきょうした日、⛩ = どうじょうの 日）' : ''}</div><div class="calg">${['日','月','火','水','木','金','土'].map(w => `<b>${w}</b>`).join('')}${cells.join('')}</div></div>
+    <div class="cal"><div class="calh">${m + 1}月のがんばりカレンダー（ハート = べんきょうした日、⛩ = どうじょうの 日）</div><div class="calg">${['日','月','火','水','木','金','土'].map(w => `<b>${w}</b>`).join('')}${cells.join('')}</div></div>
   </section>`;
 }
 function bindDaily(){
@@ -5436,7 +5358,7 @@ function dbgUnlockAll(lv){
   FRIENDS.forEach(f => { if (!f.luna) S.met[f.id] = true; S.bond[f.id] = Math.max(S.bond[f.id] || 0, fNeed(FMAX)); (FSK[f.id] || []).forEach(k => { (S.fKnown || (S.fKnown = {}))[f.id + '.' + k.id] = 1; }); });
   KANJI_POOL.forEach(c => { S.km[c] = Math.max(S.km[c] || 0, 10); });
   if (!Object.keys(S.weak).length) ALL.slice(0, 6).forEach(it => { S.weak[it.id] = 1; });   // にがて ふくしゅうも ためせるように
-  S.dojo.open = true; S.rushBest = Math.max(S.rushBest || 0, 30);
+  S.rushBest = Math.max(S.rushBest || 0, 30);
   S.dbgAll = true;
   save();
 }
