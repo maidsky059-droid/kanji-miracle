@@ -1399,7 +1399,7 @@ LOOK.split(',').forEach(s => { const [k, ...v] = [...s]; LOOKMAP[k] = [...new Se
 const CHAPTERS = [
  {id:'c0', name:'はじまりの ふくしゅう', key:[0, 0], sky:['#7fc6ff','#ffd6f0'], stages:[
   {area:'はじまりの公園', art:'c01', bg:'bgC4', mons:[['いたずらスライム','slime'],['かげおばけ','ghost'],['いじわるハト','bat'],['ブランコおばけ','ghost'],['ピエロのケラケラ','king']]}]},
- {id:'c6', name:'1学期の かん字', key:[4, 2], sky:['#9fe0ff','#fff3c4'], stages:[
+ {id:'c6', name:'なかまを さがす たび', key:[4, 2], sky:['#9fe0ff','#fff3c4'], stages:[
   {area:'がっこうの こうてい', art:'c61', bg:'bgD1', mons:[['いたずらチョーク','mush'],['ランドセルおばけ','ghost'],['こくばんけしスライム','slime'],['ボールコウモリ','bat'],['チャイムのまおうガランゴロン','golem']]},
   {area:'たんぽぽの のはら', art:'c62', bg:'bgD2', mons:[['いたずらテントウムシ','bat'],['わたげおばけ','ghost'],['ころころダンゴムシ','slime'],['いじわるチョウチョ','bat'],['カマキリの王カマキング','dragon']]}]},
  {id:'c1', name:'ニャーゴ', key:[2, -4], sky:['#ffb3d9','#ffe9a8'], stages:[
@@ -1417,7 +1417,7 @@ const CHAPTERS = [
  {id:'c7', name:'かさこじぞう', key:[1, 4], sky:['#c8d8ff','#ffffff'], stages:[
   {area:'ゆきの むら', art:'c71', bg:'bgD3', mons:[['ゆきうさぎスライム','slime'],['つららおばけ','ghost'],['いたずらキツネ','mush'],['からかさおばけ','mush'],['ゆきおにオニユキ','golem']]},
   {area:'いわやまの たに', art:'c72', bg:'bgD4', mons:[['いわスライム','slime'],['どうくつコウモリ','bat'],['いたずらカワウソ','mush'],['ヤマアラシ','mush'],['いわのきょじんゴロンダ','golem']]}]},
- {id:'c8', name:'3学期の かん字', key:[3, 6], sky:['#a8e0ff','#fff0c8'], stages:[
+ {id:'c8', name:'お城へ つづく 道', key:[3, 6], sky:['#a8e0ff','#fff0c8'], stages:[
   {area:'ひろい そうげん', art:'c81', bg:'bgE1', mons:[['わたげヒツジスライム','slime'],['つむじかぜおばけ','ghost'],['いたずらプレーリードッグ','mush'],['ゆみやネズミ','mush'],['あばれ馬クロイカヅチ','dragon']]},
   {area:'でんしゃの はしる 町', art:'c82', bg:'bgE2', mons:[['きっぷスライム','slime'],['でんせんコウモリ','bat'],['いたずらブリキロボ','golem'],['まいごの ふうせんおばけ','ghost'],['あばれでんしゃデンシャラス','golem']]}]},
  {id:'c5', name:'なかまに なる ことば', key:[-5, 12], sky:['#3a1f66','#8a5ab8'], stages:[
@@ -1468,13 +1468,15 @@ for (const [sid, txt] of Object.entries(RAW)) {
   });
 }
 const KANJI_POOL = [...new Set(ALL.flatMap(it => [...it.target]).filter(c => /[一-鿿]/.test(c)))];
-// 章の問題をステージに分ける（ドリルの順番のまま）
+// 2年生で ならう 160字。ステージの もんだいは、どこでも この ぜんぶから ランダムに 出る
+const G2 = new Set('引羽雲園遠何科夏家歌画回会海絵外角楽活間丸岩顔汽記帰弓牛魚京強教近兄形計元言原戸古午後語工公広交光考行高黄合谷国黒今才細作算止市矢姉思紙寺自時室社弱首秋週春書少場色食心新親図数西声星晴切雪船線前組走多太体台地池知茶昼長鳥朝直通弟店点電刀冬当東答頭同道読内南肉馬売買麦半番父風分聞米歩母方北毎妹万明鳴毛門夜野友用曜来里理話');
+const g2Of = it => [...new Set(it.target)].filter(c => G2.has(c));
+const G2_ITEMS = ALL.filter(it => g2Of(it).length);
 const STAGE_LIST = [];
 CHAPTERS.forEach((ch, ci) => {
-  const items = ITEMS[ch.id], per = Math.ceil(items.length / ch.stages.length);
   ch.stages.forEach((st, si) => {
     Object.assign(st, {id: ch.id + '-' + (si + 1), ch, ci, si, name: ch.name, sky: ch.sky,
-      items: items.slice(si * per, (si + 1) * per), diff: ci > 8 ? 7.5 + (ci - 9) * .6 + si * .4 : ci * .9 + si * .5, key: [ch.key[0] + si * 2, ch.key[1] + si * 4]});
+      diff: ci > 8 ? 7.5 + (ci - 9) * .6 + si * .4 : ci * .9 + si * .5, key: [ch.key[0] + si * 2, ch.key[1] + si * 4]});
     STAGE_LIST.push(st);
   });
 });
@@ -2902,12 +2904,11 @@ function showStickers(){
 // ===== ミニゲーム「かん字ラッシュ」（60びょう）=====
 let R = null;
 function startRush(){
-  const open = CHAPTERS.filter((ch, i) => i === 0 || ch.stages.some(st => S.cleared[st.id]) || CHAPTERS[i - 1].stages.every(st => S.cleared[st.id]));
-  const items = ALL.filter(it => open.some(ch => ch.id === it.sid));
+  const items = G2_ITEMS;
   R = {items, score: 0, combo: 0, maxCombo: 0, ok: 0, ng: 0, end: Date.now() + 60000, timer: null, last: []};
   B = null; BGM.play('b_c3-2');
   $('#app').innerHTML = `
-    <div class="top"><button class="btn small" id="rBack">◀ やめる</button><div class="area">かん字ラッシュ（${open.length}しょう ぶんの もんだい）</div><div></div></div>
+    <div class="top"><button class="btn small" id="rBack">◀ やめる</button><div class="area">かん字ラッシュ（2年生の かん字 ぜんぶ）</div><div></div></div>
     <section class="panel">
       <div class="rush-top"><span>スコア <span class="rush-score" id="rScore">0</span></span><span id="rTime">60びょう</span></div>
       <div class="bar rush-time"><i id="rBar" style="width:100%"></i></div>
@@ -3930,7 +3931,7 @@ function renderMap(){
           return `<button class="stage ${locked ? 'locked' : ''}" data-s="${st.id}" ${locked ? 'disabled' : ''}>
             <img src="${monSrc(st, st.mons.length - 1)}" alt="${locked ? '？？？' : boss[0]}">
             <div style="min-width:0"><div class="nm">${st.ci}-${si + 1}　${st.area}</div>
-            <div class="meta">${locked ? locked : `${st.items.length}問・ボス ${S.cleared[st.id] && !boss[3] ? boss[0] + '？ <small>（ほかの ボスが くることも）</small>' : boss[0]}`}
+            <div class="meta">${locked ? locked : `ボス ${S.cleared[st.id] && !boss[3] ? boss[0] + '？ <small>（ほかの ボスが くることも）</small>' : boss[0]}`}
             ${S.cleared[st.id] ? `<span class="clear">★クリア${S.cleared[st.id] > 1 ? '×' + S.cleared[st.id] : ''}</span>` : ''}</div></div></button>`;
         }).join('')}</div></div>`;
     }).join('')}
@@ -4276,7 +4277,7 @@ function startStage(sid){
   if (/^c(9|1[0-2])-/.test(sid) && !S.part2) { S.part2 = true; save(); return showPart2Intro(() => startStage(sid)); }
   if (/^c1[3-5]-/.test(sid) && !S.part3) { S.part3 = true; save(); return showPart3Intro(() => startStage(sid)); }
   const st = sid === 'weak' ? WEAK_STAGE : STAGE_LIST.find(s => s.id === sid);
-  const items = sid === 'weak' ? ALL.filter(a => S.weak[a.id]) : st.items;
+  const items = sid === 'weak' ? ALL.filter(a => S.weak[a.id]) : G2_ITEMS;
   if (!items.length) return;
   const idx = st.diff;
   B = {st, sid, art: st.art, idx, items, mi: 0, line: makeLineup(st), heroHp: maxHpOf(S.lv), mp: maxMpOf(S.lv), streak: 0, correct: 0, wrong: 0, busy: false, power: 1, makeup: true,
@@ -4300,7 +4301,21 @@ function spawn(){
   B.mon.hp = B.mon.max;
   B.charging = 0; B.broken = 0; B.qn = 0;
 }
-// もんだいを まんべんなく 出す：
+// ステージの もんだい：2年生の 160字を カードのように よく まぜて、上から 1字ずつ つかう（S.deck。ステージが かわっても つづきから）
+// ぜんぶの 字が 出るまで おなじ 字は えらばれないので、ランダムでも かたよらない
+function drawG2(cnt, recentK){
+  const tot = it => cnt(it)[0] + cnt(it)[1];
+  let deck = [...(S.deck || '')].filter(c => G2.has(c));
+  if (!deck.length) deck = shuffle([...G2]);
+  const c = deck.find(x => !recentK.has(x)) || deck[0], left = new Set(deck);
+  let pool = G2_ITEMS.filter(it => it.target.includes(c));
+  const fresh = pool.filter(it => !kanjiOf(it).some(k => recentK.has(k))); if (fresh.length) pool = fresh;
+  const clean = pool.filter(it => g2Of(it).every(k => left.has(k))); if (clean.length) pool = clean;
+  const min = Math.min(...pool.map(tot)), it = pick(pool.filter(x => tot(x) === min));
+  S.deck = deck.filter(k => !it.target.includes(k)).join('');
+  return it;
+}
+// にがて ふくしゅうの もんだいを まんべんなく 出す：
 // ・これまでに 出た 回数を おぼえておき、いちばん 少ない もんだいから 出す（なんどあそんでも ぜんぶ 出る）
 // ・さいきん 出た 漢字と 同じ 漢字の もんだいは しばらく 出さない
 // ・「まぜる」では もんだいごとに よみ と かき を かわりばんこに（かき 多め）
@@ -4309,12 +4324,16 @@ function nextItem(){
   const seen = S.seen || (S.seen = {}), cnt = it => seen[it.id] || [0, 0], tot = it => cnt(it)[0] + cnt(it)[1];
   const recent = B.recent || (B.recent = []);
   const recentK = new Set(recent.slice(-4).flatMap(kanjiOf));
+  let it;
+  if (B.sid !== 'weak') it = drawG2(cnt, recentK);
+  else {
   const last = recent.slice(-Math.min(B.items.length - 1, 6));
   let pool = B.items.filter(it => !last.includes(it) && !kanjiOf(it).some(c => recentK.has(c)));
   if (!pool.length) pool = B.items.filter(it => it !== recent[recent.length - 1]);
   if (!pool.length) pool = B.items;
   const min = Math.min(...pool.map(tot));
-  const it = pick(pool.filter(x => tot(x) === min));
+  it = pick(pool.filter(x => tot(x) === min));
+  }
   recent.push(it);
   const [y, k] = cnt(it);
   const kind = B.mon && B.mon.barrier > 0 && S.mode !== 'yomi' ? 'kaki' : S.mode !== 'mix' ? S.mode : !y && !k ? (Math.random() < .7 ? 'kaki' : 'yomi') : k <= y * 2 ? 'kaki' : 'yomi';
