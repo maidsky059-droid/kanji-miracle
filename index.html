@@ -4916,7 +4916,7 @@ const PART_SCENE = {
     {html: imgTag('blanche_1', 'petbig'), who: 'ブランシュ', text: 'とうとう ここまで 来るのね…。いいわ、まっしろな くにで まっているわ。'}],
 };
 function partScene(sid, then){
-  if (!PART_SCENE[sid] || S.cleared[sid]) return then();
+  if (!PART_SCENE[sid] || (S.cleared[sid] && !DBG)) return then();
   BGM.play('omen'); showScene(PART_SCENE[sid](), then);
 }
 function showBlancheTransform(then){
@@ -5003,6 +5003,7 @@ function dbgUnlockAll(lv){
   KANJI_POOL.forEach(c => { S.km[c] = Math.max(S.km[c] || 0, 10); });
   if (!Object.keys(S.weak).length) ALL.slice(0, 6).forEach(it => { S.weak[it.id] = 1; });   // にがて ふくしゅうも ためせるように
   S.dojo.open = true; S.rushBest = Math.max(S.rushBest || 0, 30);
+  S.dbgAll = true;
   save();
 }
 function dbgPanel(){
@@ -5011,6 +5012,8 @@ function dbgPanel(){
     <div style="display:grid;gap:8px;margin:10px 0">
       <label>レベル <input id="dbgLv" type="number" min="1" max="99" value="${S.lv}" style="width:5em;font-size:1em"> <button class="btn small" id="dbgLvGo">セット</button></label>
       <label>なかまの レベル <input id="dbgFLv" type="number" min="1" max="20" value="1" style="width:5em;font-size:1em"> <button class="btn small" id="dbgFLvGo">ぜんいん セット</button></label>
+      <label>ステージ <select id="dbgSt" style="font-size:1em;max-width:15em">${STAGE_LIST.map(st => `<option value="${st.id}" ${st.id === 'c9-1' ? 'selected' : ''}>${st.ci}-${st.si + 1} ${st.area}</option>`).join('')}</select></label>
+      <div><button class="btn small" id="dbgGo">はじめから</button> <button class="btn small" id="dbgBoss">ボスから</button> <button class="btn small" id="dbgStory">おはなしを みる</button></div>
       <button class="btn" id="dbgAll">ぜんぶ ひらく（Lv50・全ステージ・アイテム・シール・なかま）</button>
       <button class="btn" id="dbgItems">アイテム・かけら を 99に</button>
       <button class="btn" id="dbgGp">ほしのちから を もどす</button>
@@ -5019,6 +5022,17 @@ function dbgPanel(){
     </div>
     <button class="btn small" data-close>とじる</button>`, () => {
     const done = msg => { closeOv(); toast(msg); B ? null : renderMap(); };
+    const jump = boss => {
+      const sid = $('#dbgSt').value; closeOv(); if (sid === 'c9-1' && !boss) S.part2 = false; else S.part2 = true; startStage(sid);
+      if (!boss || !B) return;
+      const k = B.line.findIndex(m => m[3] && m[3].noir); B.mi = k >= 0 ? k : B.line.length - 1; spawn(); renderBattle();
+    };
+    $('#dbgGo').onclick = () => jump(false); $('#dbgBoss').onclick = () => jump(true);
+    $('#dbgStory').onclick = () => {
+      const sid = $('#dbgSt').value, end = () => { B = null; renderMap(); };
+      const f = sid === 'c9-1' ? showPart2Intro : PART_SCENE[sid] ? t => showScene(PART_SCENE[sid](), t) : sid === 'c12-3' ? t => showBlancheTransform(() => showBlancheEnding(t)) : sid === 'c5-2' ? t => showNoirTransform(() => showNoirPower(() => showEnding(t))) : null;
+      if (!f) return toast('この ステージには おはなしが ないよ'); closeOv(); f(end);
+    };
     $('#dbgLvGo').onclick = () => { const v = Math.max(1, Math.min(99, parseInt($('#dbgLv').value) || 1)); S.lv = v; S.exp = 0; save(); done('Lv ' + v + ' に した'); };
     $('#dbgFLvGo').onclick = () => { const v = Math.max(1, Math.min(FMAX, parseInt($('#dbgFLv').value) || 1)); S.fKnown = {}; S.fNews = []; FRIENDS.forEach(f => { S.bond[f.id] = fNeed(v); (FSK[f.id] || []).forEach(k => { if (k.lv <= v) S.fKnown[f.id + '.' + k.id] = 1; }); }); save(); done('なかまを Lv' + v + ' に した'); };
     $('#dbgAll').onclick = () => { dbgUnlockAll(Math.max(50, S.lv)); done('ぜんぶ ひらいた'); };
@@ -5044,6 +5058,8 @@ function dbgPanel(){
   });
   if (!DBG) return;
   if (sessionStorage.getItem('kmDebugNew')) { sessionStorage.removeItem('kmDebugNew'); dbgUnlockAll(50); }
+  // まえに ぜんぶ ひらいた デバッグ用 セーブなら、あとから ふえた ステージ・シール・なかまも じどうで ひらく
+  else if ((S.dbgAll || S.cleared['c5-2']) && (!S.dbgAll || STAGE_LIST.some(st => !S.cleared[st.id]))) dbgUnlockAll(S.lv);
   const b = document.createElement('button');
   b.textContent = '🛠 DEBUG'; b.id = 'dbgBtn';
   b.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:9;background:#c0392b;color:#fff;border:2px solid #fff;border-radius:8px;padding:4px 8px;font-size:12px;font-weight:bold;opacity:.85';
