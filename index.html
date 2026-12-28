@@ -67,6 +67,10 @@ h1 small{display:block;font-size:.5em;color:var(--gold);text-shadow:1px 1px 0 #0
 .stage .clear{color:var(--gold)}
 .stage.weak{border-color:var(--red)}
 .chapter{display:flex;flex-direction:column;gap:8px}
+.story .petbig[src*="blanche_"]{width:min(62vw,270px);height:min(62vw,270px)}
+.part2{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 14px;border-radius:14px;color:#24345e;background:linear-gradient(110deg,#fff,#d6ecff 45%,#ecdcff 75%,#fff4d0);border:2px solid #fff}
+.part2 img{width:92px;height:92px;padding:4px;border-radius:12px;background:radial-gradient(circle,#5a6ad0,#1c2452);object-fit:contain;image-rendering:pixelated;flex:none}.part2 b,.part2 span,.part2 small{display:block}.part2 b{font-size:13px}.part2 span{font-size:19px;font-weight:bold}.part2 small{font-size:12px}
+.whiteout{position:absolute;inset:0;z-index:8;background:#fff;pointer-events:none;animation:whiteout 1.9s ease-out both}@keyframes whiteout{0%{opacity:0}20%,45%{opacity:1}100%{opacity:0}}
 .chname{display:flex;justify-content:space-between;gap:8px;font-size:15px;color:var(--text);border-bottom:1px dashed var(--line);padding-bottom:4px}
 .chprog{color:var(--gold);font-variant-numeric:tabular-nums}
 .stage.locked{opacity:.55;cursor:default}
@@ -960,7 +964,247 @@ c8:`白い {羽|はね}を ひろう。
 {友|ゆう}じんに 会う。
 山の {里|さと}。
 {理科|りか}の 時間。
-{理|り}ゆうを 話す。`
+{理|り}ゆうを 話す。`,
+c9:`{海|うみ}べで 貝を ひろう。
+{日光|にっこう}を あびる。
+{小声|こごえ}で ささやく。
+{夏|なつ}まつりに 行く。
+{買|か}いものに 行く。
+{風|かぜ}が ふいて すずしい。
+{南国|なんごく}の くだもの。
+{歩道|ほどう}の はしを すすむ。
+{市長|しちょう}さんの お話。
+{水曜日|すいようび}に およぐ。
+{人形|にんぎょう}と あそぶ。
+{昼食|ちゅうしょく}の 時間。
+{半日|はんにち} あそぶ。
+{茶|ちゃ}わんに ごはんを よそう。
+{麦|むぎ}わらぼうしを かぶる。
+{黄金|おうごん}に かがやく メダル。
+{高|たか}い なみが くる。
+{友人|ゆうじん}と 出かける。
+{弟|おとうと}と すなで あそぶ。
+{妹|いもうと}が わらう。
+{魚|さかな}が およぐ。
+{人魚|にんぎょ}ひめの お話。
+{海外|かいがい}に すむ 人。
+{広|ひろ}い 海を およぐ。
+{細長|ほそなが}い 貝がら。
+{同|おな}じ 色の 貝。
+{黒|くろ}い すみを はく タコ。
+{角|つの}の ある クジラ。
+{岩|いわ}の かげに かくれる。
+{多|おお}くの 生きものが いる。
+{体|からだ}を まるめる。
+{頭上|ずじょう}に 気を つける。
+{光線|こうせん}が とどく。
+{野生|やせい}の イルカ。
+{食|た}べものを さがす。
+{強|つよ}い なみが くる。
+{弱|よわ}い 生きものを まもる。
+{親子|おやこ}の クジラ。
+カメが {首|くび}を のばす。
+{丸|まる}い あわが うかぶ。
+{船|ふね}が みなとに つく。
+{船長|せんちょう}さんの ぼうし。
+{船室|せんしつ}に 入る。
+{古|ふる}い たからばこ。
+{南西|なんせい}へ すすむ。
+{北東|ほくとう}の ほうを 見る。
+{風船|ふうせん}を ふくらます。
+{東|ひがし}の 空が あかるい。
+{方角|ほうがく}を しらべる。
+かざって ある {刀|かたな}。
+{万年|まんねん}ひつで 書く。
+{百万|ひゃくまん}円の たから。
+{戸口|とぐち}に 立つ。
+おしろの {門|もん}を くぐる。
+{夜空|よぞら}に 花火が 上がる。
+{明|あか}るい ランプ。
+友だちに {会|あ}う。
+名まえを {記入|きにゅう}する。
+{通行|つうこう}どめの かんばん。
+{引|ひ}き出しを あける。`,
+c10:`{牛|うし}の むれが いる。
+{馬|うま}が かける。
+{子馬|こうま}が 生まれる。
+犬の {鳴|な}き声が する。
+{鳥|とり}が とび立つ。
+{野原|のはら}を かける。
+{遠|とお}くを 見る。
+{親鳥|おやどり}が えさを はこぶ。
+{走|はし}るのが はやい。
+{毛|け}が ふさふさの ライオン。
+{王国|おうこく}の おしろ。
+{番人|ばんにん}が 見はる。
+{水場|みずば}に あつまる。
+{大地|だいち}を ふみしめる。
+どうぶつ{園|えん}の 地図。
+{夕食|ゆうしょく}の じゅんび。
+ゾウの {長|なが}い はな。
+{太|ふと}い 足。
+{少|すこ}し 休む。
+{外|そと}に 出る。
+{谷川|たにがわ}の つめたい 水。
+{岩山|いわやま}を のぼる。
+{首長|くびなが}りゅうの ほね。
+{原|はら}っぱに ねころぶ。
+{形|かたち}を くらべる。
+{図形|ずけい}を かく。
+長さを {計|はか}る。
+{合計|ごうけい}は 十こ。
+{台|だい}の 上に 立つ。
+{肉食|にくしょく}の きょうりゅう。
+{牛肉|ぎゅうにく}を やく。
+{草食|そうしょく}の どうぶつ。
+{名前|なまえ}を よぶ。
+{前足|まえあし}で つかむ。
+{後|うし}ろを ふりむく。
+{後半|こうはん}が はじまる。
+{用心|ようじん}して すすむ。
+{点|てん}を 三つ うつ。
+{何回|なんかい}も ためす。
+{高原|こうげん}の さわやかな 空気。
+{門番|もんばん}が 立って いる。
+{寺|てら}の にわを 見る。
+こまかい {細工|さいく}を する。
+{木工|もっこう}の どうぐ。
+ブロックを {組|く}み立てる。
+赤{組|ぐみ}が かつ。
+{直前|ちょくぜん}に 気づく。
+雨で {中止|ちゅうし}に なる。
+{合図|あいず}を おくる。
+{近道|ちかみち}を する。
+{道|みち}に まよう。
+{行|い}き先を きめる。
+友だちが {来|く}る。
+{思|おも}い出を 話す。
+{考|かんが}えごとを する。
+{知|し}らない 花。
+やりかたを {教|おし}える。
+{答|こた}えを たしかめる。
+{回答|かいとう}を おくる。
+{雨雲|あまぐも}が ひろがる。`,
+c11:`{電池|でんち}を 入れる。
+{光|ひかり}の はやさ。
+{科学|かがく}の 本。
+{工作|こうさく}で はこを つくる。
+{工場|こうじょう}を 見学する。
+{作文|さくぶん}を 書く。
+{新|あたら}しい ロケット。
+{新聞|しんぶん}が とどく。
+{電線|でんせん}に すずめが とまる。
+{計算|けいさん}を する。
+{数字|すうじ}を ならべる。
+{人数|にんずう}を たしかめる。
+{時間|じかん}を まもる。
+{時計|とけい}の はりが うごく。
+{車内|しゃない}は しずか。
+{社会|しゃかい}の べんきょう。
+{自力|じりき}で すすむ。
+ロケットに {点火|てんか}する。
+{音声|おんせい}が ながれる。
+{地上|ちじょう}に もどる。
+{夜|よる}は しずかだ。
+{今夜|こんや}は 月が きれい。
+{売店|ばいてん}で おだんごを えらぶ。
+{新米|しんまい}を たく。
+{里山|さとやま}を 歩く。
+{帰国|きこく}する 日。
+{冬空|ふゆぞら}を 見上げる。
+{秋風|あきかぜ}が ふく。
+{雪|ゆき}だるまを つくる。
+{白米|はくまい}を たべる。
+{兄|あに}と 出かける。
+{父母|ふぼ}と くらす。
+{母|はは}の 日の カーネーション。
+{父|ちち}の 日の プレゼント。
+{姉|あね}に 本を かりる。
+{家|いえ}で まつ。
+王さまの {家来|けらい}。
+{毎月|まいつき} 本を かりる。
+{毎週|まいしゅう} あつまる。
+{歌声|うたごえ}が 聞こえる。
+{星空|ほしぞら}を 見上げる。
+{星|ほし}に ねがう。
+{火星|かせい}へ 行く。
+{土星|どせい}の わっか。
+{点線|てんせん}を なぞる。
+{白線|はくせん}の うちがわ。
+{朝日|あさひ}が のぼる。
+{晴天|せいてん}が つづく。
+{雲|くも}の 上を とぶ。
+{春風|はるかぜ}が ふく。
+{楽|たの}しい たび。
+{長方形|ちょうほうけい}の はこ。
+{正方形|せいほうけい}の タイル。
+大会に {出場|しゅつじょう}する。
+{前方|ぜんぽう}に 星が 見える。
+{後方|こうほう}を たしかめる。
+{空間|くうかん}が ひろがる。
+{手作|てづく}りの おかし。
+{心|こころ}が おどる。
+{歌手|かしゅ}に なりたい。`,
+c12:`{紙|かみ}ひこうきを とばす。
+何も 書いて いない {白紙|はくし}。
+{色紙|いろがみ}で つるを おる。
+しゅうじで {半紙|はんし}に 書く。
+{画家|がか}の アトリエ。
+{絵本|えほん}を よむ。
+{直角|ちょっかく}に まげる。
+{多少|たしょう} まちがえても いい。
+{切手|きって}を はる。
+{地名|ちめい}を しらべる。
+{市町村|しちょうそん}の 名まえ。
+{国語|こくご}の じゅぎょう。
+{国歌|こっか}が ながれる。
+{読書|どくしょ}の 秋。
+{書|か}き方を ならう。
+{朝顔|あさがお}の たね。
+{教室|きょうしつ}に 入る。
+{教会|きょうかい}の かね。
+虫の {羽音|はおと}が する。
+{用紙|ようし}を くばる。
+{同時|どうじ}に うごく。
+{顔|かお}が うつる。
+{分|わ}かれ道に 出る。
+{回|まわ}り道を する。
+はこの {内外|ないがい}を しらべる。
+三時に {外出|がいしゅつ}する。
+{人間|にんげん}の すがた。
+本の {間|あいだ}に はさむ。
+{強風|きょうふう}が ふきあれる。
+{弱点|じゃくてん}を 見つける。
+{頭|あたま}を つかう。
+テレビの {番組|ばんぐみ}。
+{当日|とうじつ}の もちもの。
+{本当|ほんとう}の すがた。
+{何|なに}が 見えるかな。
+{何人|なんにん} いるかな。
+{話|はなし}を する。
+{聞|き}き耳を 立てる。
+{活力|かつりょく}が わく。
+{広場|ひろば}に 出る。
+{万国|ばんこく}の はた。
+やさしい {言|こと}ばを おくる。
+思い出を {語|かた}る。
+{親友|しんゆう}に なる。
+{才|さい}のうが ある。
+{本心|ほんしん}を うちあける。
+{思|おも}いを つたえる。
+みんなで {歌|うた}う。
+さくらの さく {春|はる}。
+{今年|ことし}の もくひょう。
+なかよしの {姉妹|しまい}。
+{夜明|よあ}けを まつ。
+{上京|じょうきょう}する 日。
+{高台|たかだい}に のぼる。
+うんどう{会|かい}が はじまる。
+{前|まえ}へ すすむ。
+{元|もと}の 場しょに もどす。
+{大声|おおごえ}で よぶ。
+{新年|しんねん}を いわう。
+二本の 線が {交|まじ}わる。`
 };
 
 // まちがえやすい形の漢字（書きの選択肢に使う）
@@ -997,6 +1241,23 @@ const CHAPTERS = [
  {id:'c5', name:'なかまに なる ことば', key:[-5, 12], sky:['#3a1f66','#8a5ab8'], stages:[
   {area:'四季の花園', art:'c51', bg:'bgC1', mons:[['いたずらハチ','bat'],['おひさまスライム','slime'],['おちばおばけ','ghost'],['ライバル・ルナ','rival','rival_4_l',{rival:5}],['ゆきひめフブキ','golem']]},
   {area:'やみのお城', art:'c52', bg:'bgC2', mons:[['かげスライム','slime','c52_1'],['つかいまコウモリ','bat','c52_2'],['まっくろきし','golem','c52_4'],['やみのまじょノワール','dragon','c52_5',{noir:1}],['ほんきのまじょノワール','dragon','noir_2',{noir:2}],['ダークエンジェル・ルナ','dragon','rival_boss',{rival:6}]]}]},
+ // ---- 第2部 ブランシュ編 ----
+ {id:'c9', name:'青い 海の ことば', part:2, key:[2, 2], sky:['#6fd0ff','#d8fbff'], stages:[
+  {area:'ひかる すなはま', art:'c91', bg:'bgF1', mons:[['スイカスライム','slime'],['いじわるヤドカリ','mush'],['うきわおばけ','ghost'],['いたずらカモメ','bat'],['カニの王さまカニキング','king']]},
+  {area:'さんごの 海', art:'c92', bg:'bgF2', mons:[['くらげスライム','slime'],['いたずらフグ','mush'],['わかめおばけ','ghost'],['ひらひらマンタ','bat'],['海りゅうシードラン','dragon']]},
+  {area:'しずんだ たからぶね', art:'c93', bg:'bgF3', mons:[['きんかスライム','slime'],['かいぞくネズミ','mush'],['いかりおばけ','ghost'],['ヤリイカへいたい','golem'],['キャプテン・ザブーン','ghost']]}]},
+ {id:'c10', name:'どうぶつの くにの ことば', part:2, key:[0, 4], sky:['#ffc27a','#fff0c0'], stages:[
+  {area:'サバンナの 大地', art:'c101', bg:'bgF4', mons:[['サボテンスライム','slime'],['いたずらミーアキャット','mush'],['すなあらしおばけ','ghost'],['おしゃべりオウム','bat'],['ゾウの王さまドスドスゾウ','golem']]},
+  {area:'きょうりゅうの 谷', art:'c102', bg:'bgG1', mons:[['ようがんスライム','slime'],['ちびトリケラ','mush'],['たまごのからおばけ','ghost'],['プテラのこ','bat'],['あばれきょうりゅうガオザウルス','dragon']]},
+  {area:'ジャングルの いせき', art:'c103', bg:'bgG2', mons:[['つたスライム','slime'],['いたずらこざる','mush'],['おめんのトーテムおばけ','ghost'],['せきぞうへいたい','golem'],['いせきの番人スフィンガー','golem']]}]},
+ {id:'c11', name:'うちゅうの ことば', part:2, key:[3, 6], sky:['#1c2a6a','#6a5ac8'], stages:[
+  {area:'ロケットの えき', art:'c111', bg:'bgG3', mons:[['うちゅうスライム','slime'],['ねじロボット','golem'],['ロケットおばけ','ghost'],['えいせいコウモリ','bat'],['大ロボット ギガロボット','golem']]},
+  {area:'お月さまの 村', art:'c112', bg:'bgG4', mons:[['おもちスライム','slime'],['いたずら月うさぎ','mush'],['クレーターおばけ','ghost'],['三日月コウモリ','bat'],['うさぎの王さまモチツキング','king']]},
+  {area:'きらめく あまの川', art:'c113', bg:'bgH1', mons:[['ほしくずスライム','slime'],['りゅうせいネズミ','mush'],['せいうんおばけ','ghost'],['わくせいコウモリ','bat'],['ギャラクシードラゴン','dragon']]}]},
+ {id:'c12', name:'まっしろな くに', part:2, key:[-2, 8], sky:['#cfe6ff','#ffffff'], stages:[
+  {area:'かみひこうきの 空', art:'c121', bg:'bgH2', mons:[['くしゃくしゃかみスライム','slime'],['おりがみカエル','mush'],['ふうせんガムおばけ','ghost'],['おりづるコウモリ','bat'],['オリガミドラゴン','dragon']]},
+  {area:'かがみの めいろ', art:'c122', bg:'bgH3', mons:[['かがみスライム','slime'],['トランプへいたい','golem'],['うつしみおばけ','ghost'],['ガラスのちょう','bat'],['ミラーナイト','golem']]},
+  {area:'はくしの きゅうでん', art:'c123', bg:'bgH4', mons:[['しろいインクスライム','slime'],['けしゴムへいたい','golem'],['げんこうようしおばけ','ghost'],['はねペンのとり','bat'],['はくしの女王ブランシュ','dragon','blanche_1',{noir:3}],['オーロラ・ブランシュ','dragon','blanche_2',{noir:4}]]}]},
 ];
 const WEAK_STAGE = {id:'weak', art:'weak', bg:'bgC3', name:'にがて ふくしゅう', area:'なみだのどうくつ', sky:['#2a1040','#5a3a8a'], key:[-7, -10], diff:3,
   mons:[['なきむしスライム','slime'],['にがてゴースト','ghost'],['にがての大まおう','dragon']]};
@@ -1018,7 +1279,7 @@ CHAPTERS.forEach((ch, ci) => {
   const items = ITEMS[ch.id], per = Math.ceil(items.length / ch.stages.length);
   ch.stages.forEach((st, si) => {
     Object.assign(st, {id: ch.id + '-' + (si + 1), ch, ci, si, name: ch.name, sky: ch.sky,
-      items: items.slice(si * per, (si + 1) * per), diff: ci * .9 + si * .5, key: [ch.key[0] + si * 2, ch.key[1] + si * 4]});
+      items: items.slice(si * per, (si + 1) * per), diff: ci > 8 ? 7.5 + (ci - 9) * .6 + si * .4 : ci * .9 + si * .5, key: [ch.key[0] + si * 2, ch.key[1] + si * 4]});
     STAGE_LIST.push(st);
   });
 });
@@ -1309,6 +1570,20 @@ const ORCH = {
   boss_c5:  {lead: 'violin', dbl: ['trumpet', -1], lead2: 'french_horn', pad: ['string_ensemble_1', 'choir_aahs'], bass: 'synth', ost: 'cello', drums: 'modern'},
   rival:    {lead: 'violin', dbl: ['flute', 1], lead2: 'acoustic_grand_piano', pad: ['string_ensemble_1'], bass: 'synth', ost: 'cello', drums: 'modern'},
   noir:     {lead: 'french_horn', dbl: ['cello', -1], lead2: 'violin', pad: ['choir_aahs', 'string_ensemble_1'], bass: 'synth', ost: 'cello', drums: 'modern'},
+  'b_c9-1': {lead: 'flute', lead2: 'acoustic_grand_piano', pad: ['pad_2_warm'], bass: 'synth', arp: 'orchestral_harp', drums: 'modern'},
+  'b_c9-2': {lead: 'orchestral_harp', dbl: ['flute', 0], pad: ['pad_2_warm', 'string_ensemble_1'], bass: 'contrabass', arp: 'orchestral_harp', drums: 'light'},
+  'b_c9-3': {lead: 'french_horn', dbl: ['violin', 0], pad: ['string_ensemble_1'], bass: 'contrabass', drums: 'modern'},
+  'b_c10-1': {lead: 'flute', dbl: ['acoustic_grand_piano', 0], pad: ['string_ensemble_1'], bass: 'synth', drums: 'modern'},
+  'b_c10-2': {lead: 'trumpet', dbl: ['french_horn', -1], pad: ['string_ensemble_1'], bass: 'contrabass', ost: 'cello', drums: 'orch'},
+  'b_c10-3': {lead: 'violin', dbl: ['flute', 0], pad: ['string_ensemble_1'], bass: 'synth', ost: 'cello', drums: 'modern'},
+  'b_c11-1': {lead: 'trumpet', dbl: ['violin', 0], pad: ['string_ensemble_1'], bass: 'synth', arp: 'acoustic_grand_piano', drums: 'modern'},
+  'b_c11-2': {lead: 'flute', dbl: ['orchestral_harp', 0], pad: ['pad_2_warm'], bass: 'contrabass', arp: 'orchestral_harp', drums: 'light'},
+  'b_c11-3': {lead: 'violin', lead2: 'flute', pad: ['pad_2_warm', 'string_ensemble_1'], bass: 'synth', arp: 'orchestral_harp', drums: 'modern'},
+  'b_c12-1': {lead: 'flute', dbl: ['violin', 0], pad: ['string_ensemble_1'], bass: 'synth', arp: 'orchestral_harp', drums: 'modern'},
+  'b_c12-2': {lead: 'acoustic_grand_piano', dbl: ['orchestral_harp', 0], pad: ['string_ensemble_1'], bass: 'contrabass', drums: 'light'},
+  'b_c12-3': {lead: 'violin', dbl: ['choir_aahs', 0], lead2: 'french_horn', pad: ['string_ensemble_1', 'choir_aahs'], bass: 'contrabass', ost: 'cello', drums: 'orch'},
+  blanche:  {lead: 'violin', dbl: ['flute', 0], lead2: 'french_horn', pad: ['choir_aahs', 'string_ensemble_1'], bass: 'synth', arp: 'orchestral_harp', ost: 'cello', drums: 'modern'},
+  blanche2: {lead: 'trumpet', dbl: ['violin', 0], lead2: 'french_horn', pad: ['choir_aahs', 'string_ensemble_1'], bass: 'synth', arp: 'orchestral_harp', ost: 'cello', drums: 'modern'},
   omen:     {lead: 'church_organ', dbl: ['choir_aahs', 0], pad: ['choir_aahs', 'string_ensemble_1'], bass: 'contrabass', drums: 'orch'},
   lastboss: {lead: 'church_organ', dbl: ['trumpet', 0], lead2: 'french_horn', pad: ['choir_aahs', 'string_ensemble_1'], bass: 'contrabass', ost: 'cello', drums: 'orch'},
   fanfare:  {lead: 'trumpet', dbl: ['french_horn', -1], pad: ['string_ensemble_1'], bass: 'contrabass', drums: 'none'},
@@ -1489,6 +1764,90 @@ const SONGS = {
            D6:1 E6:1 F#6:1 A6:1 G#6:2 F#6:2 | E6:2 C#6:2 A5:4 | B5:1 C#6:1 D6:1 E6:1 F6:2 G#6:2 | F#6:6 R:2`,
     lead2: `A4:4 C#5:4 | F#5:4 E#5:4 | C#5:4 E5:4 | A5:4 G#5:4 | A5:4 D5:4 | C#5:4 E5:4 | F#5:4 F5:4 | A5:8`, wave2: 'sawtooth',
     roots: 'F#2 B2 A2 C#3 D3 A2 C#3 F#2', pad: 'F#m Bm A C# D A C# F#m', padVol: .018, echo: true},
+  // ---- 第2部 ブランシュ編（だい9〜12しょう）----
+  'b_c9-1': {tempo: 142, loop: true, wave: 'flute', style: 'calm', drums: 'k.hok.ho',   // ひかる すなはま：なつやすみ
+    lead: `G5:2 E5:1 G5:1 C6:2 B5:2 | A5:2 F5:1 A5:1 D6:4 | B5:2 G5:1 B5:1 E6:2 D6:2 | C6:2 A5:2 G5:4 |
+           E6:2 C6:1 E6:1 D6:2 B5:2 | C6:2 A5:1 C6:1 B5:2 G5:2 | F5:1 A5:1 C6:2 B5:1 A5:1 D6:2 | C6:6 R:2`,
+    lead2: `E5:4 G5:4 | F5:4 A5:4 | G5:4 B5:4 | F5:4 E5:4 | G5:4 G5:4 | A5:4 E5:4 | A5:4 G5:4 | E5:8`,
+    roots: 'C3 F2 G2 C3 C3 A2 F2 C3', pad: 'C F G C C Am G C', padVol: .014},
+  'b_c9-2': {tempo: 118, loop: true, wave: 'bell', style: 'calm', drums: 'k...h.k.',   // さんごの 海：ゆらゆら
+    lead: `A5:3 F5:1 D5:2 F5:2 | G5:3 E5:1 C5:4 | F5:3 A5:1 C6:2 E6:2 | D6:6 C6:2 |
+           Bb5:3 D6:1 F6:2 D6:2 | C6:3 A5:1 F5:4 | G5:2 A5:2 Bb5:2 E5:2 | F5:6 R:2`,
+    roots: 'D3 C3 F2 Bb2 Bb2 F2 C3 F2', pad: 'Dm C F Bb Bb F C F', padVol: .018, echo: true},
+  'b_c9-3': {tempo: 150, loop: true, wave: 'square', style: 'gallop', drums: 'k.hsk.hs',   // たからぶね：かいぞくの うた
+    lead: `D5:1 E5:1 F5:2 F5:2 F5:1 G5:1 | E5:2 E5:2 D5:1 C5:1 D5:2 | D5:1 E5:1 F5:2 G5:2 A5:2 | Bb5:2 A5:1 G5:1 A5:4 |
+           A5:1 C6:1 D6:2 D6:2 C6:1 Bb5:1 | A5:2 G5:2 F5:1 E5:1 D5:2 | F5:1 E5:1 D5:2 E5:2 C#5:2 | D5:6 R:2`,
+    roots: 'D3 C3 D3 A2 Bb2 G2 A2 D3', pad: 'Dm C Dm A Bb Gm A Dm', padVol: .014},
+  'b_c10-1': {tempo: 138, loop: true, wave: 'flute', style: 'gallop', drums: 'kohokohs',   // サバンナ：たいこの リズム
+    lead: `E5:2 G5:1 A5:1 B5:2 A5:2 | G5:1 A5:1 G5:1 E5:1 D5:4 | E5:2 G5:1 A5:1 D6:2 B5:2 | A5:6 R:2 |
+           B5:2 D6:1 E6:1 D6:2 B5:2 | A5:1 B5:1 A5:1 G5:1 E5:4 | G5:1 A5:1 B5:2 A5:2 F#5:2 | G5:6 R:2`,
+    roots: 'G2 C3 G2 D3 G2 C3 D3 G2', pad: 'G C G D G C D G', padVol: .014},
+  'b_c10-2': {tempo: 126, loop: true, wave: 'sawtooth', style: 'march', drums: 'k.s.kks.',   // きょうりゅうの 谷：ドスンドスン
+    lead: `E5:2 E5:1 G5:1 A5:2 G5:2 | E5:2 D5:2 E5:4 | A5:2 A5:1 C6:1 D6:2 C6:2 | A5:2 G5:2 A5:4 |
+           C6:2 B5:2 A5:2 G5:2 | F5:2 A5:2 G5:4 | E5:1 G5:1 A5:2 G#5:2 B5:2 | A5:6 R:2`,
+    roots: 'A2 G2 F2 A2 C3 F2 E2 A2', pad: 'Am G F Am C F E Am', padVol: .016, gain: .55},
+  'b_c10-3': {tempo: 144, loop: true, wave: 'square', style: 'drive', drums: 'kohskoks',   // ジャングルの いせき：なぞめいて
+    lead: `E5:1 F5:1 G#5:2 A5:2 G#5:1 F5:1 | E5:2 F5:1 E5:1 D5:4 | A5:1 B5:1 C6:2 D6:2 C6:1 B5:1 | C6:2 A5:2 G#5:4 |
+           A5:1 C6:1 E6:2 D6:1 C6:1 B5:2 | C6:1 B5:1 A5:2 F5:4 | E5:1 G#5:1 B5:2 D6:2 G#5:2 | A5:6 R:2`,
+    roots: 'E2 D3 A2 E2 A2 F2 E2 A2', pad: 'E Dm Am E Am F E Am', padVol: .016, echo: true},
+  'b_c11-1': {tempo: 156, loop: true, wave: 'square', style: 'drive', drums: 'khskkhsk',   // ロケットの えき：はっしゃ！
+    lead: `D5:1 A5:1 D6:2 C#6:1 A5:1 E5:2 | B5:1 A5:1 G5:2 A5:4 | D5:1 A5:1 D6:2 E6:1 F#6:1 E6:2 | D6:2 B5:2 C#6:4 |
+           F#6:2 E6:1 D6:1 B5:2 D6:2 | A5:1 B5:1 D6:2 F#5:4 | G5:1 B5:1 D6:2 C#6:2 E6:2 | D6:6 R:2`,
+    roots: 'D3 G2 D3 A2 B2 D3 A2 D3', pad: 'D G D A Bm D A D', padVol: .014},
+  'b_c11-2': {tempo: 122, loop: true, wave: 'bell', style: 'calm', drums: 'k..hk.o.',   // お月さまの 村：わふう
+    lead: `E5:2 F5:1 A5:1 B5:4 | C6:2 B5:1 A5:1 F5:4 | E5:2 A5:2 B5:2 C6:2 | E6:4 B5:4 |
+           C6:1 E6:1 F6:2 E6:2 C6:2 | B5:2 A5:2 F5:4 | A5:1 B5:1 C6:2 B5:2 F5:2 | E5:6 R:2`,
+    roots: 'A2 F2 A2 E2 F2 D3 E2 A2', pad: 'Am F Am Em F Dm Em Am', padVol: .016, echo: true},
+  'b_c11-3': {tempo: 134, loop: true, wave: 'bell', style: 'drive', drums: 'k.h.s.hh',   // あまの川：きらきら
+    lead: `B5:1 E6:1 G#6:2 F#6:2 E6:2 | C#6:1 E6:1 A5:2 B5:4 | G#5:1 B5:1 E6:2 D#6:2 B5:2 | C#6:6 B5:2 |
+           A5:1 C#6:1 E6:2 F#6:2 E6:2 | G#6:2 F#6:1 E6:1 B5:4 | C#6:2 A5:2 B5:2 D#6:2 | E6:6 R:2`,
+    lead2: `G#5:8 | E5:8 | E5:8 | A5:4 G#5:4 | E5:8 | E5:8 | E5:4 F#5:4 | G#5:8`,
+    roots: 'E2 A2 G#2 A2 A2 E2 B2 E2', pad: 'E A E A A E B E', padVol: .016, echo: true},
+  'b_c12-1': {tempo: 140, loop: true, wave: 'flute', style: 'calm', drums: 'k.h.k.hs',   // かみひこうきの 空：かろやか
+    lead: `C6:2 A5:2 F5:1 G5:1 A5:2 | Bb5:2 G5:2 E5:4 | A5:1 Bb5:1 C6:2 F6:2 E6:2 | D6:2 Bb5:2 C6:4 |
+           D6:2 F6:1 D6:1 C6:2 A5:2 | Bb5:2 D6:1 Bb5:1 A5:2 F5:2 | G5:1 A5:1 Bb5:2 A5:1 G5:1 E5:2 | F5:6 R:2`,
+    roots: 'F2 C3 F2 Bb2 Bb2 F2 C3 F2', pad: 'F C F Bb Bb F C F', padVol: .014},
+  'b_c12-2': {tempo: 132, loop: true, wave: 'bell', style: 'calm', drums: 'k.hsh.k.',   // かがみの めいろ：くるくる
+    lead: `D5:1 F5:1 A5:1 F5:1 C#6:2 A5:2 | D6:1 A5:1 F5:1 A5:1 G5:4 | E5:1 G5:1 Bb5:1 G5:1 D6:2 Bb5:2 | C#6:2 E6:2 A5:4 |
+           F6:1 D6:1 A5:1 D6:1 E6:2 C6:2 | D6:1 Bb5:1 G5:1 Bb5:1 A5:4 | G5:1 F5:1 E5:2 A5:2 C#6:2 | D6:6 R:2`,
+    roots: 'D3 G2 E2 A2 F2 G2 A2 D3', pad: 'Dm Gm Gm A F Gm A Dm', padVol: .018, echo: true},
+  'b_c12-3': {tempo: 136, loop: true, wave: 'bell', style: 'march', drums: 'k.s.kss.',   // はくしの きゅうでん：つめたく おごそかに
+    lead: `B5:4 F#5:2 G5:2 | A5:2 G5:2 F#5:4 | E5:2 G5:2 B5:2 E6:2 | D#6:4 B5:4 |
+           G6:2 F#6:2 E6:2 B5:2 | C6:2 E6:2 D6:4 | A5:2 C6:2 B5:2 D#6:2 | E6:6 R:2`,
+    lead2: `G5:8 | E5:4 D#5:4 | B4:8 | F#5:8 | B5:8 | A5:4 G5:4 | E5:4 F#5:4 | G5:8`,
+    roots: 'E2 A2 E2 B2 E2 C3 B2 E2', pad: 'Em Am Em B Em C B Em', padVol: .02, echo: true},
+  boss_c9: {tempo: 164, loop: true, wave: 'square', style: 'gallop', drums: 'khskkhsk',
+    lead: `D5:1 F5:1 A5:2 D6:2 C6:1 A5:1 | Bb5:2 A5:1 G5:1 A5:4 | G5:1 Bb5:1 D6:2 F6:2 E6:1 D6:1 | C#6:2 E6:2 A5:4 |
+           D6:1 C6:1 D6:2 F6:2 D6:2 | C6:1 Bb5:1 A5:2 F5:4 | G5:1 A5:1 Bb5:2 A5:2 C#6:2 | D6:6 R:2`,
+    roots: 'D3 Bb2 G2 A2 Bb2 F2 A2 D3', pad: 'Dm Bb Gm A Bb F A Dm', padVol: .016},
+  boss_c10: {tempo: 158, loop: true, wave: 'sawtooth', style: 'drive', drums: 'kTskkTsk',
+    lead: `A5:2 E5:1 A5:1 C6:2 A5:2 | G5:1 A5:1 G5:1 E5:1 D5:4 | A5:2 E5:1 A5:1 D6:2 C6:2 | B5:2 G#5:2 E5:4 |
+           E6:2 C6:1 E6:1 F6:2 E6:2 | D6:1 C6:1 A5:2 F5:4 | B5:1 C6:1 D6:2 B5:2 G#5:2 | A5:6 R:2`,
+    roots: 'A2 G2 D3 E2 A2 F2 E2 A2', pad: 'Am G Dm E Am F E Am', padVol: .016, gain: .5},
+  boss_c11: {tempo: 170, loop: true, wave: 'square', style: 'drive', drums: 'khskkcsk',
+    lead: `B5:1 F#5:1 B5:1 D6:1 C#6:2 A5:2 | B5:1 A5:1 G5:1 F#5:1 E5:4 | G5:1 B5:1 E6:2 D6:1 C#6:1 B5:2 | C#6:2 A#5:2 F#5:4 |
+           D6:1 F#6:1 E6:1 D6:1 C#6:2 E6:2 | D6:1 B5:1 G5:2 F#5:4 | E5:1 G5:1 B5:2 A#5:2 C#6:2 | B5:6 R:2`,
+    roots: 'B2 G2 E2 F#2 D3 G2 F#2 B2', pad: 'Bm G Em F# D G F# Bm', padVol: .016},
+  boss_c12: {tempo: 166, loop: true, wave: 'bell', style: 'drive', drums: 'kTskkcsk',
+    lead: `G5:1 Bb5:1 D6:2 C6:1 Bb5:1 A5:2 | Bb5:2 G5:2 D5:4 | Eb5:1 G5:1 Bb5:2 Eb6:2 D6:2 | C6:2 A5:2 F#5:4 |
+           G6:2 F6:1 Eb6:1 D6:2 Bb5:2 | C6:1 D6:1 Eb6:2 G5:4 | A5:1 Bb5:1 C6:2 A5:2 F#5:2 | G5:6 R:2`,
+    roots: 'G2 G2 Eb2 D3 G2 C3 D3 G2', pad: 'Gm Gm Eb D Gm Cm D Gm', padVol: .018, echo: true},
+  // ---- はくしの女王 ブランシュ ----
+  blanche: {tempo: 148, loop: true, wave: 'bell', style: 'drive', drums: 'kTskkTsc',
+    lead: `C6:2 G5:1 C6:1 Eb6:2 D6:2 | C6:1 Bb5:1 Ab5:2 G5:4 | Ab5:2 C6:1 Eb6:1 F6:2 Eb6:2 | D6:2 B5:2 G5:4 |
+           G6:2 F6:1 Eb6:1 D6:2 C6:2 | Bb5:1 C6:1 D6:2 Eb6:4 | F6:1 Eb6:1 D6:2 C6:2 B5:2 | C6:6 R:2`,
+    lead2: `Eb5:8 | F5:4 Eb5:4 | C5:8 | G5:4 F5:4 | Eb5:8 | F5:4 G5:4 | Ab5:4 G5:4 | Eb5:8`, wave2: 'organ',
+    roots: 'C3 F2 Ab2 G2 C3 Bb2 G2 C3', pad: 'Cm Fm Ab G Cm Bb G Cm', padVol: .022, echo: true, gain: .5},
+  // ---- ラスボス オーロラ・ブランシュ：16小節。後ろの 半分は 明るい 和音で きぼうを ----
+  blanche2: {tempo: 158, loop: true, wave: 'organ', wave2: 'bell', style: 'drive', echo: true, gain: .55, padVol: .026,
+    drumBars: [[3, 'kTskkhsk'], [1, 'kTskTTTc'], [3, 'kTskkhsk'], [1, 'TTTTTTTc'], [3, 'khskkhsk'], [1, 'kTskTTTc'], [3, 'khskkhsk'], [1, 'TTTTTTTc']],
+    lead: `A5:2 E6:2 D6:1 C6:1 B5:2 | C6:2 A5:2 E5:4 | F5:1 A5:1 C6:2 F6:2 E6:2 | D6:2 B5:2 G#5:4 |
+           A5:1 C6:1 E6:2 A6:2 G6:2 | F6:1 E6:1 D6:2 C6:4 | B5:1 C6:1 D6:2 E6:2 G#6:2 | A6:6 R:2 |
+           C6:3 D6:1 E6:2 G6:2 | F6:2 E6:2 D6:4 | E6:3 F6:1 G6:2 E6:2 | D6:2 B5:2 G5:4 |
+           A5:1 C6:1 F6:2 E6:2 C6:2 | D6:1 E6:1 F6:2 G6:4 | F6:2 E6:2 D6:2 B5:2 | A5:6 R:2`,
+    lead2: `C5:8 | A4:8 | A4:8 | B4:8 | E5:8 | F5:8 | G#5:8 | E5:8 | E5:8 | A5:4 G5:4 | G5:8 | D5:8 | F5:8 | A5:4 B5:4 | A5:4 G#5:4 | C5:8`,
+    roots: 'A2 A2 F2 E2 A2 D3 E2 A2 C3 F2 C3 G2 F2 G2 E2 A2',
+    pad: 'Am Am F E Am Dm E Am C F C G F G E Am'},
   // ---- ライバル ルナの テーマ ----
   rival: {tempo: 156, loop: true, wave: 'sawtooth', style: 'gallop', drums: 'khskkhsc',
     lead: `B5:2 E6:1 B5:1 G5:2 E5:2 | F#5:1 G5:1 A5:1 B5:1 F#5:4 | C6:2 E6:1 C6:1 A5:2 E5:2 | D#5:2 F#5:2 B5:4 |
@@ -1801,6 +2160,18 @@ const EXTRA = {
   c82:[['えきべんスライム','slime'],['かいさつロボ','golem'],['しんごうきおばけ','ghost'],['パンタグラフコウモリ','bat']],
   c51:[['さくらスライム','slime'],['ひまわりおばけ','mush'],['ゆきのはなおばけ','ghost'],['もみじコウモリ','bat']],
   c52:[['トゲトゲスライム','slime'],['まっくろネコ','mush'],['やみのランプおばけ','ghost'],['やみのカラス','bat']],
+  c91:[['かきごおりスライム','slime'],['すなのおしろゴーレム','golem'],['まきがいおばけ','ghost'],['とびうおのピョン','bat']],
+  c92:[['あわあわスライム','slime'],['つんつんウニ','mush'],['いじわるタツノオトシゴ','mush'],['チョウチンアンコウ','ghost']],
+  c93:[['ふじつぼスライム','slime'],['ほうせきヤドカリ','mush'],['やぶれたほのおばけ','ghost'],['かいぞくオウム','bat']],
+  c101:[['しまうまスライム','slime'],['ねぼすけナマケモノ','mush'],['あしながダチョウ','mush'],['たいこのおばけ','ghost']],
+  c102:[['こはくスライム','slime'],['いしあたまパキケファロ','mush'],['かせきおばけ','ghost'],['むかしトンボ','bat']],
+  c103:[['カカオスライム','slime'],['まんまるアルマジロ','mush'],['つぼのおばけ','ghost'],['いたずらオオハシ','bat']],
+  c111:[['ねんりょうスライム','slime'],['ちびうちゅうじん','mush'],['レーダーおばけ','ghost'],['ドローンバチ','bat']],
+  c112:[['おだんごスライム','slime'],['ススキおばけ','ghost'],['つきのカエル','mush'],['うさみみロボ','golem']],
+  c113:[['こんぺいとうスライム','slime'],['ほうきぼしキツネ','mush'],['ブラックホールおばけ','ghost'],['オーロラのちょう','bat']],
+  c121:[['ふうとうスライム','slime'],['きってのへいたい','golem'],['てるてるぼうずおばけ','ghost'],['かみひこうきのとり','bat']],
+  c122:[['ビーだまスライム','slime'],['まんげきょうロボ','golem'],['シャンデリアおばけ','ghost'],['すいしょうコウモリ','bat']],
+  c123:[['しゅうせいテープスライム','slime'],['しろいチェスのうま','mush'],['まっしろカーテンおばけ','ghost'],['しろいふくろう','bat']],
 };
 // どこにでも まよいこむ レアな わるもの（たおすと ほしのかけら）
 const RARE = [['きんいろスライム キラリン','slime','rare_1'],['にじいろユニコーン','mush','rare_2'],['ほしのこペガサス','bat','rare_3'],['たからばこミミック','golem','rare_4']];
@@ -1934,11 +2305,18 @@ const NOIR = {
   2: {intro: [['N', 'これが わたしの ほんとうの すがた… やみの まじょ ノワール・ほんきモードよ！'], ['H', 'まけない！ みんなの かん字を とりもどすんだから！'], ['N', 'いいわ。やみの ちからの おそろしさ、たっぷり おしえてあげる！']],
     hit: ['きかないわ！', 'こ、この ちからは…！', 'まだまだ これからよ！'], taunt: ['おほほ！ やみの ちからを おもいしりなさい！', 'その ていどで わたしに かてると おもって？'],
     pinch: 'ばかな… ほんきの わたしが…！'},
+  3: {intro: [['B', 'わたしは はくしの女王 ブランシュ。ここまで 来るなんて、おどろいたわ。'], ['H', 'ブランシュ！ どうして みんなの 文字を けしてしまうの？'], ['B', '文字なんて いらない。だれも、わたしに 手紙を くれなかったもの。せかいは まっしろが いちばん きれいよ！']],
+    hit: ['まっしろな ドレスに インクが…！', 'その 文字、けしてあげる。', 'なかなか きれいな 字ね…。'], taunt: ['ふふ、まちがえたわね。けしてあげる。', 'まっしろに もどしましょうか？'],
+    pinch: 'けしても けしても… 文字が きえない…！？'},
+  4: {intro: [['B', 'オーロラの つばさよ、ひらけ！ これが わたしの ほんとうの ちから！'], ['H', 'まっしろに なんて させない。ことばは、きもちを とどける まほうだもん！'], ['B', 'きもち…？ そんなもの、わたしは もらったことが ないわ！']],
+    hit: ['あたたかい…？ この ひかりは なに…！', 'まだ、けせるわ！', 'その ことば… むねに ひびく…！'], taunt: ['ほら、まっしろに なりなさい！', 'わすれてしまえば、さびしくないのよ。'],
+    pinch: 'どうして… なみだが 出るの…！？'},
 };
 const rivalData = () => RIVAL[B.mon.rival === 6 || !S.friend ? B.mon.rival : 'friend'];
 // いま たたかっている あいての せりふ（ルナ か ノワール）
 const talkData = () => B.mon.noir ? NOIR[B.mon.noir] : rivalData();
-const talker = () => B.mon.noir ? 'N' : 'L';
+const talker = () => B.mon.noir ? (B.mon.noir > 2 ? 'B' : 'N') : 'L';
+const TALKN = {H: 'まほう少女', N: 'ノワール', B: 'ブランシュ', L: 'ルナ'};
 const petImg = (n = 1, cls = '') => `<img class="${cls}" src="assets/pet_${n}.png" alt="ようせいのピピ">`;
 // バトル中、まほう少女のまわりに うかぶ アイテム
 const ACC_POS = [[-6,8],[86,4],[-12,34],[92,30],[-4,58],[94,56],[22,-8],[64,-10],[-14,80],[96,78]];
@@ -2144,6 +2522,7 @@ const STICKERS = (() => {
   WBOSS.forEach(b => add(b[2], b[0], 2));
   WEAK_STAGE.mons.forEach((m, i) => add('weak_' + (i + 1), m[0], i === 2 ? 2 : 1));
   [['friend_1','たいようの ひまり'],['friend_2','みずの しずく'],['friend_3','さくらの こはる'],['friend_4','ゆきの ノエル'],['friend_5','ほのおの あかり']].forEach(([k, n]) => { add(k, n, 2); add(k + '_atk', n + '（まほう）', 3); });
+  add('blanche_3', 'てがみを だいた ブランシュ', 3);
   add('rival_5', 'なかなおりした ルナ', 3); add('rival_friend_3', 'えがおの ルナ', 3);
   return list;
 })();
@@ -3225,7 +3604,7 @@ function renderMap(){
     <h2>ステージ</h2>
     ${CHAPTERS.map(ch => {
       const done = ch.stages.filter(st => S.cleared[st.id]).length;
-      return `<div class="chapter">
+      return `${ch.id === 'c9' ? `<div class="part2"><img src="assets/blanche_1.png" alt=""><div><b>あたらしい ぼうけん</b><span>はくしの女王 ブランシュ</span><small>つよい わるものが いっぱい！ Lv15くらいからが おすすめ</small></div></div>` : ''}<div class="chapter">
         <div class="chname"><span>${ch.stages[0].ci ? `だい${ch.stages[0].ci}しょう` : 'じゅんび'}　${ch.name}</span><span class="chprog">${done}/${ch.stages.length}</span></div>
         <div class="stages">${ch.stages.map((st, si) => {
           const locked = si > 0 && !S.cleared[ch.stages[si - 1].id];
@@ -3576,6 +3955,7 @@ function closeOv(){ const o = $('#ov'); o && o.remove(); }
 // ===== バトル =====
 let B = null;
 function startStage(sid){
+  if (/^c(9|1[0-2])-/.test(sid) && !S.part2) { S.part2 = true; save(); return showPart2Intro(() => startStage(sid)); }
   const st = sid === 'weak' ? WEAK_STAGE : STAGE_LIST.find(s => s.id === sid);
   const items = sid === 'weak' ? ALL.filter(a => S.weak[a.id]) : st.items;
   if (!items.length) return;
@@ -3596,7 +3976,7 @@ function spawn(){
   const seen = S.monSeen || (S.monSeen = {});
   const tr = TRAITS.find(x => x.id === o.trait) || {};
   B.mon = {name: (o.shiny ? 'いろちがいの ' : '') + (tr.pre || '') + m[0], type: m[1], src: m[2], boss, rival: o.rival, noir: o.noir, rare: o.rare, shiny: o.shiny, trait: o.trait, guest: o.guest, wander: o.wander, visit: o.visit, sleepy: tr.sleepy, expMul: tr.exp || 1, first: !seen[m[2]],
-    max: Math.round((boss ? base * (o.rival ? 3.2 : 2.6) : o.noir ? base * (o.noir === 2 ? 2.8 : 2.4) : o.rival ? base * 1.8 : o.rare ? base * 1.3 : base) * (tr.hp || 1)), atk: (8 + B.idx * 3 + (o.rival ? 3 : 0) + (o.noir === 2 ? 4 : 0)) * (tr.atk || 1)};
+    max: Math.round((boss ? base * (o.noir ? 4.4 : o.rival ? 3.2 : 2.6) : o.noir ? base * (o.noir === 2 ? 2.8 : 2.4) : o.rival ? base * 1.8 : o.rare ? base * 1.3 : base) * (tr.hp || 1)), atk: (8 + B.idx * 3 + (o.rival ? 3 : 0) + (o.noir === 2 || o.noir === 4 ? 4 : 0)) * (tr.atk || 1)};
   B.mon.hp = B.mon.max;
   B.charging = 0; B.broken = 0; B.qn = 0;
 }
@@ -3689,7 +4069,7 @@ function renderBattle(){
   if (B.mon.noir && B.mon.hp === B.mon.max && B.bossShown !== B.mi) {
     B.bossShown = B.mi; B.pinch = false;
     $('#monArt').style.visibility = 'hidden';
-    $('#msg').textContent = B.mon.noir === 2 ? 'ほんきの ノワールが あらわれた！' : 'やみの まじょ ノワールが あらわれた！';
+    $('#msg').textContent = ['やみの まじょ ノワールが', 'ほんきの ノワールが', 'はくしの女王 ブランシュが', 'オーロラ・ブランシュが'][B.mon.noir - 1] + ' あらわれた！';
     rivalCutin(NOIR[B.mon.noir].intro, () => {
       if (!B || !$('#monArt')) return;
       $('#monArt').style.visibility = '';
@@ -3710,12 +4090,12 @@ function renderBattle(){
   askNext();
 }
 // ルナが いっしょに たたかってくれる（なかよしに なったあと。ルナと たたかう ときは いない）
-const allyOn = () => !!partner() && B && !B.mon.rival && B.sid !== 'c5-2' && !(partner().luna && B.mon.noir);
+const allyOn = () => !!partner() && B && !B.mon.rival && B.sid !== 'c5-2' && !(partner().luna && B.mon.noir < 3);
 function rivalSay(text, who = 'L'){
   if (!text || !$('#arena')) return;
   if (who === 'L' && B && B.mon.rival && /きゃっ/.test(text)) setTimeout(() => VOICE.say('l_kya'), 150);
   $('.say')?.remove();
-  const d = document.createElement('div'); d.className = 'say' + (who === 'H' ? ' left' : ''); d.innerHTML = `<b>${who === 'H' ? 'まほう少女' : who === 'N' ? 'ノワール' : 'ルナ'}</b><br>${text}`;
+  const d = document.createElement('div'); d.className = 'say' + (who === 'H' ? ' left' : ''); d.innerHTML = `<b>${TALKN[who]}</b><br>${text}`;
   $('#arena').appendChild(d);
   setTimeout(() => d.classList.add('out'), 3600); setTimeout(() => d.remove(), 4100);
 }
@@ -3726,7 +4106,7 @@ function rivalCutin(lines, then){
   const show = () => {
     const [who, text] = lines[k], last = k === lines.length - 1, L = who !== 'H', N = who === 'N';
     // ルナの 絵は 右むきなので はんてんして、左にいる まほう少女の ほうを むかせる
-    overlay(`<div class="cutin ${L ? 'l' : 'h'}"><div class="band"></div>${L ? `<img src="${src}" alt="">` : heroImg(S.lv)}<span class="nm">${N ? 'やみの まじょ ノワール' : L ? 'ライバル ルナ' : lookName()}</span></div>
+    overlay(`<div class="cutin ${L ? 'l' : 'h'}"><div class="band"></div>${L ? `<img src="${src}" alt="">` : heroImg(S.lv)}<span class="nm">${N ? 'やみの まじょ ノワール' : who === 'B' ? 'はくしの女王 ブランシュ' : L ? 'ライバル ルナ' : lookName()}</span></div>
       <div class="cutline ${L ? '' : 'h'}">${text}</div>
       <button class="btn gold" id="ciNext">${last ? 'しょうぶ！' : 'つぎへ ▶'}</button>`, () => {
       $('#ciNext').onclick = () => { SE.tap(); if (!last) { k++; return show(); } closeOv(); then(); };
@@ -4041,7 +4421,7 @@ function gattai(){
   const T = GTC(f).dur;   // カットインが おわってから 光線
   $('#msg').textContent = f ? `${f.name}と こころを あわせて… がったいまほう！` : 'ちからを ぜんぶ あつめて… ひっさつまほう！';
   B.mon.hp = Math.max(0, B.mon.hp - dmg);
-  if (B.mon.rival === 6 && !B.revived && B.mon.hp <= B.mon.max * .3) { B.revived = true; B.reviving = true; B.mon.hp = Math.max(1, B.mon.hp); }
+  if ((B.mon.rival === 6 || B.mon.noir === 4) && !B.revived && B.mon.hp <= B.mon.max * .3) { B.revived = true; B.reviving = true; B.mon.hp = Math.max(1, B.mon.hp); }
   checkRage();
   let extra = '';
   if (f && f.kind === 'heal') { const h = Math.round(maxHpOf(S.lv) * .5); B.heroHp = Math.min(maxHpOf(S.lv), B.heroHp + h); extra = ` HPも ${h} かいふく！`; }
@@ -4192,7 +4572,7 @@ function onCorrect(){
     ult ? castBeam(land) : castBolt(crit || boost > 1, color, shape, land);
   }, cut + 120 + k * 260 + (k ? lag : 0) + (assist && k >= hits.length - 2 && ult ? 500 : 0)));
   B.mon.hp = Math.max(0, B.mon.hp - dmg);
-  if (B.mon.rival === 6 && !B.revived && B.mon.hp <= B.mon.max * .3) { B.revived = true; B.reviving = true; B.mon.hp = Math.max(1, B.mon.hp); }
+  if ((B.mon.rival === 6 || B.mon.noir === 4) && !B.revived && B.mon.hp <= B.mon.max * .3) { B.revived = true; B.reviving = true; B.mon.hp = Math.max(1, B.mon.hp); }
   checkRage();
   setTimeout(() => {
     if (!B || !$('#monHp')) return;
@@ -4311,11 +4691,11 @@ function refreshHero(){
 function battleSong(){
   if (B.mon.rival === 6) return 'lastboss';
   if (B.mon.rival) return 'rival';
-  if (B.mon.noir) return 'noir';
+  if (B.mon.noir) return B.mon.noir === 4 ? 'blanche2' : B.mon.noir === 3 ? 'blanche' : 'noir';
   if (B.sid === 'weak') return B.mon.boss ? 'boss_c2' : 'b_weak';
   return B.mon.boss ? 'boss_' + B.st.ch.id : 'b_' + B.sid;
 }
-const playBattleBgm = () => BGM.play(battleSong(), B.sid === 'weak' && B.mon.boss ? [-3, -6] : B.mon.noir === 2 ? [2, 14] : B.mon.rival === 6 && B.revived ? [1, 14] : null);
+const playBattleBgm = () => BGM.play(battleSong(), B.sid === 'weak' && B.mon.boss ? [-3, -6] : B.mon.noir === 2 ? [2, 14] : (B.mon.rival === 6 || B.mon.noir === 4) && B.revived ? [1, B.mon.noir ? 8 : 14] : null);
 const resumeBgm = () => B ? playBattleBgm() : BGM.play('map');
 const twinkles = n => Array.from({length: n}, (_, i) => `<span class="tw" style="left:${Math.random() * 90}%;top:${Math.random() * 85}%;animation-delay:${(Math.random() * 1.6).toFixed(2)}s">${shapeSvg(i % 3 ? 'star' : 'heart', ['#fff', '#ffd84d', '#ff9ad5', '#8fe3ff'][i % 4])}</span>`).join('');
 function showLevelUp(ups, then){
@@ -4383,8 +4763,8 @@ function defeat(ups, accs){
     if (!B) return;
     rewards(ups, accs, () => {
       if (B.mon.rival === 6) return showEnding(stageClear);
-      if (B.mon.noir) return (B.mon.noir === 1 ? showNoirTransform : showNoirPower)(() => { B.mi++; spawn(); renderBattle(); });
-      if (B.mon.boss) return stageClear();
+      if (B.mon.noir) return B.mon.noir === 4 ? showBlancheEnding(stageClear) : (B.mon.noir === 1 ? showNoirTransform : B.mon.noir === 3 ? showBlancheTransform : showNoirPower)(() => { B.mi++; spawn(); renderBattle(); });
+      if (B.mon.boss) return partScene(B.sid, stageClear);
       B.mi++; spawn(); renderBattle();
       $('#msg').textContent = appearMsg();
     });
@@ -4458,6 +4838,7 @@ function showScene(pages, then){
 const imgTag = (src, cls = '') => `<img class="${cls}" src="assets/${src}.png" alt="">`;
 // ラスボスの ルナが やみの ちからで ぜんかいふく
 function lunaRevive(then){
+  if (B.mon.noir === 4) return blancheWipe(then);
   rivalCutin([
     ['L', 'まだ… まだ おわれない…！'],
     ['H', 'ルナちゃん、もう やめて！'],
@@ -4512,6 +4893,74 @@ function showEnding(then){
     {html: imgTag('ending', 'cg'), who: '', text: first ? 'ルナと なかよしに なった！ これからは ルナも いっしょに たたかって くれるよ！' : 'ルナと いっしょに、これからも かん字の ぼうけんを つづけよう！', btn: 'ずっと ともだち！'},
   ], then);
 }
+// ===== 第2部「はくしの女王 ブランシュ」の ものがたり =====
+function showPart2Intro(then){
+  BGM.play('omen');
+  showScene([
+    {html: petImg(2, 'petbig'), who: 'ピピ', text: `たいへん！ ${S.cleared['c5-2'] ? 'ノワールとの たたかいは おわったのに、' : ''}こんどは とおい くにの 本から、文字が どんどん きえているんだ！`},
+    {html: imgTag('blanche_1', 'petbig'), who: '？？？', text: 'ふふふ… 文字も ことばも、ぜんぶ けして、まっしろに してあげる。'},
+    {html: petImg(1, 'petbig'), who: 'ピピ', text: 'あれは「はくしの女王 ブランシュ」！ ノワールの 妹なんだって。海、どうぶつの くに、うちゅうを たすけながら、女王の きゅうでんを めざそう！'},
+    {html: heroImg(S.lv), who: 'まほう少女', text: 'みんなの たいせつな ことばは、わたしが まもる！', btn: 'あたらしい ぼうけんへ！'},
+  ], then);
+}
+// 章の さいごの ボスを はじめて たおしたとき
+const PART_SCENE = {
+  'c9-3': () => [
+    {html: imgTag('c93_5', 'petbig'), who: 'キャプテン・ザブーン', text: 'まいった まいった。じつは ブランシュさまに、たからの 地図の 文字を けされて こまっていたんだ。'},
+    {html: imgTag('blanche_1', 'petbig'), who: 'ブランシュ', text: '海の ことばを とりもどしたの？ でも、つぎの くには もう まっしろよ。'}],
+  'c10-3': () => [
+    {html: imgTag('c103_5', 'petbig'), who: 'スフィンガー', text: 'おまえの かん字の ちから、ほんものだ。いせきの かべに「女王は 手紙を まっている」と 書いて あったぞ。'},
+    {html: heroImg(S.lv), who: 'まほう少女', text: '手紙を まっている…？ ブランシュは、さびしいのかな。'}],
+  'c11-3': () => [
+    {html: imgTag('c113_5', 'petbig'), who: 'ギャラクシードラゴン', text: '星の 光で、女王の きゅうでんへの 道を てらしてあげよう。'},
+    {html: imgTag('blanche_1', 'petbig'), who: 'ブランシュ', text: 'とうとう ここまで 来るのね…。いいわ、まっしろな くにで まっているわ。'}],
+};
+function partScene(sid, then){
+  if (!PART_SCENE[sid] || S.cleared[sid]) return then();
+  BGM.play('omen'); showScene(PART_SCENE[sid](), then);
+}
+function showBlancheTransform(then){
+  BGM.play('omen');
+  showScene([
+    {html: imgTag('blanche_1', 'petbig'), who: 'ブランシュ', text: 'どうして けせないの… あなたの 文字は、どうして そんなに かがやいているの！？'},
+    {html: imgTag('blanche_1', 'petbig purify'), who: 'ブランシュ', text: 'それなら… せかいじゅうの 白い ひかりを、ぜんぶ あつめるわ！'},
+    {html: imgTag('blanche_2', 'petbig'), who: '', text: 'ブランシュが「オーロラ・ブランシュ」に へんしんした！', btn: 'さいごの たたかい！'},
+  ], then);
+}
+// オーロラ・ブランシュの「はくしの まほう」：HPが はんぶん もどって、バリアを はる
+function blancheWipe(then){
+  rivalCutin([
+    ['B', 'きえなさい… なにもかも！ 「はくしの まほう」！'],
+    ['H', 'ことばは きえないよ。わたしが、なんどでも 書くから！'],
+  ], () => {
+    if (!B || !$('#arena')) return;
+    const p = arenaPoints();
+    anim($('#monArt'), 'boss-in', 1300); anim($('#arena'), 'shake-big', 550);
+    $('#arena').insertAdjacentHTML('beforeend', '<div class="whiteout"></div><div class="bosscall">はくしの まほう</div>');
+    setTimeout(() => { $('.whiteout')?.remove(); $('.bosscall')?.remove(); }, 1900);
+    burst(p.x1, p.y1, 'rainbow', 'star', 16, 150);
+    tone([[1568,.12],[1319,.12],[1047,.12],[784,.5]], 'triangle', .06);
+    B.mon.hp = Math.round(B.mon.max * .6); B.mon.barrier = 2; B.charging = 0;
+    setTimeout(() => { if (B && $('#monHp')) { $('#monHp').style.width = B.mon.hp / B.mon.max * 100 + '%'; refreshMon(); floatText('かいふく', 'ouch', '52%', '30%'); } }, 700);
+    $('#msg').textContent = `オーロラ・ブランシュが かいふくして バリアを はった！ ${S.mode === 'yomi' ? '「よみ」で 2回 正かいすると こわれるよ！' : '「かき」の もんだいで こわそう！'}`;
+    setTimeout(() => {
+      if (!B || !$('#arena')) return;
+      B.reviving = false; playBattleBgm(); then();
+    }, 2600);
+  });
+}
+function showBlancheEnding(then){
+  const first = !S.part2End, noir = S.cleared['c5-2'];
+  S.part2End = true; if (first) S.stickers.blanche_3 = Math.max(1, S.stickers.blanche_3 || 0); save();
+  BGM.play('henshin');
+  showScene([
+    {html: imgTag('blanche_2', 'petbig purify'), who: 'ブランシュ', text: 'まけたわ…。わたし、ほんとうは 手紙が ほしかったの。でも、だれも くれなくて… だから 文字が きらいに なったの。'},
+    {html: heroImg(S.lv), who: 'まほう少女', text: 'それなら、わたしが 書くよ！ ならった かん字を いっぱい つかって…「ブランシュさんへ。友だちに なってください。」'},
+    {html: imgTag('blanche_3', 'petbig'), who: 'ブランシュ', text: '…わたしの 名前が 書いてある。うれしい… こんなに あたたかいのね、ことばって。'},
+    ...(noir ? [{html: `<div class="duo">${imgTag('c52_5')}${imgTag('blanche_3')}</div>`, who: 'ノワール', text: 'ブランシュ、ひとりに して ごめんなさい。これからは わたしも、まいにち 手紙を 書くわ。'}] : []),
+    {html: `<div class="duo">${heroImg(S.lv)}${imgTag('blanche_3')}</div>`, who: '', text: first ? 'せかいじゅうの 本に 文字が もどった！「てがみを だいた ブランシュ」の シールも もらったよ！' : 'きょうも ブランシュに 手紙を 書いたよ。せかいは ことばで いっぱい！', btn: 'ことばって すてき！'},
+  ], then);
+}
 function stageClear(){
   BGM.play('fanfare');
   const firstClear = B.sid !== 'weak' && !S.cleared[B.sid];
@@ -4523,7 +4972,7 @@ function stageClear(){
   save();
   const rate = Math.round(B.correct / Math.max(1, B.correct + B.wrong) * 100);
   const stars = rate >= 90 ? '★★★' : rate >= 70 ? '★★☆' : '★☆☆';
-  const ending = B.sid === 'c5-2' ? `<p style="color:var(--pink)">やみの まじょ ノワールを やっつけた！<br>町に かん字が もどってきたよ。ありがとう、まほう少女！</p>` : '';
+  const ending = B.sid === 'c5-2' ? `<p style="color:var(--pink)">やみの まじょ ノワールを やっつけた！<br>町に かん字が もどってきたよ。ありがとう、まほう少女！</p>` : B.sid === 'c12-3' ? `<p style="color:var(--pink)">はくしの女王 ブランシュと 友だちに なった！<br>せかいじゅうの 本に ことばが もどってきたよ！</p>` : '';
   overlay(`<div class="henshin" style="height:170px"><div class="rays" style="animation-delay:0s,0s"></div>${twinkles(8)}${heroImg(S.lv)}</div><h3>ステージ クリア！</h3><p style="font-size:28px;color:var(--gold)">${stars}</p>
     ${ending}
     <p>${B.st.ch ? `${B.st.ci}-${B.st.si + 1} ` : ''}${B.st.area}<br>正かい ${B.correct}問・まちがい ${B.wrong}問（正かいりつ ${rate}%）</p>
