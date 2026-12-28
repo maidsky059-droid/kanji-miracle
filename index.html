@@ -115,6 +115,8 @@ h1 small{display:block;font-size:.5em;color:var(--gold);text-shadow:1px 1px 0 #0
 .calg i{font-style:normal;font-size:11px;text-align:center;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#1d0f33;color:var(--muted);font-variant-numeric:tabular-nums}
 .calg i:empty:not(.st){background:transparent}
 .calg i.st{background:#1d0f33 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 17s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.7-7 9-7 9z' fill='%23ff7fbf' stroke='%23fff' stroke-width='1.2'/%3E%3C/svg%3E") center/80% no-repeat}
+.calg i{position:relative}
+.calg i.dj::after{content:'⛩';position:absolute;right:0;bottom:0;font-size:15px;line-height:1;text-shadow:0 0 3px #000,0 0 3px #000}
 .calg i.td{outline:2px solid var(--exp)}
 .lb{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:100%}
 .lbday{display:flex;flex-direction:column;align-items:center;gap:2px;background:#1d0f33;border:2px solid var(--line);border-radius:8px;padding:4px 2px;font-size:10px;min-width:0}
@@ -304,13 +306,8 @@ h1 small{display:block;font-size:.5em;color:var(--gold);text-shadow:1px 1px 0 #0
 .dojo{border-color:#d9a441;background:linear-gradient(180deg,#2a1a3f,#1d1230)}
 .dojo .dtop{display:flex;gap:10px;align-items:center}
 .dojo .dtop img{width:64px;height:auto;image-rendering:pixelated}
-.dojo .rank{font-size:20px;color:var(--gold);font-weight:bold}
+.dojo .rank{font-size:17px;color:var(--gold);font-weight:bold}
 .dojo .lock{color:var(--muted);font-size:14px}
-.dcal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.dcal span{height:46px;border-radius:8px;background:#140a24;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;color:var(--muted);line-height:1.1}
-.dcal span.on{background:#fff4e0;color:#c0392b;border-color:#d9a441;font-weight:bold}
-.dcal span.on b{font-size:14px}
-.dcal span.td{outline:2px solid var(--pink)}
 .hanko{display:inline-block;border:4px solid #e0403a;color:#e0403a;border-radius:50%;width:120px;height:120px;line-height:1.15;font-weight:bold;font-size:22px;background:#fff8ef;transform:rotate(-8deg);display:flex;align-items:center;justify-content:center;margin:6px auto;animation:hankoIn .35s ease-out}
 @keyframes hankoIn{from{transform:scale(2.2) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(-8deg);opacity:1}}
 .dprog{display:flex;gap:4px;justify-content:center}
@@ -3094,25 +3091,18 @@ function dojoItems(practice){
   // 3もんは よみ、のこりは 手で 書く けいこ
   return out.map((it, i) => ({it, kind: i < 3 ? 'yomi' : 'kaki'}));
 }
-function dojoPanel(){
-  if (!dojoOpen()) return `<section class="panel dojo"><h2>かん字どうじょう</h2>
-    <div class="dtop"><img src="assets/rival_friend_1_l.png" alt=""><div class="lock">🔒 さいごの わるもの ノワールを たおすと ひらくよ。<br>ひらいたら まいにち ルナと かん字の けいこが できる！</div></div></section>`;
-  const d = today(), done = S.dojo.days[d] != null;
-  const cal = [];
-  for (let i = 13; i >= 0; i--) {
-    const dt = new Date(); dt.setDate(dt.getDate() - i); const k = ymd(dt), sc = S.dojo.days[k];
-    cal.push(`<span class="${sc != null ? 'on' : ''} ${i === 0 ? 'td' : ''}">${dt.getMonth() + 1}/${dt.getDate()}${sc != null ? `<b>${HANKO(sc)[1]}</b>` : ''}</span>`);
-  }
-  const nx = dojoNext();
-  return `<section class="panel dojo"><h2>かん字どうじょう</h2>
+// 「きょうの ぼうけん」の パネルの いちばん上に 出る カード
+function dojoCard(){
+  if (!dojoOpen()) return `<div class="quest dojo"><div class="dtop"><img src="assets/rival_friend_1_l.png" alt=""><div class="lock"><b>🔒 かん字どうじょう</b><br>ノワールを たおすと ひらくよ。まいにち ルナと かん字の けいこが できる！</div></div></div>`;
+  const d = today(), done = S.dojo.days[d] != null, nx = dojoNext();
+  return `<div class="quest dojo">
     <div class="dtop"><img src="assets/rival_friend_1_l.png" alt="ルナ"><div>
-      <div class="rank">${dojoRank()}</div>
-      <div class="small-num">けいこ ${dojoDays()}日・れんぞく ${S.dojo.streak || 0}日${nx ? `・あと${nx}日で ${DOJO_RANKS[DOJO_RANKS.indexOf(dojoRank()) + 1]}` : ''}</div>
-      <div class="small-num" style="color:var(--pink)">${done ? `きょうの けいこは おわり！（${S.dojo.days[d]}てん）` : 'きょうの けいこ まだだよ！ 10もん やってみよう'}</div>
+      <div class="qt"><b>かん字どうじょう：まいにち 10もんの けいこ</b></div>
+      <div class="small-num"><b class="rank">${dojoRank()}</b>　けいこ ${dojoDays()}日・れんぞく ${S.dojo.streak || 0}日${nx ? `・あと${nx}日で ${DOJO_RANKS[DOJO_RANKS.indexOf(dojoRank()) + 1]}` : ''}</div>
+      <div class="small-num" style="color:var(--pink)">${done ? `きょうの けいこは おわり！ ${HANKO(S.dojo.days[d])[1]}（${S.dojo.days[d]}てん）` : 'きょうの けいこ まだだよ！'}</div>
     </div></div>
-    <div class="dcal">${cal.join('')}</div>
-    <div class="row"><button class="btn gold ${done ? '' : 'hot'}" id="dojoGo">${done ? 'じゆう けいこ（なんども できる）' : 'きょうの けいこを はじめる'}</button></div>
-  </section>`;
+    <div class="row"><button class="btn gold ${done ? 'small' : 'hot'}" id="dojoGo">${done ? 'じゆう けいこ（なんども できる）' : 'きょうの けいこを はじめる'}</button></div>
+  </div>`;
 }
 function bindDojo(){ const b = $('#dojoGo'); if (b) b.onclick = () => { SE.tap(); startDojo(S.dojo.days[today()] != null); }; }
 let DJ = null;
@@ -3894,7 +3884,7 @@ function renderMap(){
   </section>
   ${coachPanel()}
   ${kkPanel()}
-  ${dojoPanel()}
+  ${dailyPanel()}
   ${friendPanel()}
   ${growPanel()}
   <section class="panel">
@@ -3905,7 +3895,6 @@ function renderMap(){
       <button id="goCap" class="${(S.shards || 0) >= CAP_COST ? 'hot' : ''}"><img src="assets/item_2.png" alt="">カプセル・シール<small>${Object.keys(S.stickers).length}/${STICKERS.length}まい</small></button>
     </div>
   </section>
-  ${dailyPanel()}
   <section class="panel">
     <h2>もんだいの しゅるい</h2>
     <div class="seg" id="modeSeg">
@@ -4126,22 +4115,24 @@ function dailyPanel(){
   const qs = S.daily.quests, allDone = qs.every(q => q.claimed);
   const d = new Date(), y = d.getFullYear(), m = d.getMonth(), first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
   const cells = []; for (let i = 0; i < first; i++) cells.push('<i></i>');
-  for (let k = 1; k <= days; k++) { const key = ymd(new Date(y, m, k)); cells.push(`<i class="${S.stamps[key] ? 'st' : ''} ${k === d.getDate() ? 'td' : ''}">${S.stamps[key] ? '' : k}</i>`); }
+  for (let k = 1; k <= days; k++) { const key = ymd(new Date(y, m, k)); cells.push(`<i class="${S.stamps[key] ? 'st' : ''} ${S.dojo.days[key] != null ? 'dj' : ''} ${k === d.getDate() ? 'td' : ''}">${S.stamps[key] ? '' : k}</i>`); }
   return `<section class="panel daily">
-    <h2>きょうのぼうけん</h2>
-    <div class="dq">${qs.map((q, i) => { const def = questDef(q.id), done = q.prog >= def.goal;
+    <h2>きょうの ぼうけん と かん字どうじょう</h2>
+    <div class="dq">${dojoCard()}
+      <div class="calh">きょうの ぼうけん（3つ）</div>
+      ${qs.map((q, i) => { const def = questDef(q.id), done = q.prog >= def.goal;
       return `<div class="quest ${q.claimed ? 'claimed' : done ? 'done' : ''}">
         <div class="qt"><span>${def.text}</span><span class="qr">${rewardText(def.reward)}</span></div>
         <div class="qrow"><div class="bar"><i style="width:${q.prog / def.goal * 100}%"></i></div><span class="small-num">${q.prog}/${def.goal}</span>
         ${q.claimed ? '<span class="qok">受け取りずみ</span>' : done ? `<button class="btn small gold qclaim" data-i="${i}">受け取る</button>` : ''}</div></div>`; }).join('')}
-      <div class="quest bonus ${S.daily.bonus ? 'claimed' : ''}"><div class="qt"><span>3つぜんぶ達成で ${ALL_CLEAR_REWARD.label}</span><span class="qr">${rewardText(ALL_CLEAR_REWARD)}</span></div>
+      <div class="quest bonus ${S.daily.bonus ? 'claimed' : ''}"><div class="qt"><span>ぼうけん 3つ ぜんぶ達成で ${ALL_CLEAR_REWARD.label}</span><span class="qr">${rewardText(ALL_CLEAR_REWARD)}</span></div>
         <div class="qrow">${S.daily.bonus ? '<span class="qok">受け取りずみ</span>' : allDone ? '<button class="btn small gold" id="bonusClaim">はこを あける</button>' : `<span class="small-num">${qs.filter(q => q.claimed).length}/3</span>`}</div></div>
     </div>
     <div class="dinfo">
       <div class="itemsrow">もちもの：${Object.entries(ITEMS_INFO).map(([k, v]) => `<span class="itm" title="${v.desc}"><i class="ico">${v.icon}</i>${v.name}×${S.items[k]}</span>`).join('')}</div>
       <div class="small-num">ログイン ${S.login.streak || 0}日れんぞく・べんきょう ${studyStreak()}日れんぞく</div>
     </div>
-    <div class="cal"><div class="calh">${m + 1}月のがんばりカレンダー</div><div class="calg">${['日','月','火','水','木','金','土'].map(w => `<b>${w}</b>`).join('')}${cells.join('')}</div></div>
+    <div class="cal"><div class="calh">${m + 1}月のがんばりカレンダー${dojoOpen() ? '（ハート = べんきょうした日、⛩ = どうじょうの 日）' : ''}</div><div class="calg">${['日','月','火','水','木','金','土'].map(w => `<b>${w}</b>`).join('')}${cells.join('')}</div></div>
   </section>`;
 }
 function bindDaily(){
